@@ -1,0 +1,121 @@
+{
+  "events": [
+    {
+      "id": "fig-tree",
+      "order": 4,
+      "period": "Passion week",
+      "title": "The fig tree withered",
+      "summary": "Jesus curses a fig tree with no fruit, and the next day it is withered; he teaches the disciples about faith.",
+      "accounts": [
+        { "book": "Matthew", "reference": "21:18-22" },
+        { "book": "Mark", "reference": "11:12-14, 20-25" }
+      ]
+    },
+    {
+      "id": "authority-questioned",
+      "order": 5,
+      "period": "Passion week",
+      "title": "The chief priests question his authority",
+      "summary": "The leaders ask by what authority he acts; Jesus answers with a question about John's baptism, and they decline to answer.",
+      "accounts": [
+        { "book": "Matthew", "reference": "21:23-27" },
+        { "book": "Mark", "reference": "11:27-33" },
+        { "book": "Luke", "reference": "20:1-8" }
+      ]
+    },
+    {
+      "id": "parable-tenants",
+      "order": 6,
+      "period": "Passion week",
+      "title": "The parable of the tenants",
+      "summary": "The tenants kill the servants and then the beloved son; the chief priests and Pharisees understand he speaks of them.",
+      "accounts": [
+        { "book": "Matthew", "reference": "21:33-46" },
+        { "book": "Mark", "reference": "12:1-12" },
+        { "book": "Luke", "reference": "20:9-19" }
+      ]
+    },
+    {
+      "id": "render-caesar",
+      "order": 7,
+      "period": "Passion week",
+      "title": "Render to Caesar",
+      "summary": "Asked about the tribute tax, Jesus asks whose image is on the coin and says, 'Render therefore to Caesar the things that are Caesar's, and to God the things that are God's.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "22:15-22" },
+        { "book": "Mark", "reference": "12:13-17" },
+        { "book": "Luke", "reference": "20:20-26" }
+      ]
+    },
+    {
+      "id": "sadducees-resurrection",
+      "order": 8,
+      "period": "Passion week",
+      "title": "The Sadducees question the resurrection",
+      "summary": "The Sadducees pose a riddle about seven brothers; Jesus says they neither marry nor are given in marriage, but are like angels, and that God is God of the living.",
+      "accounts": [
+        { "book": "Matthew", "reference": "22:23-33" },
+        { "book": "Mark", "reference": "12:18-27" },
+        { "book": "Luke", "reference": "20:27-40" }
+      ]
+    },
+    {
+      "id": "greatest-commandment",
+      "order": 9,
+      "period": "Passion week",
+      "title": "The greatest commandment",
+      "summary": "Jesus names love of God with all the heart, soul and mind, and love of neighbor as oneself, on which hang all the Law and the Prophets.",
+      "accounts": [
+        { "book": "Matthew", "reference": "22:34-40" },
+        { "book": "Mark", "reference": "12:28-34" }
+      ]
+    },
+    {
+      "id": "woes-pharisees-passion",
+      "order": 10,
+      "period": "Passion week",
+      "title": "Woes to the scribes and Pharisees",
+      "summary": "Jesus pronounces seven woes on the Pharisees and laments over Jerusalem as the city that kills the prophets.",
+      "accounts": [
+        { "book": "Matthew", "reference": "23:1-39" },
+        { "book": "Mark", "reference": "12:38-40" },
+        { "book": "Luke", "reference": "20:45-47" }
+      ]
+    },
+    {
+      "id": "widows-mite",
+      "order": 11,
+      "period": "Passion week",
+      "title": "The widow's mite",
+      "summary": "Jesus praises a poor widow who put in two small coins, saying she gave more than all the wealthy.",
+      "accounts": [
+        { "book": "Mark", "reference": "12:41-44" },
+        { "book": "Luke", "reference": "21:1-4" }
+      ]
+    },
+    {
+      "id": "olivet-discourse",
+      "order": 12,
+      "period": "Passion week",
+      "title": "The Olivet discourse",
+      "summary": "Jesus foretells the temple's destruction, warns of false christs and tribulation, and calls his disciples to watchful readiness in the parables of the ten virgins and the talents.",
+      "accounts": [
+        { "book": "Matthew", "reference": "24:1-25:46" },
+        { "book": "Mark", "reference": "13:1-37" },
+        { "book": "Luke", "reference": "21:5-36" }
+      ]
+    },
+    {
+      "id": "judas-betrayal-agreement",
+      "order": 13,
+      "period": "Passion week",
+      "title": "Judas agrees to betray Jesus",
+      "summary": "Judas goes to the chief priests for thirty pieces of silver and seeks an opportunity to hand Jesus over.",
+      "accounts": [
+        { "book": "Matthew", "reference": "26:14-16" },
+        { "book": "Mark", "reference": "14:10-11" },
+        { "book": "Luke", "reference": "22:1-6" }
+      ]
+    }
+  ]
+}
