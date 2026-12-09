@@ -1,0 +1,330 @@
+{
+  "events": [
+    {
+      "id": "triumphal-entry",
+      "order": 1,
+      "period": "Passion week",
+      "title": "The triumphal entry",
+      "summary": "Jesus enters Jerusalem on a donkey while the crowds cry Hosanna, fulfilling Zechariah 9:9.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "21:1-11"
+        },
+        {
+          "book": "Mark",
+          "reference": "11:1-11"
+        },
+        {
+          "book": "Luke",
+          "reference": "19:28-40"
+        },
+        {
+          "book": "John",
+          "reference": "12:12-19"
+        }
+      ]
+    },
+    {
+      "id": "temple-cleansing",
+      "order": 2,
+      "period": "Passion week",
+      "title": "Cleansing of the temple",
+      "summary": "Jesus drives out the merchants and money changers, quoting Isaiah 56:7 and Jeremiah 7:11.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "21:12-17"
+        },
+        {
+          "book": "Mark",
+          "reference": "11:15-19"
+        },
+        {
+          "book": "Luke",
+          "reference": "19:45-48"
+        },
+        {
+          "book": "John",
+          "reference": "2:13-22",
+          "note": "Placed early in John's narrative."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "John records a cleansing near the beginning of Jesus' ministry; the Synoptics record one in Passion week. Many conservative harmonists hold that there were two cleansings. Others treat John's placement as thematic rather than chronological, since John is widely recognized as arranging material for theological purpose."
+    },
+    {
+      "id": "last-supper",
+      "order": 3,
+      "period": "Passion week",
+      "title": "The Last Supper",
+      "summary": "Jesus shares the Passover meal with the Twelve, washes their feet, institutes the supper and announces his betrayal.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "26:17-30"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:12-26"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:7-38"
+        },
+        {
+          "book": "John",
+          "reference": "13:1-30",
+          "note": "Places the meal before the Passover festival."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The Synoptics present the meal as the Passover, while John says it was before the feast, on the day of preparation (Jn 13:1; 19:14). Harmonists differ: some argue for a different calendar reckoning, others that John refers to the festival's main day. The four accounts agree on the events of the meal itself."
+    },
+    {
+      "id": "gethsemane",
+      "order": 4,
+      "period": "Betrayal and trials",
+      "title": "Agony in Gethsemane",
+      "summary": "Jesus prays in the garden, is strengthened by an angel in Luke, and is betrayed and arrested.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "26:36-46"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:32-42"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:39-46"
+        },
+        {
+          "book": "John",
+          "reference": "18:1"
+        }
+      ]
+    },
+    {
+      "id": "before-sanhedrin",
+      "order": 5,
+      "period": "Betrayal and trials",
+      "title": "Trial before the Sanhedrin",
+      "summary": "Jesus is questioned by the high priest and condemned on the charge of blasphemy after affirming he is the Christ.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "26:57-68"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:53-65"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:66-71"
+        },
+        {
+          "book": "John",
+          "reference": "18:12-14, 19-24"
+        }
+      ]
+    },
+    {
+      "id": "before-pilate",
+      "order": 6,
+      "period": "Betrayal and trials",
+      "title": "Trial before Pilate",
+      "summary": "Pilate examines Jesus, finds no guilt, but yields to the crowd and hands him over to be crucified.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "27:11-26"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:1-15"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:1-25"
+        },
+        {
+          "book": "John",
+          "reference": "18:28-19:16"
+        }
+      ]
+    },
+    {
+      "id": "crucifixion",
+      "order": 7,
+      "period": "Crucifixion and burial",
+      "title": "The crucifixion",
+      "summary": "Jesus is crucified at Golgotha between two criminals, speaks from the cross, and commits his spirit to the Father.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "27:32-56"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:21-41"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:26-49"
+        },
+        {
+          "book": "John",
+          "reference": "19:17-37"
+        }
+      ]
+    },
+    {
+      "id": "burial",
+      "order": 8,
+      "period": "Crucifixion and burial",
+      "title": "The burial",
+      "summary": "Joseph of Arimathea and Nicodemus lay Jesus in a new tomb, watched by the women from Galilee.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "27:57-61"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:42-47"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:50-56"
+        },
+        {
+          "book": "John",
+          "reference": "19:38-42"
+        }
+      ]
+    },
+    {
+      "id": "empty-tomb",
+      "order": 9,
+      "period": "Resurrection",
+      "title": "The empty tomb",
+      "summary": "Women come at dawn, find the stone rolled away and the tomb empty, and are told that Jesus has risen.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:1-10",
+          "note": "One angel."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:1-8",
+          "note": "One young man in white."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:1-12",
+          "note": "Two men in dazzling clothes."
+        },
+        {
+          "book": "John",
+          "reference": "20:1-10",
+          "note": "Two angels appear later to Mary (Jn 20:12)."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew and Mark mention one angel; Luke records two men; John later sees two angels. A common harmonization is that two were present and the writers name only the one who spoke."
+    },
+    {
+      "id": "mary-magdalene",
+      "order": 10,
+      "period": "Resurrection",
+      "title": "Appearance to Mary Magdalene",
+      "summary": "Mary weeps at the tomb, hears Jesus call her by name, and is sent to tell the disciples.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "20:11-18"
+        },
+        {
+          "book": "Matthew",
+          "reference": "28:9-10"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:9-11"
+        }
+      ]
+    },
+    {
+      "id": "emmaus",
+      "order": 11,
+      "period": "Resurrection",
+      "title": "The road to Emmaus",
+      "summary": "Two disciples walk with the risen Jesus, who expounds Moses and the Prophets until they recognize him in the breaking of bread.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "24:13-35"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:12-13"
+        }
+      ]
+    },
+    {
+      "id": "upper-room",
+      "order": 12,
+      "period": "Resurrection",
+      "title": "Appearance to the Eleven",
+      "summary": "Jesus appears behind closed doors, shows his hands and side, and blesses the disciples; Thomas believes after seeing.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "24:36-49"
+        },
+        {
+          "book": "John",
+          "reference": "20:19-29"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:14"
+        }
+      ]
+    },
+    {
+      "id": "great-commission",
+      "order": 13,
+      "period": "Resurrection",
+      "title": "Great Commission and ascension",
+      "summary": "Jesus sends the disciples to all nations, promises his presence, and ascends to the Father.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:16-20",
+          "note": "On a mountain in Galilee."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:15-20"
+        },
+        {
+          "book": "Luke",
+          "reference": "24:44-53",
+          "note": "Near Bethany."
+        },
+        {
+          "book": "John",
+          "reference": "21:1-25",
+          "note": "By the Sea of Tiberias, afterward."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The appearances are arranged differently across the Gospels: Jerusalem appearances on resurrection day (Luke, John) and Galilee meetings (Matthew, John 21). A common harmonization places Jerusalem first and the Galilee commission later, as Matthew's narrative suggests."
+    }
+  ]
+}

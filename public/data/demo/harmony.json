@@ -2,177 +2,689 @@
   "translation": "Berean Standard Bible (BSB)",
   "generatedBy": "SubQ Savant · subq-savant-1.4",
   "generatedAt": "2026-12-09",
-  "scope": "Passion & Resurrection (starter subset)",
+  "scope": "Harmony of the four Gospels · 37 events",
   "events": [
     {
-      "id": "triumphal-entry",
+      "id": "annunciation-john",
       "order": 1,
+      "period": "Birth and infancy",
+      "title": "Gabriel announces the birth of John",
+      "summary": "The angel Gabriel appears to Zechariah in the temple and promises a son who will turn many in Israel to the Lord.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:5-25"
+        }
+      ]
+    },
+    {
+      "id": "annunciation-jesus",
+      "order": 2,
+      "period": "Birth and infancy",
+      "title": "Gabriel announces the birth of Jesus",
+      "summary": "Gabriel tells Mary she will conceive by the Holy Spirit and bear the Son of the Most High; Mary answers, 'I am the servant of the Lord.'",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:26-38"
+        }
+      ]
+    },
+    {
+      "id": "visitation-magnificat",
+      "order": 3,
+      "period": "Birth and infancy",
+      "title": "Mary visits Elizabeth",
+      "summary": "Elizabeth blesses Mary, and Mary responds with the Magnificat, praising God for lifting up the humble.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:39-56"
+        }
+      ]
+    },
+    {
+      "id": "birth-john",
+      "order": 4,
+      "period": "Birth and infancy",
+      "title": "Birth of John the Baptist",
+      "summary": "John is born, and Zechariah's prophecy (the Benedictus) describes him as the prophet who prepares the way.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:57-80"
+        }
+      ]
+    },
+    {
+      "id": "joseph-dream",
+      "order": 5,
+      "period": "Birth and infancy",
+      "title": "The angel appears to Joseph",
+      "summary": "In a dream Joseph is told that the child is from the Holy Spirit and is to be named Jesus, because he will save his people from their sins.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:18-25"
+        }
+      ]
+    },
+    {
+      "id": "genealogies",
+      "order": 6,
+      "period": "Birth and infancy",
+      "title": "The genealogies of Jesus",
+      "summary": "Matthew and Luke trace the ancestry of Jesus, but the two lists differ widely between David and Joseph.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:1-17"
+        },
+        {
+          "book": "Luke",
+          "reference": "3:23-38"
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew runs from Abraham to Joseph through David's son Solomon, in three groups of fourteen. Luke runs from Adam to Joseph through David's son Nathan. Many harmonists read Luke as Mary's line, so that Jesus has both a legal line (Matthew) and a biological one (Luke); others take both as Joseph's and explain the difference by levirate descent or a second legal claim. The question is disputed."
+    },
+    {
+      "id": "birth-jesus",
+      "order": 7,
+      "period": "Birth and infancy",
+      "title": "The birth of Jesus in Bethlehem",
+      "summary": "Jesus is born in Bethlehem and laid in a manger, because there was no room in the inn.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:25"
+        },
+        {
+          "book": "Luke",
+          "reference": "2:1-7"
+        }
+      ]
+    },
+    {
+      "id": "shepherds",
+      "order": 8,
+      "period": "Birth and infancy",
+      "title": "Angels announce the birth to shepherds",
+      "summary": "Angels announce good news of great joy, and the shepherds find the child and praise God.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:8-20"
+        }
+      ]
+    },
+    {
+      "id": "presentation-temple",
+      "order": 9,
+      "period": "Birth and infancy",
+      "title": "Circumcision and presentation in the temple",
+      "summary": "Simeon calls Jesus a light for the Gentiles and the glory of Israel, and Anna the prophetess gives thanks.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:21-38"
+        }
+      ]
+    },
+    {
+      "id": "magi",
+      "order": 10,
+      "period": "Birth and infancy",
+      "title": "The visit of the magi",
+      "summary": "Wise men from the east follow a star, worship the child, and present gold, frankincense and myrrh, warned in a dream not to return to Herod.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:1-12"
+        }
+      ]
+    },
+    {
+      "id": "flight-egypt",
+      "order": 11,
+      "period": "Birth and infancy",
+      "title": "The flight to Egypt",
+      "summary": "Joseph takes Mary and Jesus to Egypt by night, fulfilling 'Out of Egypt I called my son.'",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:13-15"
+        }
+      ]
+    },
+    {
+      "id": "slaughter-innocents",
+      "order": 12,
+      "period": "Birth and infancy",
+      "title": "The slaughter of the innocents",
+      "summary": "Herod kills the boys of Bethlehem, and Rachel's weeping is fulfilled.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:16-18"
+        }
+      ]
+    },
+    {
+      "id": "return-nazareth",
+      "order": 13,
+      "period": "Birth and infancy",
+      "title": "The return to Nazareth",
+      "summary": "After Herod's death Joseph returns from Egypt and settles in Nazareth.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:19-23"
+        },
+        {
+          "book": "Luke",
+          "reference": "2:39-40"
+        }
+      ]
+    },
+    {
+      "id": "boy-in-temple",
+      "order": 14,
+      "period": "Birth and infancy",
+      "title": "The boy Jesus in the temple",
+      "summary": "At twelve, Jesus remains in the temple among the teachers, and grows in wisdom and favor with God and man.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:41-52"
+        }
+      ]
+    },
+    {
+      "id": "john-ministry",
+      "order": 15,
+      "period": "Preparation",
+      "title": "The ministry of John the Baptist",
+      "summary": "John preaches repentance in the wilderness, baptizes in the Jordan, and announces the coming one who will baptize with the Holy Spirit.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "3:1-12"
+        },
+        {
+          "book": "Mark",
+          "reference": "1:1-8"
+        },
+        {
+          "book": "Luke",
+          "reference": "3:1-18"
+        },
+        {
+          "book": "John",
+          "reference": "1:19-28"
+        }
+      ]
+    },
+    {
+      "id": "baptism-jesus",
+      "order": 16,
+      "period": "Preparation",
+      "title": "The baptism of Jesus",
+      "summary": "Jesus is baptized by John; the Spirit descends like a dove and the Father declares, 'This is my beloved Son.'",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "3:13-17"
+        },
+        {
+          "book": "Mark",
+          "reference": "1:9-11"
+        },
+        {
+          "book": "Luke",
+          "reference": "3:21-22"
+        },
+        {
+          "book": "John",
+          "reference": "1:29-34",
+          "note": "John's account is the Baptist's testimony to the event."
+        }
+      ]
+    },
+    {
+      "id": "temptation",
+      "order": 17,
+      "period": "Preparation",
+      "title": "The temptation in the wilderness",
+      "summary": "After forty days of fasting Jesus is tempted three times and answers each with Scripture; Luke notes that the devil departed until an opportune time.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "4:1-11"
+        },
+        {
+          "book": "Mark",
+          "reference": "1:12-13"
+        },
+        {
+          "book": "Luke",
+          "reference": "4:1-13"
+        }
+      ]
+    },
+    {
+      "id": "first-disciples",
+      "order": 18,
+      "period": "Preparation",
+      "title": "Andrew and Simon follow Jesus",
+      "summary": "Andrew hears John's testimony, follows Jesus, and brings his brother Simon, who is renamed Cephas.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "1:35-42"
+        }
+      ]
+    },
+    {
+      "id": "philip-nathanael",
+      "order": 19,
+      "period": "Preparation",
+      "title": "Philip and Nathanael",
+      "summary": "Philip follows Jesus and brings Nathanael, who confesses him as the Son of God and King of Israel.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "1:43-51"
+        }
+      ]
+    },
+    {
+      "id": "cana-wedding",
+      "order": 20,
+      "period": "Preparation",
+      "title": "The wedding at Cana",
+      "summary": "Jesus turns water into wine - his first sign - and his disciples believe in him.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "2:1-12"
+        }
+      ]
+    },
+    {
+      "id": "nicodemus",
+      "order": 21,
+      "period": "Preparation",
+      "title": "Jesus teaches Nicodemus",
+      "summary": "Jesus tells the Pharisee Nicodemus, 'Unless one is born again, he cannot see the kingdom of God,' and speaks of God's love for the world.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "2:23-25, 3:1-21"
+        }
+      ]
+    },
+    {
+      "id": "john-testimony",
+      "order": 22,
+      "period": "Preparation",
+      "title": "John's final testimony",
+      "summary": "John explains, 'He must increase, but I must decrease,' and declares that the Father has given all things into the Son's hands.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "3:22-36"
+        }
+      ]
+    },
+    {
+      "id": "samaritan-woman",
+      "order": 23,
+      "period": "Preparation",
+      "title": "The Samaritan woman at the well",
+      "summary": "Jesus offers living water and speaks of worship in spirit and truth; the woman says, 'I know that Messiah is coming,' and Jesus answers, 'I who speak to you am he.'",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "4:1-42"
+        }
+      ]
+    },
+    {
+      "id": "nobleman-son",
+      "order": 24,
+      "period": "Preparation",
+      "title": "The healing of the nobleman's son",
+      "summary": "In Cana Jesus tells a royal official, 'Your son lives,' and the boy is healed - the second sign in Galilee.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "4:43-54"
+        }
+      ]
+    },
+    {
+      "id": "triumphal-entry",
+      "order": 25,
       "period": "Passion week",
       "title": "The triumphal entry",
       "summary": "Jesus enters Jerusalem on a donkey while the crowds cry Hosanna, fulfilling Zechariah 9:9.",
       "accounts": [
-        { "book": "Matthew", "reference": "21:1-11" },
-        { "book": "Mark", "reference": "11:1-11" },
-        { "book": "Luke", "reference": "19:28-40" },
-        { "book": "John", "reference": "12:12-19" }
+        {
+          "book": "Matthew",
+          "reference": "21:1-11"
+        },
+        {
+          "book": "Mark",
+          "reference": "11:1-11"
+        },
+        {
+          "book": "Luke",
+          "reference": "19:28-40"
+        },
+        {
+          "book": "John",
+          "reference": "12:12-19"
+        }
       ]
     },
     {
       "id": "temple-cleansing",
-      "order": 2,
+      "order": 26,
       "period": "Passion week",
       "title": "Cleansing of the temple",
       "summary": "Jesus drives out the merchants and money changers, quoting Isaiah 56:7 and Jeremiah 7:11.",
       "accounts": [
-        { "book": "Matthew", "reference": "21:12-17" },
-        { "book": "Mark", "reference": "11:15-19" },
-        { "book": "Luke", "reference": "19:45-48" },
-        { "book": "John", "reference": "2:13-22", "note": "Placed early in John's narrative." }
+        {
+          "book": "Matthew",
+          "reference": "21:12-17"
+        },
+        {
+          "book": "Mark",
+          "reference": "11:15-19"
+        },
+        {
+          "book": "Luke",
+          "reference": "19:45-48"
+        },
+        {
+          "book": "John",
+          "reference": "2:13-22",
+          "note": "Placed early in John's narrative."
+        }
       ],
       "difficulty": true,
       "harmonization": "John records a cleansing near the beginning of Jesus' ministry; the Synoptics record one in Passion week. Many conservative harmonists hold that there were two cleansings. Others treat John's placement as thematic rather than chronological, since John is widely recognized as arranging material for theological purpose."
     },
     {
       "id": "last-supper",
-      "order": 3,
+      "order": 27,
       "period": "Passion week",
       "title": "The Last Supper",
       "summary": "Jesus shares the Passover meal with the Twelve, washes their feet, institutes the supper and announces his betrayal.",
       "accounts": [
-        { "book": "Matthew", "reference": "26:17-30" },
-        { "book": "Mark", "reference": "14:12-26" },
-        { "book": "Luke", "reference": "22:7-38" },
-        { "book": "John", "reference": "13:1-30", "note": "Places the meal before the Passover festival." }
+        {
+          "book": "Matthew",
+          "reference": "26:17-30"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:12-26"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:7-38"
+        },
+        {
+          "book": "John",
+          "reference": "13:1-30",
+          "note": "Places the meal before the Passover festival."
+        }
       ],
       "difficulty": true,
       "harmonization": "The Synoptics present the meal as the Passover, while John says it was before the feast, on the day of preparation (Jn 13:1; 19:14). Harmonists differ: some argue for a different calendar reckoning, others that John refers to the festival's main day. The four accounts agree on the events of the meal itself."
     },
     {
       "id": "gethsemane",
-      "order": 4,
+      "order": 28,
       "period": "Betrayal and trials",
       "title": "Agony in Gethsemane",
       "summary": "Jesus prays in the garden, is strengthened by an angel in Luke, and is betrayed and arrested.",
       "accounts": [
-        { "book": "Matthew", "reference": "26:36-46" },
-        { "book": "Mark", "reference": "14:32-42" },
-        { "book": "Luke", "reference": "22:39-46" },
-        { "book": "John", "reference": "18:1" }
+        {
+          "book": "Matthew",
+          "reference": "26:36-46"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:32-42"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:39-46"
+        },
+        {
+          "book": "John",
+          "reference": "18:1"
+        }
       ]
     },
     {
       "id": "before-sanhedrin",
-      "order": 5,
+      "order": 29,
       "period": "Betrayal and trials",
       "title": "Trial before the Sanhedrin",
       "summary": "Jesus is questioned by the high priest and condemned on the charge of blasphemy after affirming he is the Christ.",
       "accounts": [
-        { "book": "Matthew", "reference": "26:57-68" },
-        { "book": "Mark", "reference": "14:53-65" },
-        { "book": "Luke", "reference": "22:66-71" },
-        { "book": "John", "reference": "18:12-14, 19-24" }
+        {
+          "book": "Matthew",
+          "reference": "26:57-68"
+        },
+        {
+          "book": "Mark",
+          "reference": "14:53-65"
+        },
+        {
+          "book": "Luke",
+          "reference": "22:66-71"
+        },
+        {
+          "book": "John",
+          "reference": "18:12-14, 19-24"
+        }
       ]
     },
     {
       "id": "before-pilate",
-      "order": 6,
+      "order": 30,
       "period": "Betrayal and trials",
       "title": "Trial before Pilate",
       "summary": "Pilate examines Jesus, finds no guilt, but yields to the crowd and hands him over to be crucified.",
       "accounts": [
-        { "book": "Matthew", "reference": "27:11-26" },
-        { "book": "Mark", "reference": "15:1-15" },
-        { "book": "Luke", "reference": "23:1-25" },
-        { "book": "John", "reference": "18:28-19:16" }
+        {
+          "book": "Matthew",
+          "reference": "27:11-26"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:1-15"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:1-25"
+        },
+        {
+          "book": "John",
+          "reference": "18:28-19:16"
+        }
       ]
     },
     {
       "id": "crucifixion",
-      "order": 7,
+      "order": 31,
       "period": "Crucifixion and burial",
       "title": "The crucifixion",
       "summary": "Jesus is crucified at Golgotha between two criminals, speaks from the cross, and commits his spirit to the Father.",
       "accounts": [
-        { "book": "Matthew", "reference": "27:32-56" },
-        { "book": "Mark", "reference": "15:21-41" },
-        { "book": "Luke", "reference": "23:26-49" },
-        { "book": "John", "reference": "19:17-37" }
+        {
+          "book": "Matthew",
+          "reference": "27:32-56"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:21-41"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:26-49"
+        },
+        {
+          "book": "John",
+          "reference": "19:17-37"
+        }
       ]
     },
     {
       "id": "burial",
-      "order": 8,
+      "order": 32,
       "period": "Crucifixion and burial",
       "title": "The burial",
       "summary": "Joseph of Arimathea and Nicodemus lay Jesus in a new tomb, watched by the women from Galilee.",
       "accounts": [
-        { "book": "Matthew", "reference": "27:57-61" },
-        { "book": "Mark", "reference": "15:42-47" },
-        { "book": "Luke", "reference": "23:50-56" },
-        { "book": "John", "reference": "19:38-42" }
+        {
+          "book": "Matthew",
+          "reference": "27:57-61"
+        },
+        {
+          "book": "Mark",
+          "reference": "15:42-47"
+        },
+        {
+          "book": "Luke",
+          "reference": "23:50-56"
+        },
+        {
+          "book": "John",
+          "reference": "19:38-42"
+        }
       ]
     },
     {
       "id": "empty-tomb",
-      "order": 9,
+      "order": 33,
       "period": "Resurrection",
       "title": "The empty tomb",
       "summary": "Women come at dawn, find the stone rolled away and the tomb empty, and are told that Jesus has risen.",
       "accounts": [
-        { "book": "Matthew", "reference": "28:1-10", "note": "One angel." },
-        { "book": "Mark", "reference": "16:1-8", "note": "One young man in white." },
-        { "book": "Luke", "reference": "24:1-12", "note": "Two men in dazzling clothes." },
-        { "book": "John", "reference": "20:1-10", "note": "Two angels appear later to Mary (Jn 20:12)." }
+        {
+          "book": "Matthew",
+          "reference": "28:1-10",
+          "note": "One angel."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:1-8",
+          "note": "One young man in white."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:1-12",
+          "note": "Two men in dazzling clothes."
+        },
+        {
+          "book": "John",
+          "reference": "20:1-10",
+          "note": "Two angels appear later to Mary (Jn 20:12)."
+        }
       ],
       "difficulty": true,
       "harmonization": "Matthew and Mark mention one angel; Luke records two men; John later sees two angels. A common harmonization is that two were present and the writers name only the one who spoke."
     },
     {
       "id": "mary-magdalene",
-      "order": 10,
+      "order": 34,
       "period": "Resurrection",
       "title": "Appearance to Mary Magdalene",
       "summary": "Mary weeps at the tomb, hears Jesus call her by name, and is sent to tell the disciples.",
       "accounts": [
-        { "book": "John", "reference": "20:11-18" },
-        { "book": "Matthew", "reference": "28:9-10" },
-        { "book": "Mark", "reference": "16:9-11" }
+        {
+          "book": "John",
+          "reference": "20:11-18"
+        },
+        {
+          "book": "Matthew",
+          "reference": "28:9-10"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:9-11"
+        }
       ]
     },
     {
       "id": "emmaus",
-      "order": 11,
+      "order": 35,
       "period": "Resurrection",
       "title": "The road to Emmaus",
       "summary": "Two disciples walk with the risen Jesus, who expounds Moses and the Prophets until they recognize him in the breaking of bread.",
       "accounts": [
-        { "book": "Luke", "reference": "24:13-35" },
-        { "book": "Mark", "reference": "16:12-13" }
+        {
+          "book": "Luke",
+          "reference": "24:13-35"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:12-13"
+        }
       ]
     },
     {
       "id": "upper-room",
-      "order": 12,
+      "order": 36,
       "period": "Resurrection",
       "title": "Appearance to the Eleven",
       "summary": "Jesus appears behind closed doors, shows his hands and side, and blesses the disciples; Thomas believes after seeing.",
       "accounts": [
-        { "book": "Luke", "reference": "24:36-49" },
-        { "book": "John", "reference": "20:19-29" },
-        { "book": "Mark", "reference": "16:14" }
+        {
+          "book": "Luke",
+          "reference": "24:36-49"
+        },
+        {
+          "book": "John",
+          "reference": "20:19-29"
+        },
+        {
+          "book": "Mark",
+          "reference": "16:14"
+        }
       ]
     },
     {
       "id": "great-commission",
-      "order": 13,
+      "order": 37,
       "period": "Resurrection",
       "title": "Great Commission and ascension",
       "summary": "Jesus sends the disciples to all nations, promises his presence, and ascends to the Father.",
       "accounts": [
-        { "book": "Matthew", "reference": "28:16-20", "note": "On a mountain in Galilee." },
-        { "book": "Mark", "reference": "16:15-20" },
-        { "book": "Luke", "reference": "24:44-53", "note": "Near Bethany." },
-        { "book": "John", "reference": "21:1-25", "note": "By the Sea of Tiberias, afterward." }
+        {
+          "book": "Matthew",
+          "reference": "28:16-20",
+          "note": "On a mountain in Galilee."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:15-20"
+        },
+        {
+          "book": "Luke",
+          "reference": "24:44-53",
+          "note": "Near Bethany."
+        },
+        {
+          "book": "John",
+          "reference": "21:1-25",
+          "note": "By the Sea of Tiberias, afterward."
+        }
       ],
       "difficulty": true,
       "harmonization": "The appearances are arranged differently across the Gospels: Jerusalem appearances on resurrection day (Luke, John) and Galilee meetings (Matthew, John 21). A common harmonization places Jerusalem first and the Galilee commission later, as Matthew's narrative suggests."

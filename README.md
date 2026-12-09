@@ -55,4 +55,17 @@ npm run dev      # http://localhost:5173
 npm run build
 ```
 
+## Harmony data
+
+Each pass is written per period in `harmony-parts/` and merged into
+`public/data/demo/harmony.json`:
+
+```bash
+npm run harmony
+```
+
+The merge renumbers events by period order, and
+`scripts/check-harmony.mjs` verifies every cited chapter:verse against the
+corpus before it ships.
+
 Deployed to GitHub Pages from `main` via `.github/workflows/deploy.yml`.

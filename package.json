@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "corpus": "node scripts/build-corpus.mjs"
+    "corpus": "node scripts/build-corpus.mjs",
+    "harmony": "node scripts/merge-harmony.mjs && node scripts/check-harmony.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

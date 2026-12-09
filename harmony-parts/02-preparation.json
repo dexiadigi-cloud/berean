@@ -1,0 +1,98 @@
+{
+  "events": [
+    {
+      "id": "john-ministry",
+      "order": 1,
+      "period": "Preparation",
+      "title": "The ministry of John the Baptist",
+      "summary": "John preaches repentance in the wilderness, baptizes in the Jordan, and announces the coming one who will baptize with the Holy Spirit.",
+      "accounts": [
+        { "book": "Matthew", "reference": "3:1-12" },
+        { "book": "Mark", "reference": "1:1-8" },
+        { "book": "Luke", "reference": "3:1-18" },
+        { "book": "John", "reference": "1:19-28" }
+      ]
+    },
+    {
+      "id": "baptism-jesus",
+      "order": 2,
+      "period": "Preparation",
+      "title": "The baptism of Jesus",
+      "summary": "Jesus is baptized by John; the Spirit descends like a dove and the Father declares, 'This is my beloved Son.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "3:13-17" },
+        { "book": "Mark", "reference": "1:9-11" },
+        { "book": "Luke", "reference": "3:21-22" },
+        { "book": "John", "reference": "1:29-34", "note": "John's account is the Baptist's testimony to the event." }
+      ]
+    },
+    {
+      "id": "temptation",
+      "order": 3,
+      "period": "Preparation",
+      "title": "The temptation in the wilderness",
+      "summary": "After forty days of fasting Jesus is tempted three times and answers each with Scripture; Luke notes that the devil departed until an opportune time.",
+      "accounts": [
+        { "book": "Matthew", "reference": "4:1-11" },
+        { "book": "Mark", "reference": "1:12-13" },
+        { "book": "Luke", "reference": "4:1-13" }
+      ]
+    },
+    {
+      "id": "first-disciples",
+      "order": 4,
+      "period": "Preparation",
+      "title": "Andrew and Simon follow Jesus",
+      "summary": "Andrew hears John's testimony, follows Jesus, and brings his brother Simon, who is renamed Cephas.",
+      "accounts": [{ "book": "John", "reference": "1:35-42" }]
+    },
+    {
+      "id": "philip-nathanael",
+      "order": 5,
+      "period": "Preparation",
+      "title": "Philip and Nathanael",
+      "summary": "Philip follows Jesus and brings Nathanael, who confesses him as the Son of God and King of Israel.",
+      "accounts": [{ "book": "John", "reference": "1:43-51" }]
+    },
+    {
+      "id": "cana-wedding",
+      "order": 6,
+      "period": "Preparation",
+      "title": "The wedding at Cana",
+      "summary": "Jesus turns water into wine - his first sign - and his disciples believe in him.",
+      "accounts": [{ "book": "John", "reference": "2:1-12" }]
+    },
+    {
+      "id": "nicodemus",
+      "order": 7,
+      "period": "Preparation",
+      "title": "Jesus teaches Nicodemus",
+      "summary": "Jesus tells the Pharisee Nicodemus, 'Unless one is born again, he cannot see the kingdom of God,' and speaks of God's love for the world.",
+      "accounts": [{ "book": "John", "reference": "2:23-25, 3:1-21" }]
+    },
+    {
+      "id": "john-testimony",
+      "order": 8,
+      "period": "Preparation",
+      "title": "John's final testimony",
+      "summary": "John explains, 'He must increase, but I must decrease,' and declares that the Father has given all things into the Son's hands.",
+      "accounts": [{ "book": "John", "reference": "3:22-36" }]
+    },
+    {
+      "id": "samaritan-woman",
+      "order": 9,
+      "period": "Preparation",
+      "title": "The Samaritan woman at the well",
+      "summary": "Jesus offers living water and speaks of worship in spirit and truth; the woman says, 'I know that Messiah is coming,' and Jesus answers, 'I who speak to you am he.'",
+      "accounts": [{ "book": "John", "reference": "4:1-42" }]
+    },
+    {
+      "id": "nobleman-son",
+      "order": 10,
+      "period": "Preparation",
+      "title": "The healing of the nobleman's son",
+      "summary": "In Cana Jesus tells a royal official, 'Your son lives,' and the boy is healed - the second sign in Galilee.",
+      "accounts": [{ "book": "John", "reference": "4:43-54" }]
+    }
+  ]
+}
