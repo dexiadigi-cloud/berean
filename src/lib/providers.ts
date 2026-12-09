@@ -1,0 +1,147 @@
+// Provider layer. SubQ Savant is the primary/default target; every other
+// provider is reached through the same OpenAI-compatible Chat Completions shape.
+
+export interface ProviderPreset {
+  id: string
+  label: string
+  baseUrl: string
+  model: string
+  requiresKey: boolean
+  note?: string
+}
+
+export const PROVIDER_PRESETS: ProviderPreset[] = [
+  {
+    id: 'subq',
+    label: 'SubQ Savant (primary)',
+    baseUrl: 'https://api.subq.ai/v1',
+    model: 'subq-savant-1.4',
+    requiresKey: true,
+    note: 'The whole-corpus default. Up to 4M tokens of context.',
+  },
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    baseUrl: 'https://api.openai.com/v1',
+    model: '',
+    requiresKey: true,
+  },
+  {
+    id: 'anthropic',
+    label: 'Anthropic',
+    baseUrl: 'https://api.anthropic.com/v1',
+    model: '',
+    requiresKey: true,
+    note: 'Uses the OpenAI-compatible endpoint.',
+  },
+  {
+    id: 'gemini',
+    label: 'Google Gemini',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    model: '',
+    requiresKey: true,
+    note: 'Uses the OpenAI-compatible endpoint.',
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama (local)',
+    baseUrl: 'http://localhost:11434/v1',
+    model: '',
+    requiresKey: false,
+  },
+  {
+    id: 'custom',
+    label: 'Custom (OpenAI-compatible)',
+    baseUrl: '',
+    model: '',
+    requiresKey: false,
+  },
+]
+
+export interface ProviderConfig {
+  presetId: string
+  label: string
+  baseUrl: string
+  model: string
+  apiKey: string
+}
+
+export interface ChatMessage {
+  role: 'system' | 'user' | 'assistant'
+  content: string
+}
+
+const STORAGE_KEY = 'berean.provider'
+
+export function loadProvider(): ProviderConfig | null {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as ProviderConfig) : null
+  } catch {
+    return null
+  }
+}
+
+export function saveProvider(config: ProviderConfig | null): void {
+  if (config) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(config))
+  else sessionStorage.removeItem(STORAGE_KEY)
+}
+
+interface ChatCompletionResponse {
+  choices?: { message?: { content?: string } }[]
+}
+
+export async function chatComplete(opts: {
+  config: ProviderConfig
+  messages: ChatMessage[]
+  jsonSchema?: Record<string, unknown>
+  signal?: AbortSignal
+}): Promise<string> {
+  const { config, messages, jsonSchema, signal } = opts
+  const base = config.baseUrl.replace(/\/+$/, '')
+
+  async function send(responseFormat?: unknown): Promise<ChatCompletionResponse> {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    if (config.apiKey) headers.Authorization = `Bearer ${config.apiKey}`
+
+    const body: Record<string, unknown> = { model: config.model, messages }
+    if (responseFormat) body.response_format = responseFormat
+
+    const res = await fetch(`${base}/chat/completions`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+      signal,
+    })
+
+    if (!res.ok) {
+      const text = await res.text().catch(() => '')
+      throw new Error(`${res.status} ${res.statusText}${text ? ` - ${text.slice(0, 400)}` : ''}`)
+    }
+    return (await res.json()) as ChatCompletionResponse
+  }
+
+  let data: ChatCompletionResponse
+  try {
+    data = await send(
+      jsonSchema
+        ? { type: 'json_schema', json_schema: { name: 'berean_pass', schema: jsonSchema, strict: false } }
+        : undefined,
+    )
+  } catch (err) {
+    // Not every OpenAI-compatible provider supports json_schema; fall back to
+    // plain JSON mode, then to no response_format at all.
+    if (!jsonSchema) throw err
+    try {
+      data = await send({ type: 'json_object' })
+    } catch {
+      data = await send()
+    }
+  }
+
+  const content = data.choices?.[0]?.message?.content
+  if (typeof content !== 'string' || content.length === 0) {
+    throw new Error('The provider returned no message content.')
+  }
+  return content
+}

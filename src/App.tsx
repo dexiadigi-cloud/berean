@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import ConnectDialog from './components/ConnectDialog'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
+import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import type { Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
 
 type LensId = 'harmony' | 'chronicle' | 'forge'
@@ -11,6 +13,61 @@ const LENSES: { id: LensId; label: string; blurb: string }[] = [
 ]
 
 const GOSPELS = ['matthew', 'mark', 'luke', 'john']
+
+const HARMONY_PROMPT = `You are Berean, a whole-corpus Scripture workbench.
+Build a harmony of the four Gospels: every event in the life of Jesus, in order, aligned across all four accounts.
+
+Rules:
+- Cite each Gospel that records an event with chapter:verse ranges (e.g. "21:1-11"). Never invent a reference.
+- Group events into periods such as "Birth and infancy", "Baptism and temptation", "Galilean ministry", "Passion week", "Resurrection".
+- Where the accounts appear to differ, set difficulty true and give a proposed harmonization using historical-grammatical interpretation. Be fair: say when a question is disputed.
+- Order events chronologically.
+
+Return ONLY JSON of this shape:
+{"events":[{"id":string,"order":number,"period":string,"title":string,"summary":string,"accounts":[{"book":string,"reference":string,"note"?:string}],"difficulty"?:boolean,"harmonization"?:string}]}`
+
+const HARMONY_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    events: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          order: { type: 'integer' },
+          period: { type: 'string' },
+          title: { type: 'string' },
+          summary: { type: 'string' },
+          accounts: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                book: { type: 'string' },
+                reference: { type: 'string' },
+                note: { type: 'string' },
+              },
+              required: ['book', 'reference'],
+            },
+          },
+          difficulty: { type: 'boolean' },
+          harmonization: { type: 'string' },
+        },
+        required: ['id', 'order', 'period', 'title', 'summary', 'accounts'],
+      },
+    },
+  },
+  required: ['events'],
+}
+
+function extractJson(text: string): string {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  if (fenced) return fenced[1].trim()
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  return start >= 0 && end > start ? text.slice(start, end + 1) : text
+}
 
 function compact(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`
@@ -28,9 +85,12 @@ export default function App() {
   const [books, setBooks] = useState<Book[]>([])
   const [lens, setLens] = useState<LensId>('harmony')
   const [busy, setBusy] = useState(false)
+  const [running, setRunning] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
+  const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
+  const [connectOpen, setConnectOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -81,6 +141,52 @@ export default function App() {
     }
   }
 
+  async function runHarmony() {
+    if (!provider || gospelCount < 4) return
+    setRunning(true)
+    setError(null)
+    try {
+      const corpus = books
+        .filter((b) => GOSPELS.includes(b.name.toLowerCase()))
+        .map(
+          (b) =>
+            `# ${b.name}\n` +
+            b.chapters
+              .map((c) => c.verses.map((v) => `${c.chapter}:${v.verse} ${v.text}`).join('\n'))
+              .join('\n'),
+        )
+        .join('\n\n')
+
+      const content = await chatComplete({
+        config: provider,
+        messages: [
+          { role: 'system', content: HARMONY_PROMPT },
+          { role: 'user', content: `Here is the complete text of the four Gospels.\n\n${corpus}` },
+        ],
+        jsonSchema: HARMONY_SCHEMA,
+      })
+
+      const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
+      if (!Array.isArray(parsed.events) || parsed.events.length === 0) {
+        throw new Error('The model returned no harmony events.')
+      }
+
+      setHarmony({
+        translation: translation?.name ?? '',
+        generatedBy: `live pass · ${provider.label} · ${provider.model}`,
+        generatedAt: new Date().toISOString().slice(0, 10),
+        scope: 'Full harmony pass',
+        corpusTokens: stats.tokens,
+        events: parsed.events,
+      })
+      setSelectedEvent(null)
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setRunning(false)
+    }
+  }
+
   const periods = useMemo(() => {
     if (!harmony) return []
     const groups = new Map<string, HarmonyEvent[]>()
@@ -103,6 +209,9 @@ export default function App() {
           </div>
         </div>
         <div className="masthead-meta">
+          <button className="ghost connect" onClick={() => setConnectOpen(true)}>
+            {provider ? `Live · ${provider.label}` : 'Connect model'}
+          </button>
           <span className="pill">SubQ Savant · subq-savant-1.4</span>
           <span className="masthead-note">one request · whole corpus · no chunking, no RAG</span>
         </div>
@@ -195,6 +304,23 @@ export default function App() {
                 {books.length > 0 && <span className="readiness-tokens">· ~{compact(stats.tokens)} tokens</span>}
               </div>
 
+              <div className="pass-actions">
+                {provider ? (
+                  <button onClick={runHarmony} disabled={gospelCount < 4 || running}>
+                    {running
+                      ? 'Reading the whole corpus…'
+                      : `Run harmony pass · ${provider.model || provider.label}`}
+                  </button>
+                ) : (
+                  <button className="ghost" onClick={() => setConnectOpen(true)}>
+                    Connect a model to run live
+                  </button>
+                )}
+                <span className="pass-note">
+                  Demo pass is precomputed. A live pass sends the whole corpus in one request.
+                </span>
+              </div>
+
               {gospelCount < 4 && (
                 <div className="empty-state">
                   <h3>Load the four Gospels</h3>
@@ -211,7 +337,8 @@ export default function App() {
               {harmony ? (
                 <div className="harmony-table">
                   <p className="pass-meta">
-                    {harmony.scope} · {harmony.translation} · precomputed in one long-context pass
+                    {harmony.scope} · {harmony.translation} · {harmony.generatedBy}
+                    {harmony.corpusTokens ? ` · ~${compact(harmony.corpusTokens)} tokens in context` : ''}
                   </p>
                   {periods.map(([period, events]) => (
                     <section key={period}>
@@ -306,6 +433,17 @@ export default function App() {
         <span>Berean · built for the Subquadratic Contextmaxxing Competition</span>
         <span>Scripture: public-domain translations (BSB, KJV)</span>
       </footer>
+
+      <ConnectDialog
+        open={connectOpen}
+        initial={provider}
+        onClose={() => setConnectOpen(false)}
+        onSave={(config) => {
+          saveProvider(config)
+          setProvider(config)
+          setConnectOpen(false)
+        }}
+      />
     </div>
   )
 }

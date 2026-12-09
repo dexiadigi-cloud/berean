@@ -30,7 +30,10 @@ Two modes:
   JSON in `public/data/demo/`. Every pass is labeled with the corpus size it
   saw. `scripts/generate.mjs` regenerates them from the live API when
   `SUBQ_API_KEY` is set.
-- **Live mode**: bring your own SubQ API key.
+- **Live mode**: connect a model in the app. SubQ Savant is the default;
+  any OpenAI-compatible API also works (OpenAI, Anthropic compat, Gemini
+  compat, Ollama, or a custom base URL). Keys are kept only in the tab's
+  session storage.
 
 ## Data
 
