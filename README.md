@@ -79,4 +79,15 @@ The merge renumbers events by period order, and
 `scripts/check-harmony.mjs` verifies every cited chapter:verse against the
 corpus before it ships.
 
+## Testing
+
+```bash
+npm test   # unit tests for the in-app citation verifier
+```
+
+## License
+
+MIT - see [LICENSE](LICENSE). The Berean name and logo are reserved by the
+project owner; see [NOTICE](NOTICE).
+
 Deployed to GitHub Pages from `main` via `.github/workflows/deploy.yml`.

@@ -88,7 +88,7 @@ export default function RunPanel({
       </p>
 
       {verification && (
-        <div className={`verify ${verification.ok ? 'ok' : 'bad'}`}>
+        <div className={`verify ${verification.ok ? 'ok' : 'bad'}`} role="status" aria-live="polite">
           <div className="verify-head">
             <strong>{verification.ok ? 'Verified' : 'Verification failed'}</strong>
             <span>

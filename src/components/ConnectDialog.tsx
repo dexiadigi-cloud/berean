@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useDialogFocus } from '../lib/useDialogFocus'
 import { chatComplete, PROVIDER_PRESETS, type ProviderConfig } from '../lib/providers'
 
 interface Props {
@@ -16,6 +17,8 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
   const [model, setModel] = useState(initial?.model ?? PROVIDER_PRESETS[0].model)
   const [apiKey, setApiKey] = useState(initial?.apiKey ?? '')
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
+  const modalRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(open, modalRef)
 
   useEffect(() => {
     if (!open) return
@@ -72,6 +75,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
         role="dialog"
         aria-modal="true"
         aria-label="Connect a model"
+        ref={modalRef}
         onClick={(e) => e.stopPropagation()}
       >
         <h2>Connect a model</h2>

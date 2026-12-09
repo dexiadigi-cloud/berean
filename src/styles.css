@@ -189,6 +189,7 @@ button.ghost:hover:not(:disabled) {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex-wrap: wrap;
 }
 
 .pill {
@@ -1145,7 +1146,10 @@ button.ghost.danger {
   color: var(--gold);
 }
 
-.about h1 {
+.about .about-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink-strong);
   font-size: 58px;
   line-height: 1;
   margin: 10px 0 6px;
@@ -1322,7 +1326,7 @@ button.ghost.danger {
     grid-template-columns: 1fr;
   }
 
-  .about h1 {
+  .about .about-title {
     font-size: 44px;
   }
 
@@ -1342,6 +1346,7 @@ button.ghost.danger {
   justify-content: space-between;
   gap: 16px;
   align-items: flex-start;
+  flex-wrap: wrap;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: rgba(201, 161, 92, 0.03);
@@ -1839,4 +1844,28 @@ button.ghost.danger {
 
 .period-chips .chip.active em {
   color: #362c19;
+}
+
+.harmony-tools {
+  margin: 14px 0 0;
+}
+
+.harmony-search {
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+
+.harmony-search:focus {
+  outline: 2px solid rgba(201, 161, 92, 0.55);
+  outline-offset: 1px;
+}
+
+.harmony-search::placeholder {
+  color: var(--faint);
 }

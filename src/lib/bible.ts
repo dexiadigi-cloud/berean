@@ -18,12 +18,6 @@ export async function loadBooks(translationId: string, slugs: string[]): Promise
   return Promise.all(slugs.map((slug) => loadBook(translationId, slug)))
 }
 
-export function countVerses(books: Book[]): number {
-  let verses = 0
-  for (const book of books) for (const chapter of book.chapters) verses += chapter.verses.length
-  return verses
-}
-
 export function corpusStats(books: Book[]) {
   let verses = 0
   let chars = 0

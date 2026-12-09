@@ -1,14 +1,20 @@
+import { useRef } from 'react'
+import { useDialogFocus } from '../lib/useDialogFocus'
+
 interface Props {
   onClose: () => void
 }
 
 export default function About({ onClose }: Props) {
+  const overlayRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(true, overlayRef)
+
   return (
-    <div className="about-overlay">
+    <div className="about-overlay" ref={overlayRef}>
       <article className="about">
         <header className="about-head">
           <span className="about-eyebrow">About</span>
-          <h1>Berean</h1>
+          <p className="about-title">Berean</p>
           <p className="about-tagline">A whole-corpus Scripture workbench.</p>
           <button className="ghost" onClick={onClose}>
             Back to the workbench

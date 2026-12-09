@@ -98,6 +98,7 @@ export default function App() {
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [periodFilter, setPeriodFilter] = useState('all')
+  const [query, setQuery] = useState('')
   const [art, setArt] = useState<ArtIndex>({})
   const [verification, setVerification] = useState<VerificationReport | null>(null)
   const [phase, setPhase] = useState<'idle' | 'reading' | 'auditing'>('idle')
@@ -286,6 +287,24 @@ export default function App() {
     return [...groups.entries()]
   }, [harmony])
 
+  const visiblePeriods = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return periods
+      .filter(([period]) => periodFilter === 'all' || period === periodFilter)
+      .map(([period, events]) => {
+        const visible = q
+          ? events.filter(
+              (event) =>
+                event.title.toLowerCase().includes(q) ||
+                event.summary.toLowerCase().includes(q) ||
+                event.accounts.some((a) => `${a.book} ${a.reference}`.toLowerCase().includes(q)),
+            )
+          : events
+        return [period, visible] as const
+      })
+      .filter(([, events]) => events.length > 0)
+  }, [periods, periodFilter, query])
+
   return (
     <div className="app">
       <header className="masthead">
@@ -445,6 +464,17 @@ export default function App() {
                     {harmony.scope} · {harmony.translation} · {harmony.generatedBy}
                     {harmony.corpusTokens ? ` · ~${compact(harmony.corpusTokens)} tokens in context` : ''}
                   </p>
+                  <div className="harmony-tools">
+                    <input
+                      className="harmony-search"
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search events, summaries, references…"
+                      aria-label="Search harmony events"
+                    />
+                  </div>
+
                   {periods.length > 1 && (
                     <div className="period-chips">
                       <button
@@ -465,9 +495,11 @@ export default function App() {
                     </div>
                   )}
 
-                  {periods
-                    .filter(([period]) => periodFilter === 'all' || period === periodFilter)
-                    .map(([period, events]) => (
+                  {visiblePeriods.length === 0 && (
+                    <p className="muted-note">No events match that filter.</p>
+                  )}
+
+                  {visiblePeriods.map(([period, events]) => (
                     <section key={period}>
                       <h3 className="period">{period}</h3>
                       {events.map((event) => {
