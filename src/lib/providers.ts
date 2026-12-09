@@ -129,9 +129,11 @@ export async function chatComplete(opts: {
         : undefined,
     )
   } catch (err) {
-    // Not every OpenAI-compatible provider supports json_schema; fall back to
-    // plain JSON mode, then to no response_format at all.
+    // Only fall back when the provider rejects the response_format itself; an
+    // auth or network error must surface, not be retried three times.
     if (!jsonSchema) throw err
+    const message = err instanceof Error ? err.message : String(err)
+    if (!/response_format|json_schema|json_object|unsupported|not supported/i.test(message)) throw err
     try {
       data = await send({ type: 'json_object' })
     } catch {

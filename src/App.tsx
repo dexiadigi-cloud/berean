@@ -97,6 +97,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
+  const [periodFilter, setPeriodFilter] = useState('all')
   const [art, setArt] = useState<ArtIndex>({})
   const [verification, setVerification] = useState<VerificationReport | null>(null)
   const [phase, setPhase] = useState<'idle' | 'reading' | 'auditing'>('idle')
@@ -157,6 +158,16 @@ export default function App() {
     }
     setVerification(verifyHarmony(harmony.events, books))
   }, [harmony, books])
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      setConnectOpen(false)
+      setAboutOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   const translation = translations.find((t) => t.id === translationId)
   const stats = useMemo(() => corpusStats(books), [books])
@@ -255,6 +266,7 @@ export default function App() {
         events,
       })
       setSelectedEvent(null)
+      setPeriodFilter('all')
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -414,7 +426,7 @@ export default function App() {
                 onToggleAudit={setAuditEnabled}
               />
 
-              {gospelCount < 4 && (
+              {gospelCount < 4 && !harmony && (
                 <div className="empty-state">
                   <h3>Load the four Gospels</h3>
                   <p>
@@ -433,7 +445,29 @@ export default function App() {
                     {harmony.scope} · {harmony.translation} · {harmony.generatedBy}
                     {harmony.corpusTokens ? ` · ~${compact(harmony.corpusTokens)} tokens in context` : ''}
                   </p>
-                  {periods.map(([period, events]) => (
+                  {periods.length > 1 && (
+                    <div className="period-chips">
+                      <button
+                        className={periodFilter === 'all' ? 'chip active' : 'chip'}
+                        onClick={() => setPeriodFilter('all')}
+                      >
+                        All <em>{harmony.events.length}</em>
+                      </button>
+                      {periods.map(([period, events]) => (
+                        <button
+                          key={period}
+                          className={periodFilter === period ? 'chip active' : 'chip'}
+                          onClick={() => setPeriodFilter(period)}
+                        >
+                          {period} <em>{events.length}</em>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {periods
+                    .filter(([period]) => periodFilter === 'all' || period === periodFilter)
+                    .map(([period, events]) => (
                     <section key={period}>
                       <h3 className="period">{period}</h3>
                       {events.map((event) => {

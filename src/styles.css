@@ -6,7 +6,7 @@
   --ink: #ede3cf;
   --ink-strong: #f7efdd;
   --muted: #a2947c;
-  --faint: #6d6250;
+  --faint: #8f8471;
   --line: #2c2519;
   --line-strong: #3d3322;
   --gold: #c9a15c;
@@ -1799,4 +1799,44 @@ button.ghost.danger {
 
 .forge-check .refs {
   margin-top: 4px;
+}
+
+.period-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+
+.period-chips .chip {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.period-chips .chip em {
+  font-style: normal;
+  color: var(--faint);
+  margin-left: 4px;
+}
+
+.period-chips .chip:hover:not(:disabled) {
+  background: rgba(201, 161, 92, 0.08);
+  box-shadow: none;
+  filter: none;
+}
+
+.period-chips .chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #17130d;
+  font-weight: 600;
+}
+
+.period-chips .chip.active em {
+  color: #362c19;
 }
