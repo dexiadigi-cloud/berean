@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import About from './components/About'
 import ConnectDialog from './components/ConnectDialog'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
@@ -91,6 +92,7 @@ export default function App() {
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -209,6 +211,9 @@ export default function App() {
           </div>
         </div>
         <div className="masthead-meta">
+          <button className="linkish" onClick={() => setAboutOpen(true)}>
+            About
+          </button>
           <button className="ghost connect" onClick={() => setConnectOpen(true)}>
             {provider ? `Live · ${provider.label}` : 'Connect model'}
           </button>
@@ -433,6 +438,8 @@ export default function App() {
         <span>Berean · built for the Subquadratic Contextmaxxing Competition</span>
         <span>Scripture: public-domain translations (BSB, KJV)</span>
       </footer>
+
+      {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
 
       <ConnectDialog
         open={connectOpen}
