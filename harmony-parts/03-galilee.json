@@ -1,0 +1,387 @@
+{
+  "events": [
+    {
+      "id": "return-galilee",
+      "order": 1,
+      "period": "Galilean ministry",
+      "title": "Jesus returns to Galilee and preaches",
+      "summary": "Jesus withdraws to Galilee, teaches in the synagogues, and proclaims, 'The kingdom of heaven is at hand.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "4:12-17" },
+        { "book": "Mark", "reference": "1:14-15" },
+        { "book": "Luke", "reference": "4:14-15" }
+      ]
+    },
+    {
+      "id": "nazareth-rejection",
+      "order": 2,
+      "period": "Galilean ministry",
+      "title": "Rejected at Nazareth",
+      "summary": "Jesus reads Isaiah in the synagogue, claims the prophecy for himself, and is driven out; he passes through the crowd.",
+      "accounts": [
+        { "book": "Luke", "reference": "4:16-30" },
+        { "book": "Matthew", "reference": "13:54-58", "note": "Placed later in the narrative." },
+        { "book": "Mark", "reference": "6:1-6", "note": "Placed later in the narrative." }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke places this visit at the beginning of the ministry; Matthew and Mark place a rejection at the end of the Galilean period. Some harmonists hold there were two visits to Nazareth; others hold one visit whose position differs because each Gospel arranges material purposefully. The question is disputed."
+    },
+    {
+      "id": "call-first-disciples",
+      "order": 3,
+      "period": "Galilean ministry",
+      "title": "The call of Simon, Andrew, James and John",
+      "summary": "By the Sea of Galilee Jesus calls the fishermen, who leave their nets and follow him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "4:18-22" },
+        { "book": "Mark", "reference": "1:16-20" },
+        { "book": "Luke", "reference": "5:1-11", "note": "Includes the catch of fish." }
+      ]
+    },
+    {
+      "id": "capernaum-demoniac",
+      "order": 4,
+      "period": "Galilean ministry",
+      "title": "The demoniac in the Capernaum synagogue",
+      "summary": "Jesus casts out an unclean spirit, and the crowd marvels at his authority over unclean spirits.",
+      "accounts": [
+        { "book": "Mark", "reference": "1:21-28" },
+        { "book": "Luke", "reference": "4:31-37" }
+      ]
+    },
+    {
+      "id": "peters-mother-in-law",
+      "order": 5,
+      "period": "Galilean ministry",
+      "title": "Healing Peter's mother-in-law",
+      "summary": "Jesus heals her fever, and at evening he heals many sick and casts out many demons.",
+      "accounts": [
+        { "book": "Matthew", "reference": "8:14-17" },
+        { "book": "Mark", "reference": "1:29-34" },
+        { "book": "Luke", "reference": "4:38-41" }
+      ]
+    },
+    {
+      "id": "galilee-tour",
+      "order": 6,
+      "period": "Galilean ministry",
+      "title": "The preaching tour of Galilee",
+      "summary": "Jesus rises early to pray and then preaches in the synagogues of Galilee, healing the sick, as great crowds follow him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "4:23-25" },
+        { "book": "Mark", "reference": "1:35-39" },
+        { "book": "Luke", "reference": "4:42-44" }
+      ]
+    },
+    {
+      "id": "cleansing-leper",
+      "order": 7,
+      "period": "Galilean ministry",
+      "title": "The cleansing of a leper",
+      "summary": "Jesus touches a leper and makes him clean; the man spreads the news, and Jesus withdraws to lonely places.",
+      "accounts": [
+        { "book": "Matthew", "reference": "8:1-4" },
+        { "book": "Mark", "reference": "1:40-45" },
+        { "book": "Luke", "reference": "5:12-16" }
+      ]
+    },
+    {
+      "id": "healing-paralytic",
+      "order": 8,
+      "period": "Galilean ministry",
+      "title": "The paralytic lowered through the roof",
+      "summary": "Jesus forgives the paralytic's sins, answers the scribes' charge of blasphemy, and heals him before them all.",
+      "accounts": [
+        { "book": "Matthew", "reference": "9:1-8" },
+        { "book": "Mark", "reference": "2:1-12" },
+        { "book": "Luke", "reference": "5:17-26" }
+      ]
+    },
+    {
+      "id": "call-matthew",
+      "order": 9,
+      "period": "Galilean ministry",
+      "title": "The call of Matthew",
+      "summary": "Jesus calls the tax collector Levi/Matthew, dines with sinners, and says, 'I desire mercy, and not sacrifice.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "9:9-13" },
+        { "book": "Mark", "reference": "2:13-17" },
+        { "book": "Luke", "reference": "5:27-32" }
+      ]
+    },
+    {
+      "id": "question-fasting",
+      "order": 10,
+      "period": "Galilean ministry",
+      "title": "The question about fasting",
+      "summary": "Jesus explains that the bridegroom is present, and tells the parables of the old garment and the old wineskins.",
+      "accounts": [
+        { "book": "Matthew", "reference": "9:14-17" },
+        { "book": "Mark", "reference": "2:18-22" },
+        { "book": "Luke", "reference": "5:33-39" }
+      ]
+    },
+    {
+      "id": "sabbath-grain",
+      "order": 11,
+      "period": "Galilean ministry",
+      "title": "Plucking grain on the Sabbath",
+      "summary": "Jesus defends his disciples by the example of David and declares, 'The Son of Man is lord of the Sabbath.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "12:1-8" },
+        { "book": "Mark", "reference": "2:23-28" },
+        { "book": "Luke", "reference": "6:1-5" }
+      ]
+    },
+    {
+      "id": "withered-hand",
+      "order": 12,
+      "period": "Galilean ministry",
+      "title": "The man with a withered hand",
+      "summary": "On the Sabbath Jesus heals the man's hand, and the Pharisees leave to plot against him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "12:9-14" },
+        { "book": "Mark", "reference": "3:1-6" },
+        { "book": "Luke", "reference": "6:6-11" }
+      ]
+    },
+    {
+      "id": "choosing-twelve",
+      "order": 13,
+      "period": "Galilean ministry",
+      "title": "The choosing of the Twelve",
+      "summary": "After a night of prayer Jesus appoints twelve apostles to be with him and to be sent out.",
+      "accounts": [
+        { "book": "Matthew", "reference": "10:1-4" },
+        { "book": "Mark", "reference": "3:13-19" },
+        { "book": "Luke", "reference": "6:12-16" }
+      ]
+    },
+    {
+      "id": "sermon-mount",
+      "order": 14,
+      "period": "Galilean ministry",
+      "title": "The Sermon on the Mount",
+      "summary": "Jesus teaches the Beatitudes, the Lord's Prayer, and the righteousness of the kingdom, closing with the houses built on rock and sand.",
+      "accounts": [
+        { "book": "Matthew", "reference": "5:1-7:29" },
+        { "book": "Luke", "reference": "6:20-49", "note": "A shorter sermon delivered on a level place." }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew records a long sermon on a mountain; Luke records a shorter one on a level place. Many harmonists see one occasion with Matthew arranged topically and Luke abridged; others see two similar sermons. The question is disputed."
+    },
+    {
+      "id": "centurion-servant",
+      "order": 15,
+      "period": "Galilean ministry",
+      "title": "Healing the centurion's servant",
+      "summary": "A Roman centurion asks for his servant to be healed; Jesus marvels at his faith, and the servant is healed at a distance.",
+      "accounts": [
+        { "book": "Matthew", "reference": "8:5-13" },
+        { "book": "Luke", "reference": "7:1-10" }
+      ]
+    },
+    {
+      "id": "widows-son-nain",
+      "order": 16,
+      "period": "Galilean ministry",
+      "title": "Raising the widow's son at Nain",
+      "summary": "Jesus raises the only son of a widow, and the crowd declares that a great prophet has arisen.",
+      "accounts": [{ "book": "Luke", "reference": "7:11-17" }]
+    },
+    {
+      "id": "johns-question",
+      "order": 17,
+      "period": "Galilean ministry",
+      "title": "John's question from prison",
+      "summary": "John sends disciples to ask, 'Are you the one who is to come?'; Jesus answers by his works and praises John.",
+      "accounts": [
+        { "book": "Matthew", "reference": "11:2-19" },
+        { "book": "Luke", "reference": "7:18-35" }
+      ]
+    },
+    {
+      "id": "sinful-woman-anoints",
+      "order": 18,
+      "period": "Galilean ministry",
+      "title": "The sinful woman anoints Jesus",
+      "summary": "A woman washes his feet with tears, and Jesus tells Simon that the one forgiven much loves much.",
+      "accounts": [{ "book": "Luke", "reference": "7:36-50" }]
+    },
+    {
+      "id": "parable-sower",
+      "order": 19,
+      "period": "Galilean ministry",
+      "title": "The parable of the sower",
+      "summary": "The seed falls on four soils, and Jesus explains that the good soil is the one who hears the word and bears fruit.",
+      "accounts": [
+        { "book": "Matthew", "reference": "13:1-23" },
+        { "book": "Mark", "reference": "4:1-20" },
+        { "book": "Luke", "reference": "8:4-15" }
+      ]
+    },
+    {
+      "id": "stilling-storm",
+      "order": 20,
+      "period": "Galilean ministry",
+      "title": "Stilling the storm",
+      "summary": "Jesus rebukes the wind and sea, and the disciples ask, 'Who then is this, that even the wind and the sea obey him?'",
+      "accounts": [
+        { "book": "Matthew", "reference": "8:23-27" },
+        { "book": "Mark", "reference": "4:35-41" },
+        { "book": "Luke", "reference": "8:22-25" }
+      ]
+    },
+    {
+      "id": "gerasene-demoniac",
+      "order": 21,
+      "period": "Galilean ministry",
+      "title": "The Gerasene demoniac",
+      "summary": "Jesus frees a man possessed by many demons; the man is sent home to tell what the Lord has done for him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "8:28-34", "note": "Two demoniacs." },
+        { "book": "Mark", "reference": "5:1-20" },
+        { "book": "Luke", "reference": "8:26-39" }
+      ]
+    },
+    {
+      "id": "jairus-bleeding-woman",
+      "order": 22,
+      "period": "Galilean ministry",
+      "title": "Jairus' daughter and the bleeding woman",
+      "summary": "A woman is healed by touching his garment, and the daughter of Jairus is raised: 'Talitha koum.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "9:18-26" },
+        { "book": "Mark", "reference": "5:21-43" },
+        { "book": "Luke", "reference": "8:40-56" }
+      ]
+    },
+    {
+      "id": "death-john-baptist",
+      "order": 23,
+      "period": "Galilean ministry",
+      "title": "The death of John the Baptist",
+      "summary": "Herod has John beheaded at a banquet, and John's disciples bury him and tell Jesus.",
+      "accounts": [
+        { "book": "Matthew", "reference": "14:1-12" },
+        { "book": "Mark", "reference": "6:14-29" },
+        { "book": "Luke", "reference": "9:7-9" }
+      ]
+    },
+    {
+      "id": "feeding-five-thousand",
+      "order": 24,
+      "period": "Galilean ministry",
+      "title": "The feeding of the five thousand",
+      "summary": "Jesus takes five loaves and two fish, blesses them, and feeds a crowd of five thousand men besides women and children, with twelve baskets left over.",
+      "accounts": [
+        { "book": "Matthew", "reference": "14:13-21" },
+        { "book": "Mark", "reference": "6:30-44" },
+        { "book": "Luke", "reference": "9:10-17" },
+        { "book": "John", "reference": "6:1-15" }
+      ]
+    },
+    {
+      "id": "walking-water",
+      "order": 25,
+      "period": "Galilean ministry",
+      "title": "Walking on the water",
+      "summary": "Jesus comes to the disciples on the sea, Peter walks toward him, and the wind calms when Jesus enters the boat.",
+      "accounts": [
+        { "book": "Matthew", "reference": "14:22-33", "note": "Includes Peter walking." },
+        { "book": "Mark", "reference": "6:45-52" },
+        { "book": "John", "reference": "6:16-21" }
+      ]
+    },
+    {
+      "id": "bread-of-life",
+      "order": 26,
+      "period": "Galilean ministry",
+      "title": "The bread of life discourse",
+      "summary": "In Capernaum Jesus says, 'I am the bread of life,' and many disciples turn back when he speaks of eating his flesh and drinking his blood.",
+      "accounts": [{ "book": "John", "reference": "6:22-71" }]
+    },
+    {
+      "id": "syrophoenician-woman",
+      "order": 27,
+      "period": "Galilean ministry",
+      "title": "The Syrophoenician woman",
+      "summary": "A Gentile woman asks for her daughter's healing; Jesus commends her faith, and the demon leaves.",
+      "accounts": [
+        { "book": "Matthew", "reference": "15:21-28" },
+        { "book": "Mark", "reference": "7:24-30" }
+      ]
+    },
+    {
+      "id": "feeding-four-thousand",
+      "order": 28,
+      "period": "Galilean ministry",
+      "title": "The feeding of the four thousand",
+      "summary": "Jesus feeds four thousand with seven loaves and a few fish, and seven baskets are left over.",
+      "accounts": [
+        { "book": "Matthew", "reference": "15:29-38" },
+        { "book": "Mark", "reference": "8:1-9" }
+      ]
+    },
+    {
+      "id": "peters-confession",
+      "order": 29,
+      "period": "Galilean ministry",
+      "title": "Peter's confession",
+      "summary": "At Caesarea Philippi Peter confesses, 'You are the Christ, the Son of the living God,' and Jesus blesses him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "16:13-20" },
+        { "book": "Mark", "reference": "8:27-30" },
+        { "book": "Luke", "reference": "9:18-21" }
+      ]
+    },
+    {
+      "id": "first-prediction",
+      "order": 30,
+      "period": "Galilean ministry",
+      "title": "The first prediction of the passion",
+      "summary": "Jesus foretells his death and resurrection, rebukes Peter, and calls the crowd to take up their cross and follow him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "16:21-28" },
+        { "book": "Mark", "reference": "8:31-9:1" },
+        { "book": "Luke", "reference": "9:22-27" }
+      ]
+    },
+    {
+      "id": "transfiguration",
+      "order": 31,
+      "period": "Galilean ministry",
+      "title": "The Transfiguration",
+      "summary": "Jesus is transfigured before Peter, James and John; Moses and Elijah appear, and the Father says, 'This is my beloved Son.'",
+      "accounts": [
+        { "book": "Matthew", "reference": "17:1-8" },
+        { "book": "Mark", "reference": "9:2-8" },
+        { "book": "Luke", "reference": "9:28-36" }
+      ]
+    },
+    {
+      "id": "epileptic-boy",
+      "order": 32,
+      "period": "Galilean ministry",
+      "title": "The healing of the epileptic boy",
+      "summary": "The disciples cannot heal the boy; Jesus does, and tells them that this kind comes out only by prayer and fasting.",
+      "accounts": [
+        { "book": "Matthew", "reference": "17:14-21" },
+        { "book": "Mark", "reference": "9:14-29" },
+        { "book": "Luke", "reference": "9:37-43" }
+      ]
+    },
+    {
+      "id": "second-prediction",
+      "order": 33,
+      "period": "Galilean ministry",
+      "title": "The second prediction of the passion",
+      "summary": "Jesus again foretells his death and resurrection, and the disciples are afraid to ask him.",
+      "accounts": [
+        { "book": "Matthew", "reference": "17:22-23" },
+        { "book": "Mark", "reference": "9:30-32" },
+        { "book": "Luke", "reference": "9:43-45" }
+      ]
+    }
+  ]
+}
