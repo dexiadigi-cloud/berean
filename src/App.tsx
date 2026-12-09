@@ -9,6 +9,7 @@ import { artUrl, loadArtIndex } from './lib/art'
 import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
+import { extractPassage } from './lib/reference'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
 import type { ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
 
@@ -21,6 +22,7 @@ const LENSES: { id: LensId; label: string; blurb: string }[] = [
 ]
 
 const GOSPELS = ['matthew', 'mark', 'luke', 'john']
+const GOSPEL_NAMES = ['Matthew', 'Mark', 'Luke', 'John']
 
 const HARMONY_PROMPT = `You are Berean, a whole-corpus Scripture workbench.
 Build a harmony of the four Gospels: every event in the life of Jesus, in order, aligned across all four accounts.
@@ -99,6 +101,8 @@ export default function App() {
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [periodFilter, setPeriodFilter] = useState('all')
   const [query, setQuery] = useState('')
+  const [harmonyView, setHarmonyView] = useState<'list' | 'synopsis'>('list')
+  const [onlyDifficult, setOnlyDifficult] = useState(false)
   const [art, setArt] = useState<ArtIndex>({})
   const [verification, setVerification] = useState<VerificationReport | null>(null)
   const [phase, setPhase] = useState<'idle' | 'reading' | 'auditing'>('idle')
@@ -292,18 +296,19 @@ export default function App() {
     return periods
       .filter(([period]) => periodFilter === 'all' || period === periodFilter)
       .map(([period, events]) => {
+        const base = onlyDifficult ? events.filter((event) => event.difficulty) : events
         const visible = q
-          ? events.filter(
+          ? base.filter(
               (event) =>
                 event.title.toLowerCase().includes(q) ||
                 event.summary.toLowerCase().includes(q) ||
                 event.accounts.some((a) => `${a.book} ${a.reference}`.toLowerCase().includes(q)),
             )
-          : events
+          : base
         return [period, visible] as const
       })
       .filter(([, events]) => events.length > 0)
-  }, [periods, periodFilter, query])
+  }, [periods, periodFilter, query, onlyDifficult])
 
   return (
     <div className="app">
@@ -479,6 +484,20 @@ export default function App() {
                       placeholder="Search events, summaries, references…"
                       aria-label="Search harmony events"
                     />
+                    <div className="view-toggle" role="group" aria-label="Harmony view">
+                      <button
+                        className={harmonyView === 'list' ? 'active' : ''}
+                        onClick={() => setHarmonyView('list')}
+                      >
+                        List
+                      </button>
+                      <button
+                        className={harmonyView === 'synopsis' ? 'active' : ''}
+                        onClick={() => setHarmonyView('synopsis')}
+                      >
+                        Synopsis
+                      </button>
+                    </div>
                   </div>
 
                   {periods.length > 1 && (
@@ -488,6 +507,12 @@ export default function App() {
                         onClick={() => setPeriodFilter('all')}
                       >
                         All <em>{harmony.events.length}</em>
+                      </button>
+                      <button
+                        className={onlyDifficult ? 'chip active' : 'chip'}
+                        onClick={() => setOnlyDifficult((value) => !value)}
+                      >
+                        Harmonization notes <em>{harmony.events.filter((event) => event.difficulty).length}</em>
                       </button>
                       {periods.map(([period, events]) => (
                         <button
@@ -505,7 +530,43 @@ export default function App() {
                     <p className="muted-note">No events match that filter.</p>
                   )}
 
-                  {visiblePeriods.map(([period, events]) => (
+                  {harmonyView === 'synopsis' && (
+                    <div className="synopsis">
+                      <div className="synopsis-head" aria-hidden="true">
+                        <span />
+                        {GOSPEL_NAMES.map((name) => (
+                          <span key={name}>{name}</span>
+                        ))}
+                      </div>
+                      {visiblePeriods.map(([period, events]) => (
+                        <section key={period}>
+                          <h3 className="period">{period}</h3>
+                          {events.map((event) => (
+                            <button
+                              key={event.id}
+                              className={`synopsis-row${selectedEvent?.id === event.id ? ' selected' : ''}`}
+                              onClick={() => setSelectedEvent(event)}
+                            >
+                              <span className="synopsis-title">{event.title}</span>
+                              {GOSPEL_NAMES.map((name) => {
+                                const refs = event.accounts.filter((a) => a.book === name)
+                                return (
+                                  <span
+                                    key={name}
+                                    className={refs.length > 0 ? 'synopsis-cell filled' : 'synopsis-cell'}
+                                  >
+                                    {refs.length > 0 ? refs.map((r) => r.reference).join(', ') : '·'}
+                                  </span>
+                                )
+                              })}
+                            </button>
+                          ))}
+                        </section>
+                      ))}
+                    </div>
+                  )}
+
+                  {harmonyView === 'list' && visiblePeriods.map(([period, events]) => (
                     <section key={period}>
                       <h3 className="period">{period}</h3>
                       {events.map((event) => {
@@ -529,6 +590,15 @@ export default function App() {
                                     {a.book} {a.reference}
                                   </span>
                                 ))}
+                                <span className="agreement" aria-hidden="true">
+                                  {GOSPEL_NAMES.map((name) => (
+                                    <span
+                                      key={name}
+                                      className={event.accounts.some((a) => a.book === name) ? 'agree on' : 'agree'}
+                                      title={name}
+                                    />
+                                  ))}
+                                </span>
                               </span>
                             </span>
                             {credit ? (
@@ -568,14 +638,32 @@ export default function App() {
                 </figure>
               )}
               <ul className="account-list">
-                {selectedEvent.accounts.map((a) => (
-                  <li key={`${a.book}-${a.reference}`}>
-                    <strong>
-                      {a.book} {a.reference}
-                    </strong>
-                    {a.note && <span>{a.note}</span>}
-                  </li>
-                ))}
+                {selectedEvent.accounts.map((account) => {
+                  const book = books.find((b) => b.name.toLowerCase() === account.book.toLowerCase())
+                  const passage = book ? extractPassage(book, account.reference) : []
+                  return (
+                    <li key={`${account.book}-${account.reference}`}>
+                      <strong>
+                        {account.book} {account.reference}
+                      </strong>
+                      {account.note && <span className="account-note">{account.note}</span>}
+                      {passage.length > 0 ? (
+                        <p className="passage">
+                          {passage.map((verse) => (
+                            <span key={`${verse.chapter}:${verse.verse}`}>
+                              <sup>
+                                {verse.chapter}:{verse.verse}
+                              </sup>{' '}
+                              {verse.text}{' '}
+                            </span>
+                          ))}
+                        </p>
+                      ) : (
+                        <span className="passage-missing">Load the Gospels to read this passage.</span>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
               {selectedEvent.harmonization && (
                 <div className="harmonization">

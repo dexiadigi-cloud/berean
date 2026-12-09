@@ -1,4 +1,5 @@
 import type { Book, HarmonyEvent } from '../types'
+import { parseReferenceRanges } from './reference'
 
 export interface VerificationIssue {
   eventId: string
@@ -14,31 +15,26 @@ export interface VerificationReport {
 }
 
 function checkReference(book: Book, reference: string): string | null {
-  let chapter: number | null = null
+  const ranges = parseReferenceRanges(reference)
+  if (!ranges) return `cannot parse "${reference}"`
 
-  for (const piece of reference.split(',')) {
-    const range = piece.trim()
-    // C:V, C:V-V, C:V-C:V, or a continuation like "19-24"
-    const m = range.match(/^(?:(\d+):)?(\d+)(?:-(?:(\d+):)?(\d+))?$/)
-    if (!m) return `cannot parse "${range}"`
-    if (m[1]) chapter = Number(m[1])
-    if (chapter === null) return `no chapter for "${range}"`
-
-    const startChapter = chapter
-    const startVerse = Number(m[2])
-    const endChapter = m[3] ? Number(m[3]) : startChapter
-    const endVerse = m[4] ? Number(m[4]) : startVerse
-
-    const start = book.chapters.find((c) => c.chapter === startChapter)
-    const end = book.chapters.find((c) => c.chapter === endChapter)
-    if (!start) return `chapter ${startChapter} does not exist`
-    if (!end) return `chapter ${endChapter} does not exist`
+  for (const range of ranges) {
+    const start = book.chapters.find((c) => c.chapter === range.startChapter)
+    const end = book.chapters.find((c) => c.chapter === range.endChapter)
+    if (!start) return `chapter ${range.startChapter} does not exist`
+    if (!end) return `chapter ${range.endChapter} does not exist`
 
     const startMax = start.verses[start.verses.length - 1].verse
     const endMax = end.verses[end.verses.length - 1].verse
-    const same = startChapter === endChapter
-    if (startVerse < 1 || startVerse > startMax || endVerse < 1 || endVerse > endMax || (same && startVerse > endVerse)) {
-      return `verses ${startVerse}-${endVerse} out of range`
+    const sameChapter = range.startChapter === range.endChapter
+    if (
+      range.startVerse < 1 ||
+      range.startVerse > startMax ||
+      range.endVerse < 1 ||
+      range.endVerse > endMax ||
+      (sameChapter && range.startVerse > range.endVerse)
+    ) {
+      return `verses ${range.startVerse}-${range.endVerse} out of range`
     }
   }
 
