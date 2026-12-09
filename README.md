@@ -1,0 +1,55 @@
+# Berean
+
+A whole-corpus Scripture workbench built on **SubQ Savant** for the
+Subquadratic Contextmaxxing Competition.
+
+Berean reads an entire corpus in a single request - the full canon, a journal
+archive, or a world bible - and answers from all of it at once. No chunking,
+no embeddings, no retrieval. If a question's answer depends on connecting
+verses, entries, or chapters that sit far apart, that is exactly the kind of
+question Berean is built for.
+
+## Lenses
+
+- **Harmony** - aligns the four Gospels event by event, with every claim cited
+  and proposed harmonizations where the accounts differ.
+- **Chronicle** - traces themes across years of journals, sermons and letters.
+- **Forge** - writes scenes from a world bible and checks every sentence
+  against the whole canon.
+
+## How Savant is used
+
+The app sends the whole loaded corpus in one Chat Completions request to
+`https://api.subq.ai/v1` with model `subq-savant-1.4`
+([docs](https://docs.subq.ai)). Structured outputs come back as JSON and are
+rendered with citations.
+
+Two modes:
+
+- **Demo mode** (default): long-context passes are precomputed and shipped as
+  JSON in `public/data/demo/`. Every pass is labeled with the corpus size it
+  saw. `scripts/generate.mjs` regenerates them from the live API when
+  `SUBQ_API_KEY` is set.
+- **Live mode**: bring your own SubQ API key.
+
+## Data
+
+Public-domain Scripture from
+[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases):
+
+- Berean Standard Bible (BSB) - primary
+- King James Version (KJV) - secondary
+
+The raw corpus is downloaded on demand into `corpus/` (gitignored) and
+converted into compact per-book files by `npm run corpus`.
+
+## Development
+
+```bash
+npm install
+npm run corpus   # downloads + converts the translations
+npm run dev      # http://localhost:5173
+npm run build
+```
+
+Deployed to GitHub Pages from `main` via `.github/workflows/deploy.yml`.
