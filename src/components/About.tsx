@@ -116,6 +116,11 @@ export default function About({ onClose }: Props) {
               (<code>scripts/check-harmony.mjs</code>), so what you see here has already been verified.
             </li>
             <li>
+              Live passes can run a <strong>second Savant pass</strong> that re-reads every event against
+              its cited passages and returns confirmed / uncertain / mismatch verdicts. A mismatch blocks
+              the pass; uncertain events are kept with a note.
+            </li>
+            <li>
               Live runs are opt-in and use your own key; the demo needs no key and costs nothing.
             </li>
           </ul>

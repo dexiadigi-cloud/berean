@@ -4,6 +4,7 @@ import ConnectDialog from './components/ConnectDialog'
 import { Mark } from './components/Logo'
 import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
+import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
@@ -96,6 +97,10 @@ export default function App() {
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [art, setArt] = useState<ArtIndex>({})
   const [verification, setVerification] = useState<VerificationReport | null>(null)
+  const [phase, setPhase] = useState<'idle' | 'reading' | 'auditing'>('idle')
+  const [auditEnabled, setAuditEnabled] = useState(true)
+  const [audit, setAudit] = useState<AuditReport | null>(null)
+  const [auditError, setAuditError] = useState<string | null>(null)
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -157,6 +162,8 @@ export default function App() {
   const gospelCount = GOSPELS.filter((g) => loaded.has(g)).length
   const active = LENSES.find((l) => l.id === lens) ?? LENSES[0]
   const selectedArt = selectedEvent ? art[selectedEvent.id] : undefined
+  const selectedFinding =
+    selectedEvent && audit ? audit.findings.find((f) => f.eventId === selectedEvent.id) : undefined
 
   async function load(slugs: string[]) {
     if (!translation) return
@@ -177,6 +184,9 @@ export default function App() {
     setRunning(true)
     setError(null)
     setVerification(null)
+    setAudit(null)
+    setAuditError(null)
+    setPhase('reading')
     try {
       const corpus = books
         .filter((b) => GOSPELS.includes(b.name.toLowerCase()))
@@ -216,6 +226,24 @@ export default function App() {
         return
       }
 
+      if (auditEnabled) {
+        setPhase('auditing')
+        try {
+          const auditReport = await auditHarmony({ provider, events, corpus })
+          setAudit(auditReport)
+          if (auditReport.mismatch > 0) {
+            setError(
+              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations, so the previous pass was kept. See the audit under New run.`,
+            )
+            return
+          }
+        } catch (err) {
+          // An audit failure is not evidence against the pass: report it and
+          // keep the structurally verified result.
+          setAuditError(errorMessage(err))
+        }
+      }
+
       setHarmony({
         translation: translation?.name ?? '',
         generatedBy: `live pass · ${provider.label} · ${provider.model}`,
@@ -229,6 +257,7 @@ export default function App() {
       setError(errorMessage(err))
     } finally {
       setRunning(false)
+      setPhase('idle')
     }
   }
 
@@ -372,10 +401,15 @@ export default function App() {
                 gospelCount={gospelCount}
                 providerLabel={provider ? provider.model || provider.label : null}
                 running={running}
+                phase={phase}
                 verification={verification}
+                auditEnabled={auditEnabled}
+                audit={audit}
+                auditError={auditError}
                 onLoadCorpus={() => load(GOSPELS)}
                 onConnect={() => setConnectOpen(true)}
                 onRun={runHarmony}
+                onToggleAudit={setAuditEnabled}
               />
 
               {gospelCount < 4 && (
@@ -491,6 +525,13 @@ export default function App() {
                 <div className="harmonization">
                   <h4>Harmonization</h4>
                   <p>{selectedEvent.harmonization}</p>
+                </div>
+              )}
+              {selectedFinding && (
+                <div className={`audit-note ${selectedFinding.verdict}`}>
+                  <h4>Second-pass audit · {selectedFinding.verdict}</h4>
+                  {selectedFinding.note && <p>{selectedFinding.note}</p>}
+                  {selectedFinding.correction && <p>Suggested reference: {selectedFinding.correction}</p>}
                 </div>
               )}
             </div>
