@@ -60,8 +60,9 @@ its source file.
 
 ```bash
 npm install
-npm run corpus   # downloads + converts the translations
-npm run dev      # http://localhost:5173
+npm run corpus      # downloads + converts the translations
+npm run chronicle   # parses Brainerd's diary into dated entries
+npm run dev         # http://localhost:5173
 npm run build
 ```
 

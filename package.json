@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "corpus": "node scripts/build-corpus.mjs",
+    "chronicle": "node scripts/build-chronicle.mjs",
     "harmony": "node scripts/merge-harmony.mjs && node scripts/check-harmony.mjs"
   },
   "dependencies": {

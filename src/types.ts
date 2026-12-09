@@ -60,3 +60,53 @@ export interface ArtCredit {
 }
 
 export type ArtIndex = Record<string, ArtCredit>
+
+export interface ChronicleEntry {
+  id: string
+  date: string
+  text: string
+}
+
+export interface ChronicleCorpus {
+  source: string
+  author: string
+  editor: string
+  license: string
+  sourceUrl: string
+  entries: ChronicleEntry[]
+}
+
+export interface ChronicleCitation {
+  date: string
+  quote: string
+}
+
+export interface ChronicleTheme {
+  id: string
+  title: string
+  summary: string
+  from: string
+  to: string
+  points: ChronicleCitation[]
+}
+
+export type PrayerStatus = 'longing' | 'pleading' | 'partly-answered' | 'resolved' | 'unresolved'
+
+export interface ChroniclePrayer {
+  id: string
+  request: string
+  status: PrayerStatus
+  summary: string
+  entries: ChronicleCitation[]
+}
+
+export interface ChroniclePass {
+  source: string
+  generatedBy: string
+  generatedAt: string
+  entryCount: number
+  range: { from: string; to: string }
+  corpusTokens?: number
+  themes: ChronicleTheme[]
+  prayers: ChroniclePrayer[]
+}

@@ -1,0 +1,130 @@
+{
+  "source": "The Life of Rev. David Brainerd, Chiefly Extracted from His Diary",
+  "generatedBy": "SubQ Savant · subq-savant-1.4",
+  "generatedAt": "2026-12-09",
+  "entryCount": 138,
+  "range": { "from": "1742-04-01", "to": "1747-07-25" },
+  "corpusTokens": 35531,
+  "themes": [
+    {
+      "id": "thirsting",
+      "title": "Thirsting for God",
+      "summary": "Across five years the diary returns to the same hunger - not for comfort but for conformity to God - and treats the hunger itself as grace.",
+      "from": "1742-04-28",
+      "to": "1746-08-01",
+      "points": [
+        { "date": "1742-04-28", "quote": "Thirsting desires after perfect holiness" },
+        { "date": "1743-04-19", "quote": "My soul seemed lifted above the deep waters, wherein it has long been almost drowned" },
+        { "date": "1744-03-10", "quote": "I longed to be perpetually and entirely crucified to all things here below, by the cross of Christ." },
+        { "date": "1746-08-01", "quote": "'Thy will be done,' was a petition sweet to my soul" }
+      ]
+    },
+    {
+      "id": "deep-waters",
+      "title": "The deep waters",
+      "summary": "Darkness and spiritual deadness recur as honestly as joy does. The diary neither hides the desolation nor lets it have the last word.",
+      "from": "1742-04-01",
+      "to": "1747-06-18",
+      "points": [
+        { "date": "1742-04-01", "quote": "I seem to be declining, with respect to my life and warmth in divine things" },
+        { "date": "1742-07-30", "quote": "I had no power to pray; but seemed shut out from God." },
+        { "date": "1743-03-19", "quote": "bitterly distressed under a sense of my ignorance, darkness, and unworthiness" },
+        { "date": "1747-04-04", "quote": "how dreadful is a want of inward peace and composure of soul!" },
+        { "date": "1747-06-18", "quote": "I was taken exceedingly ill, and brought to the gates of death" }
+      ]
+    },
+    {
+      "id": "indians",
+      "title": "A heart for the Indians",
+      "summary": "The missionary burden is not a program but an intercession: he pleads for souls, watches a handful become a congregation, and credits the work to God.",
+      "from": "1742-04-19",
+      "to": "1746-06-19",
+      "points": [
+        { "date": "1742-04-19", "quote": "I felt the power of intercession for precious, immortal souls" },
+        { "date": "1744-06-28", "quote": "My great concern was for the conversion of the heathen to God; and the Lord helped me to plead with him for it." },
+        { "date": "1745-06-22", "quote": "Their number, which at first consisted of seven or eight persons, was now increased to nearly thirty." },
+        { "date": "1746-06-19", "quote": "What amazing things has God wrought, in this space of time, for this poor people!" }
+      ]
+    },
+    {
+      "id": "resignation",
+      "title": "Sweetly resigned",
+      "summary": "The recurring answer to anxiety is not resolution but surrender: peace is measured by how fully he leaves the choice with God.",
+      "from": "1742-07-01",
+      "to": "1746-08-01",
+      "points": [
+        { "date": "1742-07-01", "quote": "desired nothing so ardently as that God should do with me just as he pleased." },
+        { "date": "1744-03-10", "quote": "My soul was sweetly resigned to God's disposal of me, in every regard" },
+        { "date": "1746-08-01", "quote": "clouds of darkness and perplexing care were sweetly scattered, and nothing anxious remained" }
+      ]
+    },
+    {
+      "id": "friendship",
+      "title": "The communion of saints",
+      "summary": "Friendship is a means of grace here; the delight he takes in Christian company is shaped like anticipation of a perfected fellowship.",
+      "from": "1743-03-19",
+      "to": "1745-06-11",
+      "points": [
+        { "date": "1743-03-19", "quote": "had some sweetness in conversation and prayer with Mr. Burr" },
+        { "date": "1745-06-11", "quote": "O how desirable it is to keep company with God's dear children!" }
+      ]
+    }
+  ],
+  "prayers": [
+    {
+      "id": "wholly-lords",
+      "request": "To be wholly the Lord's",
+      "status": "pleading",
+      "summary": "From thirst for holiness to explicit resignation, the request matures from wanting a feeling to wanting God's will, whatever it costs.",
+      "entries": [
+        { "date": "1742-04-28", "quote": "Thirsting desires after perfect holiness" },
+        { "date": "1744-03-10", "quote": "My soul was sweetly resigned to God's disposal of me, in every regard" },
+        { "date": "1746-08-01", "quote": "'Thy will be done,' was a petition sweet to my soul" }
+      ]
+    },
+    {
+      "id": "indians-conversion",
+      "request": "For the conversion of the Indians",
+      "status": "partly-answered",
+      "summary": "Pleaded for years without visible fruit, then a handful grew to a congregation. He records it as God's work, not his own.",
+      "entries": [
+        { "date": "1742-04-19", "quote": "I felt the power of intercession for precious, immortal souls" },
+        { "date": "1744-06-28", "quote": "the Lord helped me to plead with him for it" },
+        { "date": "1745-06-22", "quote": "increased to nearly thirty" },
+        { "date": "1746-06-19", "quote": "What amazing things has God wrought, in this space of time, for this poor people!" }
+      ]
+    },
+    {
+      "id": "light-in-darkness",
+      "request": "For deliverance from spiritual darkness",
+      "status": "unresolved",
+      "summary": "The plea for light returns with the darkness, still being prayed near the end of his life - the diary leaves it with God.",
+      "entries": [
+        { "date": "1742-07-30", "quote": "I had no power to pray; but seemed shut out from God." },
+        { "date": "1743-04-19", "quote": "My soul seemed lifted above the deep waters" },
+        { "date": "1747-04-04", "quote": "how dreadful is a want of inward peace and composure of soul!" }
+      ]
+    },
+    {
+      "id": "health",
+      "request": "For health and strength to serve",
+      "status": "unresolved",
+      "summary": "Illness shadows the whole diary. He asks for strength to keep working, rides to recover his health, and reaches the gates of death.",
+      "entries": [
+        { "date": "1745-05-07", "quote": "Was still weak, and concerned how I should perform so difficult a journey" },
+        { "date": "1747-04-21", "quote": "I set out on my journey for New England, in order (if it might be the will of God) to recover my health by riding." },
+        { "date": "1747-06-18", "quote": "I was taken exceedingly ill, and brought to the gates of death" }
+      ]
+    },
+    {
+      "id": "ministry",
+      "request": "For direction into the ministry",
+      "status": "resolved",
+      "summary": "He fasts for guidance before ordination, then records ordination as a giving of himself to God rather than a career step.",
+      "entries": [
+        { "date": "1742-04-19", "quote": "to prepare me for the work of the ministry" },
+        { "date": "1744-06-12", "quote": "I gave myself up to God, to be for him, and not for another." }
+      ]
+    }
+  ]
+}

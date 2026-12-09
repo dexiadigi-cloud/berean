@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import About from './components/About'
+import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
 import { Mark } from './components/Logo'
 import RunPanel from './components/RunPanel'
@@ -474,16 +475,7 @@ export default function App() {
             </div>
           )}
 
-          {lens === 'chronicle' && (
-            <div className="empty-state">
-              <h3>Chronicle</h3>
-              <p>
-                Load journals, sermons or letters and ask questions that span years: themes, answered prayer,
-                where a conviction shifted. Every answer cites the entry it came from.
-              </p>
-              <span className="soon">In the build queue</span>
-            </div>
-          )}
+          {lens === 'chronicle' && <Chronicle />}
 
           {lens === 'forge' && (
             <div className="empty-state">
