@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import About from './components/About'
 import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
+import Forge from './components/Forge'
 import { Mark } from './components/Logo'
 import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
@@ -477,16 +478,7 @@ export default function App() {
 
           {lens === 'chronicle' && <Chronicle />}
 
-          {lens === 'forge' && (
-            <div className="empty-state">
-              <h3>Forge</h3>
-              <p>
-                Hand it a world bible and it writes scenes that stay inside the canon - checking every
-                sentence against the whole corpus and flagging contradictions.
-              </p>
-              <span className="soon">In the build queue</span>
-            </div>
-          )}
+          {lens === 'forge' && <Forge />}
         </section>
 
         <aside className="panel citations">

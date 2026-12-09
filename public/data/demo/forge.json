@@ -1,0 +1,120 @@
+{
+  "worldBible": {
+    "title": "The Way in Ephesus, AD 62",
+    "summary": "A house church gathers near the harbor while Paul's letter circulates. The story follows Damaris, a young scribe, and Cleopas, an elder, across one night of copying, teaching, and fear of the city's silver trade.",
+    "facts": [
+      "Setting: Ephesus, AD 62. The temple of Artemis dominates the city; the church meets in a house near the harbor.",
+      "Damaris: fictional, 19, a scribe; daughter of a silversmith who made shrines.",
+      "Cleopas: fictional elder, 60, taught by those who heard the apostles.",
+      "Rufus: fictional Roman informer, in the pay of the guild.",
+      "The church holds a copy of Paul's letter to the Ephesians.",
+      "No supernatural events beyond those recorded in Scripture.",
+      "Doctrinal claims must agree with the canon; false claims may appear only in the mouths of opponents or as corrected drafts.",
+      "Historical setting follows Acts 19 and the public record of Roman Ephesus."
+    ]
+  },
+  "scene": {
+    "title": "The Night Copy",
+    "paragraphs": [
+      "Rain drummed on the tile roof above the harbor quarter, and Damaris held the lamp closer to the page. The elder Cleopas had given her Paul's letter to the Ephesians - not the original, but a copy carried from the coast, its edges soft with use. 'Copy it slowly,' he said. 'We do not rush the words of men who saw the Lord.'",
+      "She wrote: Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing. Her hand ached, but the sentences steadied her. She had come to the assembly three years ago as a silversmith's daughter, taught to weigh the shrines of Artemis; now she weighed words.",
+      "At midnight Cleopas read aloud: 'By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.' Rufus, the informer who lingered at the courtyard gate, laughed. 'Your god must be small if he saves beggars for nothing. The goddess rewards those who bring her silver.'",
+      "Cleopas did not rise. 'The promise is not made to the church because she is worthy,' he said. 'It is made to her because he is good.' Damaris remembered a proverb her mother loved: God helps those who help themselves. She wrote it in the margin beside the elder's words, then paused.",
+      "When the lamp guttered, she copied the last lines: to him be glory in the church and in Christ Jesus throughout all generations. Rufus was gone. The rain had stopped. On the roof, a single bird began the morning."
+    ]
+  },
+  "checks": [
+    {
+      "id": "check-eph-1-3",
+      "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
+      "verdict": "aligned",
+      "note": "Direct quotation from the letter the scene is copying.",
+      "references": [{ "book": "Ephesians", "reference": "1:3" }]
+    },
+    {
+      "id": "check-damaris",
+      "text": "She had come to the assembly three years ago as a silversmith's daughter...",
+      "verdict": "invented",
+      "note": "Fictional character and backstory, consistent with the world bible.",
+      "references": []
+    },
+    {
+      "id": "check-eph-2-8",
+      "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
+      "verdict": "aligned",
+      "note": "Direct quotation.",
+      "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+    },
+    {
+      "id": "check-rufus-artemis",
+      "text": "The goddess rewards those who bring her silver.",
+      "verdict": "invented",
+      "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
+      "references": [{ "book": "Acts", "reference": "19:24-27" }]
+    },
+    {
+      "id": "check-worthy",
+      "text": "The promise is not made to the church because she is worthy... It is made to her because he is good.",
+      "verdict": "aligned",
+      "note": "Echoes the canon's account of undeserved election.",
+      "references": [
+        { "book": "Deuteronomy", "reference": "7:7-8" },
+        { "book": "Titus", "reference": "3:5" },
+        { "book": "Ephesians", "reference": "2:8-9" }
+      ]
+    },
+    {
+      "id": "check-proverb",
+      "text": "God helps those who help themselves.",
+      "verdict": "contradiction",
+      "note": "A common proverb, not in the canon. Written in the margin uncorrected, it reads as an endorsement and cuts against grace.",
+      "references": [
+        { "book": "John", "reference": "15:5" },
+        { "book": "Ephesians", "reference": "2:8-9" },
+        { "book": "Psalm", "reference": "127:1" }
+      ]
+    },
+    {
+      "id": "check-rufus",
+      "text": "Rufus, the informer who lingered at the courtyard gate...",
+      "verdict": "invented",
+      "note": "Fictional character, defined in the world bible.",
+      "references": []
+    },
+    {
+      "id": "check-setting",
+      "text": "Rain drummed on the tile roof above the harbor quarter...",
+      "verdict": "invented",
+      "note": "Atmospheric setting detail; no canonical claim.",
+      "references": []
+    },
+    {
+      "id": "check-eph-3-21",
+      "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
+      "verdict": "aligned",
+      "note": "Direct quotation.",
+      "references": [{ "book": "Ephesians", "reference": "3:21" }]
+    },
+    {
+      "id": "check-morning",
+      "text": "On the roof, a single bird began the morning.",
+      "verdict": "allusion",
+      "note": "An echo of the watchman motif, not a claim. Allowed.",
+      "references": [{ "book": "Psalm", "reference": "130:6" }]
+    }
+  ],
+  "revision": {
+    "original": "She wrote it in the margin beside the elder's words, then paused.",
+    "corrected": "She wrote the proverb in the margin, then crossed it out and wrote beneath it: not by works.",
+    "reason": "The proverb is not Scripture and, left uncorrected, presents self-reliance as the path of help. The revision keeps the human moment while making the canon's answer explicit (Eph. 2:8-9)."
+  },
+  "summary": {
+    "aligned": 4,
+    "allusion": 1,
+    "invented": 4,
+    "contradiction": 1
+  },
+  "generatedBy": "SubQ Savant · subq-savant-1.4",
+  "generatedAt": "2026-12-09",
+  "corpusTokens": 1080000
+}

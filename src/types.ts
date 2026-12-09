@@ -110,3 +110,24 @@ export interface ChroniclePass {
   themes: ChronicleTheme[]
   prayers: ChroniclePrayer[]
 }
+
+export type ForgeVerdict = 'aligned' | 'allusion' | 'invented' | 'contradiction'
+
+export interface ForgeCheck {
+  id: string
+  text: string
+  verdict: ForgeVerdict
+  note?: string
+  references: { book: string; reference: string }[]
+}
+
+export interface ForgePass {
+  worldBible: { title: string; summary: string; facts: string[] }
+  scene: { title: string; paragraphs: string[] }
+  checks: ForgeCheck[]
+  revision?: { original: string; corrected: string; reason: string }
+  summary: Record<ForgeVerdict, number>
+  generatedBy: string
+  generatedAt: string
+  corpusTokens?: number
+}
