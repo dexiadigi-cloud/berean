@@ -85,6 +85,19 @@ corpus before it ships.
 npm test   # unit tests for the in-app citation verifier
 ```
 
+## Live mode and CORS
+
+Browser calls to API providers are subject to CORS. SubQ's API allows simple
+GET requests from the browser but blocks authenticated POSTs from static
+origins, so live runs from GitHub Pages go through a small local proxy:
+
+```bash
+node scripts/proxy.mjs https://api.subq.ai/v1 8787
+```
+
+Then enter `http://localhost:8787` as the Proxy URL in the app's Connect
+dialog. The demo itself needs no key, no proxy and no network.
+
 ## License
 
 MIT - see [LICENSE](LICENSE). The Berean name and logo are reserved by the

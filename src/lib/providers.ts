@@ -64,6 +64,7 @@ export interface ProviderConfig {
   baseUrl: string
   model: string
   apiKey: string
+  proxyUrl?: string
 }
 
 export interface ChatMessage {
@@ -91,6 +92,16 @@ interface ChatCompletionResponse {
   choices?: { message?: { content?: string } }[]
 }
 
+function normalizeNetworkError(err: unknown): Error {
+  if (err instanceof TypeError) {
+    return new Error(
+      'The browser could not reach the provider - usually a CORS block. Run `node scripts/proxy.mjs` from the repo and set the Proxy URL in Connect model. ' +
+        err.message,
+    )
+  }
+  return err instanceof Error ? err : new Error(String(err))
+}
+
 export async function chatComplete(opts: {
   config: ProviderConfig
   messages: ChatMessage[]
@@ -98,7 +109,9 @@ export async function chatComplete(opts: {
   signal?: AbortSignal
 }): Promise<string> {
   const { config, messages, jsonSchema, signal } = opts
-  const base = config.baseUrl.replace(/\/+$/, '')
+  // A proxy (see scripts/proxy.mjs) forwards to the provider from a server,
+  // which avoids browser CORS restrictions.
+  const base = (config.proxyUrl?.trim() || config.baseUrl).replace(/\/+$/, '')
 
   async function send(responseFormat?: unknown): Promise<ChatCompletionResponse> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
@@ -131,9 +144,11 @@ export async function chatComplete(opts: {
   } catch (err) {
     // Only fall back when the provider rejects the response_format itself; an
     // auth or network error must surface, not be retried three times.
-    if (!jsonSchema) throw err
+    if (!jsonSchema) throw normalizeNetworkError(err)
     const message = err instanceof Error ? err.message : String(err)
-    if (!/response_format|json_schema|json_object|unsupported|not supported/i.test(message)) throw err
+    if (!/response_format|json_schema|json_object|unsupported|not supported/i.test(message)) {
+      throw normalizeNetworkError(err)
+    }
     try {
       data = await send({ type: 'json_object' })
     } catch {

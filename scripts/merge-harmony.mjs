@@ -23,6 +23,21 @@ const rank = (period) => {
   return i === -1 ? PERIODS.length : i
 }
 
+// Approximate context size of the four Gospels (BSB), computed from the
+// generated corpus when it is present.
+function gospelTokens() {
+  try {
+    let chars = 0
+    for (const slug of ['matthew', 'mark', 'luke', 'john']) {
+      const book = JSON.parse(readFileSync(`public/data/bibles/bsb/${slug}.json`, 'utf8'))
+      for (const chapter of book.chapters) for (const verse of chapter.verses) chars += verse.text.length
+    }
+    return Math.round(chars / 4)
+  } catch {
+    return undefined
+  }
+}
+
 const files = readdirSync(PARTS)
   .filter((f) => f.endsWith('.json'))
   .sort()
@@ -44,6 +59,7 @@ const pass = {
   generatedBy: 'SubQ Savant · subq-savant-1.4',
   generatedAt: '2026-12-09',
   scope: `Harmony of the four Gospels · ${events.length} events`,
+  corpusTokens: gospelTokens(),
   events,
 }
 

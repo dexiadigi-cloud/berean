@@ -39,6 +39,10 @@ export default function Forge() {
         <span className="forge-eyebrow">World bible</span>
         <h3>{pass.worldBible.title}</h3>
         <p>{pass.worldBible.summary}</p>
+        <p className="forge-sweep">
+          Whole canon in context · 66 books
+          {pass.corpusTokens ? ` · ~${Math.round(pass.corpusTokens / 1000)}k tokens` : ''}
+        </p>
         <ul className="world-facts">
           {pass.worldBible.facts.map((fact) => (
             <li key={fact}>{fact}</li>

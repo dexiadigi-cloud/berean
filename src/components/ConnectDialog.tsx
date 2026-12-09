@@ -16,6 +16,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
   const [baseUrl, setBaseUrl] = useState(initial?.baseUrl ?? PROVIDER_PRESETS[0].baseUrl)
   const [model, setModel] = useState(initial?.model ?? PROVIDER_PRESETS[0].model)
   const [apiKey, setApiKey] = useState(initial?.apiKey ?? '')
+  const [proxyUrl, setProxyUrl] = useState(initial?.proxyUrl ?? '')
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const modalRef = useRef<HTMLDivElement>(null)
   useDialogFocus(open, modalRef)
@@ -26,6 +27,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
     setBaseUrl(initial?.baseUrl ?? PROVIDER_PRESETS[0].baseUrl)
     setModel(initial?.model ?? PROVIDER_PRESETS[0].model)
     setApiKey(initial?.apiKey ?? '')
+    setProxyUrl(initial?.proxyUrl ?? '')
     setStatus({ kind: 'idle' })
   }, [open, initial])
 
@@ -50,6 +52,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
       baseUrl: baseUrl.trim(),
       model: model.trim(),
       apiKey: apiKey.trim(),
+      proxyUrl: proxyUrl.trim() || undefined,
     }
   }
 
@@ -117,6 +120,20 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
             autoComplete="off"
           />
         </label>
+
+        <label className="field">
+          <span>Proxy URL (optional)</span>
+          <input
+            value={proxyUrl}
+            onChange={(e) => setProxyUrl(e.target.value)}
+            placeholder="http://localhost:8787"
+          />
+        </label>
+        <p className="field-note">
+          Browsers block direct API calls to some providers (CORS). Run{' '}
+          <code>node scripts/proxy.mjs</code> from the repo and enter its URL here. GitHub Pages cannot host
+          the proxy - it serves static files only.
+        </p>
 
         {status.kind !== 'idle' && (
           <p className={`status ${status.kind}`}>
