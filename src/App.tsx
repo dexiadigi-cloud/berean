@@ -275,6 +275,20 @@ export default function App() {
                   <span>tokens</span>
                 </div>
               </div>
+
+              <div className="context-meter">
+                <div className="context-meter-head">
+                  <span>Context in use</span>
+                  <span>{compact(stats.tokens)} / 4M</span>
+                </div>
+                <div className="context-meter-track">
+                  <div
+                    className="context-meter-fill"
+                    style={{ width: `${Math.max(1, Math.min(100, (stats.tokens / 4_000_000) * 100))}%` }}
+                  />
+                </div>
+                <p>SubQ Savant sees the whole corpus in one request.</p>
+              </div>
               <ul className="book-list">
                 {books.map((book) => (
                   <li key={book.name}>
