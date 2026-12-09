@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { useDialogFocus } from '../lib/useDialogFocus'
 
+const BASE = import.meta.env.BASE_URL
+
 interface Props {
   onClose: () => void
 }
@@ -14,8 +16,11 @@ export default function About({ onClose }: Props) {
       <article className="about">
         <header className="about-head">
           <span className="about-eyebrow">About</span>
-          <p className="about-title">Berean</p>
-          <p className="about-tagline">A whole-corpus Scripture workbench.</p>
+          <img
+            className="about-lockup"
+            src={`${BASE}brand/berean-lockup.svg`}
+            alt="Berean - whole-corpus Scripture workbench"
+          />
           <button className="ghost" onClick={onClose}>
             Back to the workbench
           </button>

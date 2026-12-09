@@ -1869,3 +1869,77 @@ button.ghost.danger {
 .harmony-search::placeholder {
   color: var(--faint);
 }
+
+/* --- polish --- */
+
+.about-lockup {
+  display: block;
+  width: min(340px, 100%);
+  margin: 16px auto 4px;
+}
+
+.citation-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 18px 8px;
+}
+
+.citation-empty .ornament {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 6px;
+}
+
+.citation-empty .empty-note {
+  margin: 0;
+  max-width: 32ch;
+}
+
+.epigraph {
+  margin: 10px 0 0;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.epigraph cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.harmony-meta {
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.harmony,
+.chronicle,
+.forge {
+  animation: rise 260ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

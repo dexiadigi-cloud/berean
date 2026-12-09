@@ -202,8 +202,8 @@ export default function App() {
     setAuditError(null)
     setPhase('reading')
     try {
-      const corpus = books
-        .filter((b) => GOSPELS.includes(b.name.toLowerCase()))
+      const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
+      const corpus = gospelBooks
         .map(
           (b) =>
             `# ${b.name}\n` +
@@ -263,7 +263,7 @@ export default function App() {
         generatedBy: `live pass · ${provider.label} · ${provider.model}`,
         generatedAt: new Date().toISOString().slice(0, 10),
         scope: 'Full harmony pass',
-        corpusTokens: stats.tokens,
+        corpusTokens: corpusStats(gospelBooks).tokens,
         events,
       })
       setSelectedEvent(null)
@@ -424,6 +424,12 @@ export default function App() {
 
           {lens === 'harmony' && (
             <div className="harmony">
+              {harmony && (
+                <p className="harmony-meta">
+                  {harmony.events.length} events · {periods.length} periods ·{' '}
+                  {harmony.events.filter((event) => art[event.id]).length} engravings
+                </p>
+              )}
               <div className="readiness">
                 <span className={gospelCount === 4 ? 'dot ready' : 'dot'} />
                 {gospelCount === 4 ? 'All four Gospels in context' : `${gospelCount} of 4 Gospels loaded`}
@@ -586,10 +592,17 @@ export default function App() {
               )}
             </div>
           ) : (
-            <p className="empty-note">
-              Select an event to see its Gospel accounts, and where the accounts differ, the proposed
-              harmonization.
-            </p>
+            <div className="citation-empty">
+              <span className="ornament">✦</span>
+              <p className="empty-note">
+                Select an event to see its Gospel accounts, and where the accounts differ, the proposed
+                harmonization.
+              </p>
+              <p className="epigraph">
+                “Your word is a lamp to my feet and a light to my path.”
+                <cite>Psalm 119:105 · BSB</cite>
+              </p>
+            </div>
           )}
         </aside>
       </main>
