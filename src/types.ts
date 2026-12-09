@@ -121,12 +121,27 @@ export interface ForgeCheck {
   references: { book: string; reference: string }[]
 }
 
-export interface ForgePass {
-  worldBible: { title: string; summary: string; facts: string[] }
-  scene: { title: string; paragraphs: string[] }
+export interface ForgeBeat {
+  id: string
+  title: string
+  summary: string
+  status: 'planned' | 'drafted'
+}
+
+export interface ForgeDraft {
+  id: string
+  label: string
+  note: string
+  paragraphs: string[]
   checks: ForgeCheck[]
-  revision?: { original: string; corrected: string; reason: string }
   summary: Record<ForgeVerdict, number>
+}
+
+export interface ForgePass {
+  title: string
+  worldBible: { title: string; summary: string; facts: string[] }
+  outline: ForgeBeat[]
+  drafts: ForgeDraft[]
   generatedBy: string
   generatedAt: string
   corpusTokens?: number

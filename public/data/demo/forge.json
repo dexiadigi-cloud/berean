@@ -1,4 +1,5 @@
 {
+  "title": "The Night Copy",
   "worldBible": {
     "title": "The Way in Ephesus, AD 62",
     "summary": "A house church gathers near the harbor while Paul's letter circulates. The story follows Damaris, a young scribe, and Cleopas, an elder, across one night of copying, teaching, and fear of the city's silver trade.",
@@ -13,107 +14,222 @@
       "Historical setting follows Acts 19 and the public record of Roman Ephesus."
     ]
   },
-  "scene": {
-    "title": "The Night Copy",
-    "paragraphs": [
-      "Rain drummed on the tile roof above the harbor quarter, and Damaris held the lamp closer to the page. The elder Cleopas had given her Paul's letter to the Ephesians - not the original, but a copy carried from the coast, its edges soft with use. 'Copy it slowly,' he said. 'We do not rush the words of men who saw the Lord.'",
-      "She wrote: Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing. Her hand ached, but the sentences steadied her. She had come to the assembly three years ago as a silversmith's daughter, taught to weigh the shrines of Artemis; now she weighed words.",
-      "At midnight Cleopas read aloud: 'By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.' Rufus, the informer who lingered at the courtyard gate, laughed. 'Your god must be small if he saves beggars for nothing. The goddess rewards those who bring her silver.'",
-      "Cleopas did not rise. 'The promise is not made to the church because she is worthy,' he said. 'It is made to her because he is good.' Damaris remembered a proverb her mother loved: God helps those who help themselves. She wrote it in the margin beside the elder's words, then paused.",
-      "When the lamp guttered, she copied the last lines: to him be glory in the church and in Christ Jesus throughout all generations. Rufus was gone. The rain had stopped. On the roof, a single bird began the morning."
-    ]
-  },
-  "checks": [
+  "outline": [
     {
-      "id": "check-eph-1-3",
-      "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
-      "verdict": "aligned",
-      "note": "Direct quotation from the letter the scene is copying.",
-      "references": [{ "book": "Ephesians", "reference": "1:3" }]
+      "id": "beat-1",
+      "title": "The silver shrine",
+      "summary": "Damaris watches her father finish a shrine of Artemis and wonders what a god made of silver can hear.",
+      "status": "planned"
     },
     {
-      "id": "check-damaris",
-      "text": "She had come to the assembly three years ago as a silversmith's daughter...",
-      "verdict": "invented",
-      "note": "Fictional character and backstory, consistent with the world bible.",
-      "references": []
+      "id": "beat-2",
+      "title": "The letter arrives",
+      "summary": "Cleopas brings the copy of Paul's letter to the house church and asks who will copy it.",
+      "status": "planned"
     },
     {
-      "id": "check-eph-2-8",
-      "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
-      "verdict": "aligned",
-      "note": "Direct quotation.",
-      "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+      "id": "beat-3",
+      "title": "The night copy",
+      "summary": "Damaris copies the letter by lamp while Cleopas reads; Rufus taunts them; a proverb is weighed and crossed out.",
+      "status": "drafted"
     },
     {
-      "id": "check-rufus-artemis",
-      "text": "The goddess rewards those who bring her silver.",
-      "verdict": "invented",
-      "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
-      "references": [{ "book": "Acts", "reference": "19:24-27" }]
+      "id": "beat-4",
+      "title": "The informer's price",
+      "summary": "Rufus returns at dawn with a magistrate's question, and the house must decide what to surrender.",
+      "status": "planned"
     },
     {
-      "id": "check-worthy",
-      "text": "The promise is not made to the church because she is worthy... It is made to her because he is good.",
-      "verdict": "aligned",
-      "note": "Echoes the canon's account of undeserved election.",
-      "references": [
-        { "book": "Deuteronomy", "reference": "7:7-8" },
-        { "book": "Titus", "reference": "3:5" },
-        { "book": "Ephesians", "reference": "2:8-9" }
-      ]
-    },
-    {
-      "id": "check-proverb",
-      "text": "God helps those who help themselves.",
-      "verdict": "contradiction",
-      "note": "A common proverb, not in the canon. Written in the margin uncorrected, it reads as an endorsement and cuts against grace.",
-      "references": [
-        { "book": "John", "reference": "15:5" },
-        { "book": "Ephesians", "reference": "2:8-9" },
-        { "book": "Psalm", "reference": "127:1" }
-      ]
-    },
-    {
-      "id": "check-rufus",
-      "text": "Rufus, the informer who lingered at the courtyard gate...",
-      "verdict": "invented",
-      "note": "Fictional character, defined in the world bible.",
-      "references": []
-    },
-    {
-      "id": "check-setting",
-      "text": "Rain drummed on the tile roof above the harbor quarter...",
-      "verdict": "invented",
-      "note": "Atmospheric setting detail; no canonical claim.",
-      "references": []
-    },
-    {
-      "id": "check-eph-3-21",
-      "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
-      "verdict": "aligned",
-      "note": "Direct quotation.",
-      "references": [{ "book": "Ephesians", "reference": "3:21" }]
-    },
-    {
-      "id": "check-morning",
-      "text": "On the roof, a single bird began the morning.",
-      "verdict": "allusion",
-      "note": "An echo of the watchman motif, not a claim. Allowed.",
-      "references": [{ "book": "Psalm", "reference": "130:6" }]
+      "id": "beat-5",
+      "title": "The morning road",
+      "summary": "Damaris carries the copy out of Ephesus; the letter goes where she cannot follow.",
+      "status": "planned"
     }
   ],
-  "revision": {
-    "original": "She wrote it in the margin beside the elder's words, then paused.",
-    "corrected": "She wrote the proverb in the margin, then crossed it out and wrote beneath it: not by works.",
-    "reason": "The proverb is not Scripture and, left uncorrected, presents self-reliance as the path of help. The revision keeps the human moment while making the canon's answer explicit (Eph. 2:8-9)."
-  },
-  "summary": {
-    "aligned": 4,
-    "allusion": 1,
-    "invented": 4,
-    "contradiction": 1
-  },
+  "drafts": [
+    {
+      "id": "draft-1",
+      "label": "Draft 1",
+      "note": "First pass from beat 3 - the proverb left uncorrected in the margin.",
+      "paragraphs": [
+        "Rain worked at the roof tiles above the harbor quarter. Damaris moved the lamp nearer and set her reed pen to the page. Cleopas had given her the letter that night - not Paul's own hand, but a copy carried up from the coast, its margins soft with other people's use. 'Slowly,' the old man said. 'These are not our words to hurry.'",
+        "She wrote: Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing. The lamp guttered; she steadied it with two fingers and kept writing. Three years ago she had been a silversmith's daughter with wax under her nails. Now she weighed words.",
+        "Near midnight Cleopas read aloud what she had copied: 'By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.' From the courtyard gate Rufus laughed. The informer had a lantern and the patient look of a man collecting debts. 'Your god must be small,' he said, 'if he saves beggars for nothing. The goddess pays those who bring her silver.'",
+        "Cleopas did not stand. 'The promise is not made to the church because she is worthy,' he said. 'It is made to her because he is good.' Damaris wrote that in the margin, then beneath it a proverb her mother had loved: God helps those who help themselves. She looked at the two lines together. The pen hovered.",
+        "The lamp guttered again. She copied the last words before the flame went low: to him be glory in the church and in Christ Jesus throughout all generations. When she looked up, Rufus was gone and the rain had stopped. On the roof, a bird began the morning."
+      ],
+      "checks": [
+        {
+          "id": "check-eph-1-3",
+          "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
+          "verdict": "aligned",
+          "note": "Direct quotation from the letter the scene is copying.",
+          "references": [{ "book": "Ephesians", "reference": "1:3" }]
+        },
+        {
+          "id": "check-damaris",
+          "text": "Three years ago she had been a silversmith's daughter",
+          "verdict": "invented",
+          "note": "Fictional character and backstory, consistent with the world bible.",
+          "references": []
+        },
+        {
+          "id": "check-eph-2-8",
+          "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
+          "verdict": "aligned",
+          "note": "Direct quotation.",
+          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+        },
+        {
+          "id": "check-rufus-artemis",
+          "text": "The goddess pays those who bring her silver.",
+          "verdict": "invented",
+          "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
+          "references": [{ "book": "Acts", "reference": "19:24-27" }]
+        },
+        {
+          "id": "check-worthy",
+          "text": "The promise is not made to the church because she is worthy",
+          "verdict": "aligned",
+          "note": "Echoes the canon's account of undeserved election.",
+          "references": [
+            { "book": "Deuteronomy", "reference": "7:7-8" },
+            { "book": "Titus", "reference": "3:5" },
+            { "book": "Ephesians", "reference": "2:8-9" }
+          ]
+        },
+        {
+          "id": "check-proverb",
+          "text": "God helps those who help themselves.",
+          "verdict": "contradiction",
+          "note": "A common proverb, not in the canon. Left uncorrected in the margin, it reads as an endorsement and cuts against grace.",
+          "references": [
+            { "book": "John", "reference": "15:5" },
+            { "book": "Ephesians", "reference": "2:8-9" },
+            { "book": "Psalm", "reference": "127:1" }
+          ]
+        },
+        {
+          "id": "check-rufus",
+          "text": "Rufus laughed.",
+          "verdict": "invented",
+          "note": "Fictional character, defined in the world bible.",
+          "references": []
+        },
+        {
+          "id": "check-setting",
+          "text": "Rain worked at the roof tiles above the harbor quarter.",
+          "verdict": "invented",
+          "note": "Atmospheric setting detail; no canonical claim.",
+          "references": []
+        },
+        {
+          "id": "check-eph-3-21",
+          "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
+          "verdict": "aligned",
+          "note": "Direct quotation.",
+          "references": [{ "book": "Ephesians", "reference": "3:21" }]
+        },
+        {
+          "id": "check-morning",
+          "text": "On the roof, a bird began the morning.",
+          "verdict": "allusion",
+          "note": "An echo of the watchman motif, not a claim. Allowed.",
+          "references": [{ "book": "Psalm", "reference": "130:6" }]
+        }
+      ],
+      "summary": { "aligned": 4, "allusion": 1, "invented": 4, "contradiction": 1 }
+    },
+    {
+      "id": "draft-2",
+      "label": "Draft 2",
+      "note": "After the canon check: the contradiction is answered in the margin.",
+      "paragraphs": [
+        "Rain worked at the roof tiles above the harbor quarter. Damaris moved the lamp nearer and set her reed pen to the page. Cleopas had given her the letter that night - not Paul's own hand, but a copy carried up from the coast, its margins soft with other people's use. 'Slowly,' the old man said. 'These are not our words to hurry.'",
+        "She wrote: Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing. The lamp guttered; she steadied it with two fingers and kept writing. Three years ago she had been a silversmith's daughter with wax under her nails. Now she weighed words.",
+        "Near midnight Cleopas read aloud what she had copied: 'By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.' From the courtyard gate Rufus laughed. The informer had a lantern and the patient look of a man collecting debts. 'Your god must be small,' he said, 'if he saves beggars for nothing. The goddess pays those who bring her silver.'",
+        "Cleopas did not stand. 'The promise is not made to the church because she is worthy,' he said. 'It is made to her because he is good.' Damaris wrote that in the margin, then beneath it a proverb her mother had loved: God helps those who help themselves. She looked at the two lines together, crossed the proverb out, and wrote under it: not by works.",
+        "The lamp guttered again. She copied the last words before the flame went low: to him be glory in the church and in Christ Jesus throughout all generations. When she looked up, Rufus was gone and the rain had stopped. On the roof, a bird began the morning."
+      ],
+      "checks": [
+        {
+          "id": "check-eph-1-3",
+          "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
+          "verdict": "aligned",
+          "note": "Direct quotation from the letter the scene is copying.",
+          "references": [{ "book": "Ephesians", "reference": "1:3" }]
+        },
+        {
+          "id": "check-damaris",
+          "text": "Three years ago she had been a silversmith's daughter",
+          "verdict": "invented",
+          "note": "Fictional character and backstory, consistent with the world bible.",
+          "references": []
+        },
+        {
+          "id": "check-eph-2-8",
+          "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
+          "verdict": "aligned",
+          "note": "Direct quotation.",
+          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+        },
+        {
+          "id": "check-rufus-artemis",
+          "text": "The goddess pays those who bring her silver.",
+          "verdict": "invented",
+          "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
+          "references": [{ "book": "Acts", "reference": "19:24-27" }]
+        },
+        {
+          "id": "check-worthy",
+          "text": "The promise is not made to the church because she is worthy",
+          "verdict": "aligned",
+          "note": "Echoes the canon's account of undeserved election.",
+          "references": [
+            { "book": "Deuteronomy", "reference": "7:7-8" },
+            { "book": "Titus", "reference": "3:5" },
+            { "book": "Ephesians", "reference": "2:8-9" }
+          ]
+        },
+        {
+          "id": "check-corrected",
+          "text": "not by works.",
+          "verdict": "aligned",
+          "note": "The proverb is crossed out and answered with the letter's own words.",
+          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+        },
+        {
+          "id": "check-rufus",
+          "text": "Rufus laughed.",
+          "verdict": "invented",
+          "note": "Fictional character, defined in the world bible.",
+          "references": []
+        },
+        {
+          "id": "check-setting",
+          "text": "Rain worked at the roof tiles above the harbor quarter.",
+          "verdict": "invented",
+          "note": "Atmospheric setting detail; no canonical claim.",
+          "references": []
+        },
+        {
+          "id": "check-eph-3-21",
+          "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
+          "verdict": "aligned",
+          "note": "Direct quotation.",
+          "references": [{ "book": "Ephesians", "reference": "3:21" }]
+        },
+        {
+          "id": "check-morning",
+          "text": "On the roof, a bird began the morning.",
+          "verdict": "allusion",
+          "note": "An echo of the watchman motif, not a claim. Allowed.",
+          "references": [{ "book": "Psalm", "reference": "130:6" }]
+        }
+      ],
+      "summary": { "aligned": 5, "allusion": 1, "invented": 4, "contradiction": 0 }
+    }
+  ],
   "generatedBy": "SubQ Savant · subq-savant-1.4",
   "generatedAt": "2026-12-09",
   "corpusTokens": 1080000

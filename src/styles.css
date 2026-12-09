@@ -2244,3 +2244,145 @@ button.ghost.danger {
   font-size: 11px;
   color: var(--muted);
 }
+
+/* --- forge outline, drafts, annotations --- */
+
+.outline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.outline li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: rgba(201, 161, 92, 0.02);
+}
+
+.outline li.drafted {
+  border-color: rgba(201, 161, 92, 0.45);
+  background: rgba(201, 161, 92, 0.06);
+}
+
+.beat-number {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 1px;
+}
+
+.beat-body h4 {
+  font-size: 16px;
+}
+
+.beat-body p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.beat-status {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 4px;
+}
+
+.outline li.drafted .beat-status {
+  color: var(--gold);
+}
+
+.draft-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.draft-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.draft-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 11.5px;
+}
+
+.draft-toggle button:hover:not(:disabled) {
+  box-shadow: none;
+  filter: none;
+  color: var(--ink);
+}
+
+.draft-toggle button.active {
+  background: var(--gold);
+  color: #17130d;
+  font-weight: 600;
+}
+
+.draft-note {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.forge-scene mark {
+  background: none;
+  color: inherit;
+  border-bottom: 1px solid var(--line-strong);
+  cursor: pointer;
+  padding: 0 1px;
+}
+
+.forge-scene mark.aligned {
+  border-bottom-color: rgba(120, 160, 110, 0.7);
+  background: rgba(90, 130, 90, 0.08);
+}
+
+.forge-scene mark.allusion {
+  border-bottom-color: rgba(201, 161, 92, 0.6);
+}
+
+.forge-scene mark.invented {
+  border-bottom-color: var(--line-strong);
+}
+
+.forge-scene mark.contradiction {
+  border-bottom-color: var(--oxblood);
+  background: var(--oxblood-soft);
+  color: #f0c9c3;
+}
+
+.forge-scene mark.selected {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.forge-check {
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.forge-check.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 161, 92, 0.18);
+}
