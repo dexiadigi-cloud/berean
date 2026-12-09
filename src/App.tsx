@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import About from './components/About'
 import ConnectDialog from './components/ConnectDialog'
 import { Mark } from './components/Logo'
+import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
+import { verifyHarmony, type VerificationReport } from './lib/verify'
 import type { ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
 
 type LensId = 'harmony' | 'chronicle' | 'forge'
@@ -93,6 +95,7 @@ export default function App() {
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [art, setArt] = useState<ArtIndex>({})
+  const [verification, setVerification] = useState<VerificationReport | null>(null)
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -138,6 +141,16 @@ export default function App() {
     }
   }, [])
 
+  // Every pass on screen - shipped or live - is re-checked against the
+  // loaded corpus: ids, required fields and every chapter:verse citation.
+  useEffect(() => {
+    if (!harmony || books.length === 0) {
+      setVerification(null)
+      return
+    }
+    setVerification(verifyHarmony(harmony.events, books))
+  }, [harmony, books])
+
   const translation = translations.find((t) => t.id === translationId)
   const stats = useMemo(() => corpusStats(books), [books])
   const loaded = useMemo(() => new Set(books.map((b) => b.name.toLowerCase())), [books])
@@ -163,6 +176,7 @@ export default function App() {
     if (!provider || gospelCount < 4) return
     setRunning(true)
     setError(null)
+    setVerification(null)
     try {
       const corpus = books
         .filter((b) => GOSPELS.includes(b.name.toLowerCase()))
@@ -189,13 +203,26 @@ export default function App() {
         throw new Error('The model returned no harmony events.')
       }
 
+      const events = [...parsed.events]
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        .map((event, i) => ({ ...event, order: i + 1 }))
+
+      const report = verifyHarmony(events, books)
+      setVerification(report)
+      if (!report.ok) {
+        setError(
+          `The live pass failed verification (${report.issues.length} issue${report.issues.length === 1 ? '' : 's'}), so the previous pass was kept. See the report under New run.`,
+        )
+        return
+      }
+
       setHarmony({
         translation: translation?.name ?? '',
         generatedBy: `live pass · ${provider.label} · ${provider.model}`,
         generatedAt: new Date().toISOString().slice(0, 10),
         scope: 'Full harmony pass',
         corpusTokens: stats.tokens,
-        events: parsed.events,
+        events,
       })
       setSelectedEvent(null)
     } catch (err) {
@@ -341,22 +368,15 @@ export default function App() {
                 {books.length > 0 && <span className="readiness-tokens">· ~{compact(stats.tokens)} tokens</span>}
               </div>
 
-              <div className="pass-actions">
-                {provider ? (
-                  <button onClick={runHarmony} disabled={gospelCount < 4 || running}>
-                    {running
-                      ? 'Reading the whole corpus…'
-                      : `Run harmony pass · ${provider.model || provider.label}`}
-                  </button>
-                ) : (
-                  <button className="ghost" onClick={() => setConnectOpen(true)}>
-                    Connect a model to run live
-                  </button>
-                )}
-                <span className="pass-note">
-                  Demo pass is precomputed. A live pass sends the whole corpus in one request.
-                </span>
-              </div>
+              <RunPanel
+                gospelCount={gospelCount}
+                providerLabel={provider ? provider.model || provider.label : null}
+                running={running}
+                verification={verification}
+                onLoadCorpus={() => load(GOSPELS)}
+                onConnect={() => setConnectOpen(true)}
+                onRun={runHarmony}
+              />
 
               {gospelCount < 4 && (
                 <div className="empty-state">

@@ -37,6 +37,10 @@ Two modes:
   compat, Ollama, or a custom base URL). Keys are kept only in the tab's
   session storage.
 
+Every pass - shipped or live - is re-verified in the app: event ids, required
+fields and every chapter:verse citation are checked against the loaded corpus.
+A pass that fails verification never replaces the one on screen.
+
 ## Data
 
 Public-domain Scripture from

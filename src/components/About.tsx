@@ -97,6 +97,31 @@ export default function About({ onClose }: Props) {
         </section>
 
         <section>
+          <h2>Built-in checks</h2>
+          <ul>
+            <li>
+              Every chapter:verse citation in the pass on screen is validated against the loaded corpus -
+              book, chapter and verse range - before it is trusted.
+            </li>
+            <li>
+              Model output is parsed and schema-checked: malformed JSON, duplicate event ids, missing
+              titles or empty account lists are rejected.
+            </li>
+            <li>
+              A pass that fails verification never replaces the pass on screen. The previous pass is kept
+              and the issues are listed under New run.
+            </li>
+            <li>
+              The shipped demo passes go through the same checks at build time
+              (<code>scripts/check-harmony.mjs</code>), so what you see here has already been verified.
+            </li>
+            <li>
+              Live runs are opt-in and use your own key; the demo needs no key and costs nothing.
+            </li>
+          </ul>
+        </section>
+
+        <section>
           <h2>Data</h2>
           <ul>
             <li>Berean Standard Bible (BSB) - primary translation.</li>
