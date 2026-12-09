@@ -108,6 +108,13 @@ export default function About({ onClose }: Props) {
               </a>
               , and the raw corpus is downloaded on demand - never committed.
             </li>
+            <li>
+              Artwork: public-domain engravings by Gustave Doré (19th century), from{' '}
+              <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+              . Every image is credited in ART-CREDITS.md.
+            </li>
           </ul>
         </section>
 

@@ -570,7 +570,7 @@ button.ghost:hover:not(:disabled) {
 .event {
   position: relative;
   display: grid;
-  grid-template-columns: 34px 1fr;
+  grid-template-columns: 34px 1fr auto;
   gap: 12px;
   width: 100%;
   text-align: left;
@@ -581,6 +581,16 @@ button.ghost:hover:not(:disabled) {
   color: var(--ink);
   padding: 14px 6px;
   font-weight: 400;
+}
+
+.event-thumb {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  opacity: 0.78;
+  align-self: center;
 }
 
 .event::before {
@@ -730,6 +740,32 @@ button.ghost:hover:not(:disabled) {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
+}
+
+.art-figure {
+  margin: 0 0 16px;
+}
+
+.art-figure img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  filter: sepia(0.12) contrast(1.02);
+}
+
+.art-figure figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.art-figure figcaption strong {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .empty-note {

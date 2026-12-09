@@ -1,5 +1,7 @@
 # Berean
 
+![Berean - whole-corpus Scripture workbench](public/brand/berean-lockup.svg)
+
 A whole-corpus Scripture workbench built on **SubQ Savant** for the
 Subquadratic Contextmaxxing Competition.
 
@@ -45,6 +47,10 @@ Public-domain Scripture from
 
 The raw corpus is downloaded on demand into `corpus/` (gitignored) and
 converted into compact per-book files by `npm run corpus`.
+
+Artwork: 19th-century public-domain engravings by Gustave Doré, sourced from
+Wikimedia Commons. See [ART-CREDITS.md](ART-CREDITS.md) for every image and
+its source file.
 
 ## Development
 

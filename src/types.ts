@@ -49,3 +49,14 @@ export interface HarmonyPass {
   corpusTokens?: number
   events: HarmonyEvent[]
 }
+
+export interface ArtCredit {
+  file: string
+  title: string
+  artist: string
+  year: string
+  source: string
+  license: string
+}
+
+export type ArtIndex = Record<string, ArtCredit>

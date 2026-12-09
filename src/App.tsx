@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import About from './components/About'
 import ConnectDialog from './components/ConnectDialog'
+import { Mark } from './components/Logo'
+import { artUrl, loadArtIndex } from './lib/art'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
-import type { Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
+import type { ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
 
 type LensId = 'harmony' | 'chronicle' | 'forge'
 
@@ -90,6 +92,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
+  const [art, setArt] = useState<ArtIndex>({})
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -123,11 +126,24 @@ export default function App() {
     }
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+    loadArtIndex()
+      .then((index) => {
+        if (!cancelled) setArt(index)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   const translation = translations.find((t) => t.id === translationId)
   const stats = useMemo(() => corpusStats(books), [books])
   const loaded = useMemo(() => new Set(books.map((b) => b.name.toLowerCase())), [books])
   const gospelCount = GOSPELS.filter((g) => loaded.has(g)).length
   const active = LENSES.find((l) => l.id === lens) ?? LENSES[0]
+  const selectedArt = selectedEvent ? art[selectedEvent.id] : undefined
 
   async function load(slugs: string[]) {
     if (!translation) return
@@ -204,7 +220,9 @@ export default function App() {
     <div className="app">
       <header className="masthead">
         <div className="brand">
-          <span className="brand-mark">B</span>
+          <span className="brand-mark">
+            <Mark />
+          </span>
           <div className="brand-text">
             <h1>Berean</h1>
             <p>Whole-corpus Scripture workbench</p>
@@ -362,29 +380,37 @@ export default function App() {
                   {periods.map(([period, events]) => (
                     <section key={period}>
                       <h3 className="period">{period}</h3>
-                      {events.map((event) => (
-                        <button
-                          key={event.id}
-                          className={`event${selectedEvent?.id === event.id ? ' selected' : ''}`}
-                          onClick={() => setSelectedEvent(event)}
-                        >
-                          <span className="event-order">{event.order}</span>
-                          <span className="event-body">
-                            <span className="event-title">
-                              {event.title}
-                              {event.difficulty && <span className="flag">harmonization</span>}
+                      {events.map((event) => {
+                        const credit = art[event.id]
+                        return (
+                          <button
+                            key={event.id}
+                            className={`event${selectedEvent?.id === event.id ? ' selected' : ''}`}
+                            onClick={() => setSelectedEvent(event)}
+                          >
+                            <span className="event-order">{event.order}</span>
+                            <span className="event-body">
+                              <span className="event-title">
+                                {event.title}
+                                {event.difficulty && <span className="flag">harmonization</span>}
+                              </span>
+                              <span className="event-summary">{event.summary}</span>
+                              <span className="refs">
+                                {event.accounts.map((a) => (
+                                  <span key={`${a.book}-${a.reference}`} className="ref">
+                                    {a.book} {a.reference}
+                                  </span>
+                                ))}
+                              </span>
                             </span>
-                            <span className="event-summary">{event.summary}</span>
-                            <span className="refs">
-                              {event.accounts.map((a) => (
-                                <span key={`${a.book}-${a.reference}`} className="ref">
-                                  {a.book} {a.reference}
-                                </span>
-                              ))}
-                            </span>
-                          </span>
-                        </button>
-                      ))}
+                            {credit ? (
+                              <img className="event-thumb" src={artUrl(credit)} alt="" loading="lazy" />
+                            ) : (
+                              <span />
+                            )}
+                          </button>
+                        )
+                      })}
                     </section>
                   ))}
                 </div>
@@ -422,6 +448,15 @@ export default function App() {
           {selectedEvent ? (
             <div className="citation-detail">
               <h3>{selectedEvent.title}</h3>
+              {selectedArt && (
+                <figure className="art-figure">
+                  <img src={artUrl(selectedArt)} alt={selectedArt.title} />
+                  <figcaption>
+                    <strong>{selectedArt.title}</strong>
+                    {selectedArt.artist} · {selectedArt.year} · Public domain
+                  </figcaption>
+                </figure>
+              )}
               <ul className="account-list">
                 {selectedEvent.accounts.map((a) => (
                   <li key={`${a.book}-${a.reference}`}>
