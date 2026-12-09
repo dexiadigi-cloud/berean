@@ -1,0 +1,185 @@
+{
+  "events": [
+    {
+      "id": "samaritans-reject",
+      "order": 1,
+      "period": "Journey to Jerusalem",
+      "title": "Samaritans reject Jesus",
+      "summary": "A Samaritan village refuses him lodging, and Jesus rebukes James and John for wanting fire from heaven.",
+      "accounts": [{ "book": "Luke", "reference": "9:51-56" }]
+    },
+    {
+      "id": "seventy-sent",
+      "order": 2,
+      "period": "Journey to Jerusalem",
+      "title": "The seventy sent out",
+      "summary": "Jesus sends seventy disciples ahead of him, warns them as lambs among wolves, and rejoices that their names are written in heaven.",
+      "accounts": [{ "book": "Luke", "reference": "10:1-24" }]
+    },
+    {
+      "id": "good-samaritan",
+      "order": 3,
+      "period": "Journey to Jerusalem",
+      "title": "The parable of the good Samaritan",
+      "summary": "A lawyer asks who his neighbor is; Jesus tells of a Samaritan who showed mercy, and says, 'Go and do likewise.'",
+      "accounts": [{ "book": "Luke", "reference": "10:25-37" }]
+    },
+    {
+      "id": "martha-mary",
+      "order": 4,
+      "period": "Journey to Jerusalem",
+      "title": "Martha and Mary",
+      "summary": "Martha serves while Mary sits at Jesus' feet; Jesus says Mary has chosen the good portion.",
+      "accounts": [{ "book": "Luke", "reference": "10:38-42" }]
+    },
+    {
+      "id": "teaching-prayer",
+      "order": 5,
+      "period": "Journey to Jerusalem",
+      "title": "Teaching on prayer",
+      "summary": "Jesus gives the Lord's Prayer and urges persistence: ask, seek, knock, for the Father gives good gifts.",
+      "accounts": [{ "book": "Luke", "reference": "11:1-13" }]
+    },
+    {
+      "id": "woes-pharisees",
+      "order": 6,
+      "period": "Journey to Jerusalem",
+      "title": "Woes to the Pharisees",
+      "summary": "At a Pharisee's dinner Jesus denounces outward cleansing without inward, and the burden the lawyers load on others.",
+      "accounts": [{ "book": "Luke", "reference": "11:37-54" }]
+    },
+    {
+      "id": "feast-tabernacles",
+      "order": 7,
+      "period": "Journey to Jerusalem",
+      "title": "Jesus at the Feast of Tabernacles",
+      "summary": "Jesus teaches in the temple and offers living water to the thirsty, while the crowd divides over who he is.",
+      "accounts": [{ "book": "John", "reference": "7:1-52" }]
+    },
+    {
+      "id": "crippled-woman",
+      "order": 8,
+      "period": "Journey to Jerusalem",
+      "title": "Healing the crippled woman",
+      "summary": "On the Sabbath Jesus heals a woman bent over for eighteen years, calling her a daughter of Abraham.",
+      "accounts": [{ "book": "Luke", "reference": "13:10-17" }]
+    },
+    {
+      "id": "great-banquet",
+      "order": 9,
+      "period": "Journey to Jerusalem",
+      "title": "The parable of the great banquet",
+      "summary": "Invited guests make excuses, so the master fills his table from the streets, and none of the first guests taste the feast.",
+      "accounts": [{ "book": "Luke", "reference": "14:12-24" }]
+    },
+    {
+      "id": "prodigal-son",
+      "order": 10,
+      "period": "Journey to Jerusalem",
+      "title": "The parable of the prodigal son",
+      "summary": "A son squanders his inheritance and returns in repentance; the father runs to meet him, and the older brother struggles to rejoice.",
+      "accounts": [{ "book": "Luke", "reference": "15:11-32" }]
+    },
+    {
+      "id": "man-born-blind",
+      "order": 11,
+      "period": "Journey to Jerusalem",
+      "title": "The healing of the man born blind",
+      "summary": "Jesus heals a blind man on the Sabbath; the Pharisees expel him, and Jesus reveals himself as the Son of Man to him.",
+      "accounts": [{ "book": "John", "reference": "9:1-41" }]
+    },
+    {
+      "id": "good-shepherd",
+      "order": 12,
+      "period": "Journey to Jerusalem",
+      "title": "The good shepherd",
+      "summary": "Jesus says, 'I am the good shepherd,' who lays down his life for the sheep, and the sheep hear his voice.",
+      "accounts": [{ "book": "John", "reference": "10:1-21" }]
+    },
+    {
+      "id": "raising-lazarus",
+      "order": 13,
+      "period": "Journey to Jerusalem",
+      "title": "The raising of Lazarus",
+      "summary": "After four days in the tomb Lazarus is raised; Jesus weeps, and many believe, while the council plots Jesus' death.",
+      "accounts": [{ "book": "John", "reference": "11:1-44" }]
+    },
+    {
+      "id": "pharisee-publican",
+      "order": 14,
+      "period": "Journey to Jerusalem",
+      "title": "The Pharisee and the tax collector",
+      "summary": "Two men pray in the temple; the humble tax collector is justified rather than the self-righteous Pharisee.",
+      "accounts": [{ "book": "Luke", "reference": "18:9-14" }]
+    },
+    {
+      "id": "rich-young-ruler",
+      "order": 15,
+      "period": "Journey to Jerusalem",
+      "title": "The rich young ruler",
+      "summary": "He keeps the commandments but goes away sorrowful at 'Sell what you have'; Jesus says it is hard for the rich to enter the kingdom, but all things are possible with God.",
+      "accounts": [
+        { "book": "Matthew", "reference": "19:16-30" },
+        { "book": "Mark", "reference": "10:17-31" },
+        { "book": "Luke", "reference": "18:18-30" }
+      ]
+    },
+    {
+      "id": "third-prediction",
+      "order": 16,
+      "period": "Journey to Jerusalem",
+      "title": "The third prediction of the passion",
+      "summary": "Going up to Jerusalem, Jesus foretells his condemnation, mocking, scourging and death, and his resurrection on the third day.",
+      "accounts": [
+        { "book": "Matthew", "reference": "20:17-19" },
+        { "book": "Mark", "reference": "10:32-34" },
+        { "book": "Luke", "reference": "18:31-34" }
+      ]
+    },
+    {
+      "id": "request-james-john",
+      "order": 17,
+      "period": "Journey to Jerusalem",
+      "title": "The request of James and John",
+      "summary": "The brothers ask to sit at his right and left; Jesus answers that whoever would be first must be servant of all.",
+      "accounts": [
+        { "book": "Matthew", "reference": "20:20-28", "note": "Their mother makes the request." },
+        { "book": "Mark", "reference": "10:35-45" }
+      ]
+    },
+    {
+      "id": "blind-bartimaeus",
+      "order": 18,
+      "period": "Journey to Jerusalem",
+      "title": "The healing of blind Bartimaeus",
+      "summary": "A blind beggar cries, 'Jesus, Son of David, have mercy on me!' and receives his sight; Matthew records two blind men.",
+      "accounts": [
+        { "book": "Matthew", "reference": "20:29-34" },
+        { "book": "Mark", "reference": "10:46-52" },
+        { "book": "Luke", "reference": "18:35-43" }
+      ]
+    },
+    {
+      "id": "zacchaeus",
+      "order": 19,
+      "period": "Journey to Jerusalem",
+      "title": "Zacchaeus",
+      "summary": "The tax collector climbs a sycamore tree, receives Jesus into his house, repents of extortion, and the Son of Man seeks the lost.",
+      "accounts": [{ "book": "Luke", "reference": "19:1-10" }]
+    },
+    {
+      "id": "anointing-bethany",
+      "order": 20,
+      "period": "Journey to Jerusalem",
+      "title": "The anointing at Bethany",
+      "summary": "A woman pours costly ointment on Jesus, and he says she has done it for his burial; Judas objects to the waste.",
+      "accounts": [
+        { "book": "Matthew", "reference": "26:6-13", "note": "At Simon the leper's house." },
+        { "book": "Mark", "reference": "14:3-9", "note": "At Simon the leper's house." },
+        { "book": "John", "reference": "12:1-8", "note": "Mary anoints him at a supper with Lazarus present." }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew and Mark place the anointing at Simon the leper's house; John names Mary, sister of Lazarus, at a supper in Bethany. A common harmonization is one supper hosted by Simon with Lazarus and his sisters present. Others distinguish two anointings. The question is disputed."
+    }
+  ]
+}
