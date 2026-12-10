@@ -181,6 +181,7 @@ export interface TimelineBook {
 
 export interface CanonTimeline {
   note: string
+  sources?: string[]
   events: TimelineEvent[]
   books: Record<string, TimelineBook>
 }

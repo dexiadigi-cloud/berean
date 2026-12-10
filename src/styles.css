@@ -2664,3 +2664,20 @@ button.ghost.danger {
   padding: 1px 7px;
   vertical-align: 1px;
 }
+
+.timeline-basis {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.timeline-basis summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.timeline-basis ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.5;
+}

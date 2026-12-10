@@ -1,5 +1,12 @@
 {
   "note": "Approximate composition windows (AD years) for in-world availability checks. Many are debated, so the windows are deliberately wide. Anything not listed here (the Hebrew Scriptures) is available in the scene's world; the narrator may always echo anything.",
+  "sources": [
+    "Traditional attributions: Irenaeus, Clement of Alexandria, Eusebius and the Muratorian Canon.",
+    "Internal evidence: Acts ends with Paul in Rome, the Synoptics look toward the temple's destruction, 2 Peter depends on Jude.",
+    "External evidence: Clement of Rome (~AD 96) cites 1 Corinthians; Ignatius (~110) knows Gospel tradition; P52 (a John fragment) is dated ~AD 125.",
+    "Standard introductions: Carson & Moo, An Introduction to the New Testament; Raymond Brown, An Introduction to the New Testament.",
+    "Windows are deliberately wide to include both traditional and mainstream datings; they are a writing aid, not a verdict."
+  ],
   "events": [
     { "id": "ministry", "label": "Jesus' ministry", "from": 29 },
     { "id": "resurrection", "label": "Resurrection", "from": 30 },

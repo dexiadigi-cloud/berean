@@ -225,7 +225,13 @@ export default function Forge({ provider, books, onConnect }: Props) {
       {liveError && <p className="error">{liveError}</p>}
 
       {timeline && (
-        <TimelinePanel timeline={timeline} year={year} onYear={setYear} anachronisms={anachronisms} />
+        <TimelinePanel
+          timeline={timeline}
+          year={year}
+          sceneYear={pass.worldBible.timeline?.year ?? 30}
+          onYear={setYear}
+          anachronisms={anachronisms}
+        />
       )}
 
       <section>
@@ -356,11 +362,13 @@ function annotate(
 function TimelinePanel({
   timeline,
   year,
+  sceneYear,
   onYear,
   anachronisms,
 }: {
   timeline: CanonTimeline
   year: number
+  sceneYear: number
   onYear: (year: number) => void
   anachronisms: Anachronism[]
 }) {
@@ -369,7 +377,10 @@ function TimelinePanel({
   )
   const available = books.filter(([, window]) => window.from <= year).length
   const future = books.length - available
-  const yearLabel = `AD ${year}`
+  const formatYear = (value: number) => (value <= 0 ? `${1 - value} BC` : `AD ${value}`)
+  const yearLabel = formatYear(year)
+  const minYear = Math.min(30, sceneYear)
+  const maxYear = Math.max(100, sceneYear)
   const notYet = anachronisms.filter((item) => item.status === 'not-yet')
   const notYetBooks = notYet.map((item) => item.book).filter((book, i, all) => all.indexOf(book) === i)
 
@@ -382,8 +393,8 @@ function TimelinePanel({
       <input
         className="timeline-slider"
         type="range"
-        min={30}
-        max={100}
+        min={minYear}
+        max={maxYear}
         value={year}
         onChange={(e) => onYear(Number(e.target.value))}
         aria-label="Scene year"
@@ -421,6 +432,16 @@ function TimelinePanel({
         })}
       </div>
       <p className="timeline-note">{timeline.note}</p>
+      {timeline.sources && timeline.sources.length > 0 && (
+        <details className="timeline-basis">
+          <summary>Dating basis</summary>
+          <ul>
+            {timeline.sources.map((source) => (
+              <li key={source}>{source}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   )
 }
