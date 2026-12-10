@@ -62,6 +62,20 @@
           "book": "Luke",
           "reference": "1:39-56"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:1-10",
+          "kind": "echo",
+          "note": "Hannah's song: the lowly lifted, the hungry filled."
+        },
+        {
+          "book": "Psalms",
+          "reference": "103:1-5",
+          "kind": "echo",
+          "note": "Bless the Lord, who crowns you with steadfast love."
+        }
       ]
     },
     {
@@ -170,6 +184,26 @@
           "book": "Luke",
           "reference": "2:21-38"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Malachi",
+          "reference": "3:1-2",
+          "kind": "prophecy",
+          "note": "The Lord will suddenly come to his temple."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "42:6",
+          "kind": "prophecy",
+          "note": "A light for the nations."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "49:6",
+          "kind": "prophecy",
+          "note": "Salvation to the end of the earth."
+        }
       ]
     },
     {
@@ -182,6 +216,20 @@
         {
           "book": "Matthew",
           "reference": "2:1-12"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Numbers",
+          "reference": "24:17",
+          "kind": "prophecy",
+          "note": "A star shall rise out of Jacob."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "60:1-6",
+          "kind": "prophecy",
+          "note": "Nations bring gold and frankincense."
         }
       ]
     },
@@ -196,6 +244,14 @@
           "book": "Matthew",
           "reference": "2:13-15"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Hosea",
+          "reference": "11:1",
+          "kind": "quotation",
+          "note": "Matthew cites it: out of Egypt I called my son."
+        }
       ]
     },
     {
@@ -208,6 +264,14 @@
         {
           "book": "Matthew",
           "reference": "2:16-18"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Jeremiah",
+          "reference": "31:15",
+          "kind": "quotation",
+          "note": "Matthew cites Rachel weeping for her children."
         }
       ]
     },
@@ -239,6 +303,14 @@
           "book": "Luke",
           "reference": "2:41-52"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "Samuel grew in favor with God and men."
+        }
       ]
     },
     {
@@ -263,6 +335,26 @@
         {
           "book": "John",
           "reference": "1:19-28"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "40:3-5",
+          "kind": "quotation",
+          "note": "The voice in the wilderness."
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "quotation",
+          "note": "The messenger who prepares the way."
+        },
+        {
+          "book": "Malachi",
+          "reference": "4:5-6",
+          "kind": "prophecy",
+          "note": "Elijah before the great day."
         }
       ]
     },
@@ -396,6 +488,14 @@
           "book": "John",
           "reference": "2:1-12"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "25:6-9",
+          "kind": "prophecy",
+          "note": "A feast of wine on the mountain, death swallowed up."
+        }
       ]
     },
     {
@@ -408,6 +508,20 @@
         {
           "book": "John",
           "reference": "2:23-25, 3:1-21"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Numbers",
+          "reference": "21:4-9",
+          "kind": "quotation",
+          "note": "Jesus cites the serpent lifted up."
+        },
+        {
+          "book": "Ezekiel",
+          "reference": "36:25-27",
+          "kind": "prophecy",
+          "note": "Cleansing water and a new spirit."
         }
       ]
     },
@@ -812,6 +926,14 @@
           "book": "Luke",
           "reference": "7:11-17"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Kings",
+          "reference": "17:17-24",
+          "kind": "echo",
+          "note": "Elijah raises the widow's son."
+        }
       ]
     },
     {
@@ -828,6 +950,20 @@
         {
           "book": "Luke",
           "reference": "7:18-35"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "35:5-6",
+          "kind": "prophecy",
+          "note": "Then the eyes of the blind shall be opened."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "61:1",
+          "kind": "prophecy",
+          "note": "Good news to the poor."
         }
       ]
     },
@@ -862,6 +998,14 @@
         {
           "book": "Luke",
           "reference": "8:4-15"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "6:9-10",
+          "kind": "quotation",
+          "note": "Jesus quotes it for why he teaches in parables."
         }
       ]
     },
@@ -1029,6 +1173,20 @@
           "book": "John",
           "reference": "6:16-21"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Job",
+          "reference": "9:8",
+          "kind": "echo",
+          "note": "He treads on the waves of the sea."
+        },
+        {
+          "book": "Psalms",
+          "reference": "77:19",
+          "kind": "echo",
+          "note": "Your way was through the sea."
+        }
       ]
     },
     {
@@ -1041,6 +1199,26 @@
         {
           "book": "John",
           "reference": "6:22-71"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "16:4",
+          "kind": "echo",
+          "note": "Bread from heaven in the wilderness."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "8:3",
+          "kind": "quotation",
+          "note": "Man does not live by bread alone."
+        },
+        {
+          "book": "Psalms",
+          "reference": "78:24",
+          "kind": "quotation",
+          "note": "The crowd cites it: he gave them bread from heaven."
         }
       ]
     },
@@ -1058,6 +1236,20 @@
         {
           "book": "Mark",
           "reference": "7:24-30"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "49:6",
+          "kind": "prophecy",
+          "note": "A light for the nations."
+        },
+        {
+          "book": "Romans",
+          "reference": "15:8-9",
+          "kind": "commentary",
+          "note": "Christ became a servant so the Gentiles might glorify God."
         }
       ]
     },
@@ -1110,6 +1302,12 @@
           "reference": "3:11",
           "kind": "commentary",
           "note": "The foundation is Christ."
+        },
+        {
+          "book": "Daniel",
+          "reference": "7:13-14",
+          "kind": "prophecy",
+          "note": "The Son of Man receives dominion."
         }
       ]
     },
@@ -1254,6 +1452,20 @@
           "book": "Luke",
           "reference": "10:25-37"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "19:18",
+          "kind": "quotation",
+          "note": "The lawyer cites it: love your neighbor."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "6:5",
+          "kind": "quotation",
+          "note": "Love the Lord with all your heart."
+        }
       ]
     },
     {
@@ -1305,6 +1517,20 @@
         {
           "book": "John",
           "reference": "7:1-52"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "55:1",
+          "kind": "quotation",
+          "note": "Come to the waters - the offer at the feast."
+        },
+        {
+          "book": "Jeremiah",
+          "reference": "2:13",
+          "kind": "prophecy",
+          "note": "They forsook the fountain of living waters."
         }
       ]
     },
@@ -1378,6 +1604,20 @@
           "book": "John",
           "reference": "9:1-41"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "42:7",
+          "kind": "prophecy",
+          "note": "To open the eyes that are blind."
+        },
+        {
+          "book": "Psalms",
+          "reference": "146:8",
+          "kind": "echo",
+          "note": "The Lord opens the eyes of the blind."
+        }
       ]
     },
     {
@@ -1390,6 +1630,26 @@
         {
           "book": "John",
           "reference": "10:1-21"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Ezekiel",
+          "reference": "34:11-16",
+          "kind": "prophecy",
+          "note": "I myself will search for my sheep."
+        },
+        {
+          "book": "Psalms",
+          "reference": "23:1-4",
+          "kind": "echo",
+          "note": "The Lord is my shepherd."
+        },
+        {
+          "book": "Zechariah",
+          "reference": "13:7",
+          "kind": "prophecy",
+          "note": "Strike the shepherd."
         }
       ]
     },
@@ -1436,6 +1696,20 @@
         {
           "book": "Luke",
           "reference": "18:9-14"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Psalms",
+          "reference": "51:17",
+          "kind": "echo",
+          "note": "A broken and contrite heart he will not despise."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "66:2",
+          "kind": "echo",
+          "note": "To this one I look: the humble and contrite."
         }
       ]
     },
@@ -1493,6 +1767,14 @@
           "book": "Luke",
           "reference": "18:31-34"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "53:5-6",
+          "kind": "prophecy",
+          "note": "Pierced for our transgressions."
+        }
       ]
     },
     {
@@ -1532,6 +1814,20 @@
           "book": "Luke",
           "reference": "18:35-43"
         }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "35:5-6",
+          "kind": "prophecy",
+          "note": "The eyes of the blind opened."
+        },
+        {
+          "book": "Psalms",
+          "reference": "146:8",
+          "kind": "echo",
+          "note": "The Lord opens the eyes of the blind."
+        }
       ]
     },
     {
@@ -1544,6 +1840,20 @@
         {
           "book": "Luke",
           "reference": "19:1-10"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Ezekiel",
+          "reference": "34:16",
+          "kind": "prophecy",
+          "note": "I will seek the lost and bring back the strayed."
+        },
+        {
+          "book": "I Samuel",
+          "reference": "16:7",
+          "kind": "echo",
+          "note": "Man looks on the outward appearance."
         }
       ]
     },
@@ -2157,6 +2467,20 @@
         {
           "book": "Mark",
           "reference": "16:12-13"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "53:5-12",
+          "kind": "prophecy",
+          "note": "Among Moses and the prophets he expounded (Lk 24:27)."
+        },
+        {
+          "book": "Psalms",
+          "reference": "16:9-11",
+          "kind": "echo",
+          "note": "You will not abandon my soul - expounded on the road."
         }
       ]
     },

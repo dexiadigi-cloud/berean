@@ -124,6 +124,37 @@ export default function About({ onClose }: Props) {
         </section>
 
         <section>
+          <h2>Why the whole canon</h2>
+          <p>
+            Some questions can only be answered when all sixty-six books are in view. Retrieval returns the
+            verse it thinks you want; it cannot see the verse that changes it.
+          </p>
+          <ul>
+            <li>
+              <strong>Composite quotations.</strong> Matthew 21:5 joins Isaiah 62:11 with Zechariah 9:9. A
+              search returns one match; the splice is only visible with both in context.
+            </li>
+            <li>
+              <strong>Prophecy across testaments.</strong> Harmony threads Old Testament prophecy,
+              typology and New Testament commentary through the events of Jesus' life - 102
+              cross-references across 44 events, each checked against the corpus.
+            </li>
+            <li>
+              <strong>Allusion without keywords.</strong> Brainerd's "deep waters" is Psalm 69, not a
+              word match. Recognizing an echo needs the whole canon, not a top-k snippet.
+            </li>
+            <li>
+              <strong>Anachronism.</strong> Knowing which books exist at a scene's date is a whole-canon,
+              whole-history judgment - the timeline in Forge makes it explicit.
+            </li>
+            <li>
+              <strong>Nothing to leave out.</strong> The entire Bible is about a million tokens, roughly a
+              quarter of Savant's window. Berean sends it rather than choosing what to discard.
+            </li>
+          </ul>
+        </section>
+
+        <section>
           <h2>Built-in checks</h2>
           <ul>
             <li>

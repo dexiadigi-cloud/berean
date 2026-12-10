@@ -784,7 +784,9 @@ export default function App() {
               {harmony && (
                 <p className="harmony-meta">
                   {harmony.events.length} events · {periods.length} periods ·{' '}
-                  {harmony.events.filter((event) => art[event.id]).length} Doré engravings
+                  {harmony.events.filter((event) => art[event.id]).length} Doré engravings ·{' '}
+                  {harmony.events.reduce((sum, event) => sum + (event.crossRefs?.length ?? 0), 0)} canon
+                  cross-references
                 </p>
               )}
 
