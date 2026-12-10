@@ -42,9 +42,28 @@ no such limit.
 
 ## Option C - Cloudflare Worker ($0)
 
-Any tiny worker that forwards `/chat/completions` to
-`https://api.subq.ai/v1/chat/completions` and adds CORS headers works the same
-way. Useful if Vercel's duration limit bites.
+The repo ships `worker/index.js` and `wrangler.toml`. The free plan needs no
+card.
+
+Dashboard (easiest, no local setup):
+
+1. Create a free Cloudflare account.
+2. Workers & Pages -> Create -> Worker.
+3. Paste `worker/index.js`, deploy.
+4. Copy the `https://<name>.<subdomain>.workers.dev` URL.
+5. In Connect model, set Proxy URL to that URL.
+
+CLI:
+
+```bash
+npx wrangler login
+npm run worker:deploy
+```
+
+Caveats: the free plan is 100,000 requests/day and the proxy uses almost no
+CPU. Very long requests may still hit platform timeouts; the Worker streams
+the upstream body, and streaming the model output itself would be the next fix
+if that happens.
 
 ## What needs no setup
 

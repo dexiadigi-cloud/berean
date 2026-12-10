@@ -10,7 +10,9 @@
     "corpus": "node scripts/build-corpus.mjs",
     "chronicle": "node scripts/build-chronicle.mjs",
     "harmony": "node scripts/merge-harmony.mjs && node scripts/check-harmony.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "worker:dev": "npx wrangler dev",
+    "worker:deploy": "npx wrangler deploy"
   },
   "dependencies": {
     "react": "^19.3.1",
