@@ -71,6 +71,8 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
   const [pass, setPass] = useState<ForgePass | null>(null)
   const [timeline, setTimeline] = useState<CanonTimeline | null>(null)
   const [year, setYear] = useState(62)
+  const [editText, setEditText] = useState('')
+  const [editError, setEditError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
   const [beatId, setBeatId] = useState('')
@@ -160,6 +162,25 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
 
   if (error) return <p className="error">{error}</p>
   if (!pass) return <p className="muted-note">Loading the forge pass…</p>
+
+  function applyWorldBible() {
+    const lines = editText
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+    const facts = lines.filter((line) => line.startsWith('-')).map((line) => line.slice(1).trim())
+    const summary = lines.filter((line) => !line.startsWith('-')).join(' ')
+
+    if (!summary) {
+      setEditError('Add a summary line first.')
+      return
+    }
+
+    setPass((current) =>
+      current ? { ...current, worldBible: { ...current.worldBible, summary, facts } } : current,
+    )
+    setEditError(null)
+  }
 
   async function runLive() {
     if (!provider || !pass) return
@@ -267,6 +288,32 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
             <li key={fact}>{fact}</li>
           ))}
         </ul>
+        <details
+          className="forge-edit"
+          onToggle={(event) => {
+            if ((event.target as HTMLDetailsElement).open) {
+              setEditText(
+                `${pass.worldBible.summary}\n\n${pass.worldBible.facts.map((fact) => `- ${fact}`).join('\n')}`,
+              )
+              setEditError(null)
+            }
+          }}
+        >
+          <summary>Edit world bible</summary>
+          <textarea
+            rows={6}
+            value={editText}
+            onChange={(event) => setEditText(event.target.value)}
+            aria-label="World bible summary and facts"
+          />
+          <div className="import-actions">
+            <button type="button" className="btn btn-subtle btn-sm" onClick={applyWorldBible}>
+              Apply
+            </button>
+            <span>Summary first, then one fact per line starting with "-".</span>
+          </div>
+          {editError && <p className="error">{editError}</p>}
+        </details>
       </header>
 
       <div className="live-run">
