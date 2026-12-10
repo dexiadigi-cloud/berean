@@ -112,6 +112,20 @@ For a proxy deployed next to the contest demo (Vercel or Cloudflare), see
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) - GitHub Pages itself cannot host it,
 since it serves static files only.
 
+## API key handling
+
+Keep the key out of the repo and out of chat:
+
+```bash
+cp .env.example .env    # .env is gitignored
+# edit .env and set SUBQ_API_KEY=...
+chmod 600 .env
+node --env-file=.env scripts/smoke.mjs
+```
+
+For live runs in the browser, paste the key into Connect model - it is kept in
+that tab's session storage only.
+
 Deployed to GitHub Pages from `main` via
 `.github/workflows/deploy.yml` (repo settings -> Pages -> Source: GitHub
 Actions).
