@@ -2952,6 +2952,42 @@ button:disabled {
   word-break: break-word;
 }
 
+/* --- long-context proof --- */
+
+.library-cta {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.ctx-badge {
+  display: inline-block;
+  margin: 6px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201, 161, 92, 0.45);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.consulted-books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.consulted-label {
+  margin-right: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .beat-number {
   width: 22px;
   height: 22px;

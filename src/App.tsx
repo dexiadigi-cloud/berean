@@ -643,6 +643,16 @@ export default function App() {
             </span>
           </button>
 
+          {!libraryOpen && translation && loadedScope !== 'canon' && (
+            <button
+              className="btn btn-ghost btn-sm library-cta"
+              onClick={() => loadCorpusScope(translation, 'canon')}
+              disabled={busy}
+            >
+              Load the whole canon · {translation.books.length} books
+            </button>
+          )}
+
           {libraryOpen && (
             <div className="library-body">
               <label className="field">
@@ -717,6 +727,11 @@ export default function App() {
                     style={{ width: `${Math.max(1.5, Math.min(100, (stats.tokens / 4_000_000) * 100))}%` }}
                   />
                 </div>
+                {stats.tokens >= 200_000 && (
+                  <span className="ctx-badge">
+                    {stats.tokens >= 1_000_000 ? 'beyond 1M tokens' : 'beyond 200k tokens'}
+                  </span>
+                )}
                 <p>SubQ Savant reads the entire loaded corpus in one request.</p>
               </div>
 

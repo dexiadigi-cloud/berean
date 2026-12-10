@@ -134,6 +134,14 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
     [timeline, draft, year],
   )
 
+  const consultedBooks = useMemo(() => {
+    const names = new Set<string>()
+    for (const check of draft?.checks ?? []) {
+      for (const reference of check.references) names.add(reference.book)
+    }
+    return [...names].sort()
+  }, [draft])
+
   const filteredChecks = useMemo(() => {
     if (!draft) return []
     return verdictFilter === 'all'
@@ -475,6 +483,16 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
           <h3 className="chronicle-heading">
             Canon check {verdictFilter !== 'all' ? `· ${verdictFilter}` : ''}
           </h3>
+          {consultedBooks.length > 0 && (
+            <div className="consulted-books">
+              <span className="consulted-label">Canon consulted</span>
+              {consultedBooks.map((name) => (
+                <span key={name} className="ref">
+                  {name}
+                </span>
+              ))}
+            </div>
+          )}
           <ol className="forge-checks" ref={checksRef}>
             {filteredChecks.map((check) => (
               <li key={check.id} data-check-id={check.id}>

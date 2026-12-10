@@ -99,6 +99,10 @@ the checker catches it - and draft two answers it with the letter itself."
 
 ## Recording notes
 
+- **Money shot:** expand the Library and click "Load the whole canon", then let
+  the context meter fill to ~953k tokens (24% of Savant's 4M window, 66 books,
+  31k verses). A 128k or 200k model cannot hold this. Leave it on screen for
+  the verification beat.
 - 1440px wide is the layout the judges should see; the three-column workbench
   only appears above 1100px.
 - Pre-load the Gospels and hide the Connect dialog so the verification strip
