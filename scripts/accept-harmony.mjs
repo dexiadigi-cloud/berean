@@ -72,8 +72,12 @@ function normalizeBook(raw) {
   return cleaned
 }
 
-function titleKey(title) {
-  return String(title)
+const cleanReference = (reference) =>
+  String(reference ?? '')
+    .replace(/^.*?(?=\d+\s*:\s*\d)/, '')
+    .trim()
+
+function titleKey(title) {  return String(title)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/^the /, '')
@@ -113,12 +117,13 @@ const events = rawEvents.map((event, i) => {
 
   const accounts = (event.accounts ?? []).map((account) => ({
     book: normalizeBook(account.book),
-    reference: account.reference,
+    reference: cleanReference(account.reference),
     ...(account.note ? { note: account.note } : {}),
   }))
   const crossRefs = (event.crossRefs ?? matched?.crossRefs ?? []).map((ref) => ({
     ...ref,
     book: normalizeBook(ref.book),
+    reference: cleanReference(ref.reference),
   }))
 
   return {

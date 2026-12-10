@@ -14,7 +14,11 @@ export interface ReferenceRange {
 export function parseReferenceRanges(reference: string): ReferenceRange[] | null {
   const ranges: ReferenceRange[] = []
   let chapter: number | null = null
-  const normalized = reference.replace(/[–—]/g, '-')
+  const normalized = reference
+    .replace(/[–—]/g, '-')
+    // tolerate a book name inside the reference, e.g. "John 12:1-8"
+    .replace(/^.*?(?=\d+\s*:\s*\d)/, '')
+    .trim()
 
   for (const piece of normalized.split(',')) {
     const range = piece.trim()

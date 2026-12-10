@@ -79,6 +79,7 @@ const body = {
   ],
   response_format: { type: 'json_object' },
   max_tokens: 32000,
+  reasoning_effort: getArg('effort', 'low'),
   // Streaming keeps the connection alive: a 1M-token request can take minutes
   // before the first visible token, and a buffered request times out on
   // headers after 300s.
