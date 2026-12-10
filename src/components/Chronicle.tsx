@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { normalizeQuote, verifyChronicle } from '../lib/chronicleCheck'
 import { renderCorpus } from '../lib/corpusText'
 import { chronicleMarkdown, download, exportJson } from '../lib/export'
 import { extractJson } from '../lib/json'
+import { parseJournal } from '../lib/journalParse'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
 import { useDialogFocus } from '../lib/useDialogFocus'
 import ExportBar from './ExportBar'
@@ -150,6 +151,10 @@ export default function Chronicle({
   const [liveError, setLiveError] = useState<string | null>(null)
   const [liveCheck, setLiveCheck] = useState<{ checked: number; ok: boolean } | null>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const demoCorpusRef = useRef<ChronicleCorpus | null>(null)
+  const [isCustom, setIsCustom] = useState(false)
+  const [importText, setImportText] = useState('')
+  const [importError, setImportError] = useState<string | null>(null)
 
   useEffect(() => {
     if (externalReaderIndex !== undefined && externalReaderIndex !== null) {
@@ -165,6 +170,7 @@ export default function Chronicle({
     ])
       .then(([c, p]: [ChronicleCorpus | null, ChroniclePass | null]) => {
         if (cancelled) return
+        demoCorpusRef.current = c
         setCorpus(c)
         setPass(p)
       })
@@ -175,6 +181,39 @@ export default function Chronicle({
       cancelled = true
     }
   }, [])
+
+  function applyImport(text: string) {
+    const parsed = parseJournal(text)
+    if (parsed.entries.length === 0) {
+      setImportError('No dated entries found. Start each entry with a YYYY-MM-DD line.')
+      return
+    }
+    setCorpus({
+      source: 'Your journal',
+      author: 'You',
+      editor: '',
+      license: '',
+      sourceUrl: '',
+      entries: parsed.entries,
+    })
+    setIsCustom(true)
+    setImportError(null)
+    setReaderIndex(null)
+  }
+
+  function restoreDemo() {
+    if (demoCorpusRef.current) setCorpus(demoCorpusRef.current)
+    setIsCustom(false)
+    setImportError(null)
+  }
+
+  async function handleImportFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const text = await file.text()
+    setImportText(text)
+    applyImport(text)
+  }
 
   useEffect(() => {
     if (readerIndex === null || !corpus) return
@@ -323,7 +362,9 @@ export default function Chronicle({
         <div>
           <h3>{corpus.source}</h3>
           <p>
-            {corpus.author} · edited by {corpus.editor} · {corpus.license.toLowerCase()}
+            {corpus.author}
+            {corpus.editor ? ` · edited by ${corpus.editor}` : ''}
+            {corpus.license ? ` · ${corpus.license.toLowerCase()}` : ''}
           </p>
         </div>
         <div className="chronicle-stats">
@@ -367,6 +408,38 @@ export default function Chronicle({
         </div>
       </div>
 
+      <details className="chronicle-import">
+        <summary>Use your own journal</summary>
+        <p className="import-hint">
+          Paste entries or choose a .txt / .md file. Start each entry with a date line like{' '}
+          <code>1742-04-01</code>.
+        </p>
+        <textarea
+          value={importText}
+          onChange={(event) => setImportText(event.target.value)}
+          rows={5}
+          placeholder={'1742-04-01\nI seem to be declining...\n\n1742-04-02\n...'}
+          aria-label="Journal entries"
+        />
+        <div className="import-actions">
+          <input type="file" accept=".txt,.md,text/plain,text/markdown" onChange={handleImportFile} />
+          <button
+            type="button"
+            className="btn btn-subtle btn-sm"
+            onClick={() => applyImport(importText)}
+            disabled={!importText.trim()}
+          >
+            Load entries
+          </button>
+          {isCustom && (
+            <button type="button" className="btn-inline" onClick={restoreDemo}>
+              Restore the Brainerd demo
+            </button>
+          )}
+        </div>
+        {importError && <p className="error">{importError}</p>}
+      </details>
+
       {liveCheck && (
         <p className={`live-check ${liveCheck.ok ? 'ok' : 'bad'}`}>
           {liveCheck.ok
@@ -398,7 +471,26 @@ export default function Chronicle({
         })}
       </div>
 
-      {pass ? (
+      {isCustom && (
+        <div className="custom-entries">
+          <p className="muted-note">
+            Your entries are loaded. Run a live chronicle pass to build themes and a prayer ledger from them -
+            the shipped demo pass belongs to Brainerd's diary.
+          </p>
+          <ul className="custom-entry-list">
+            {corpus.entries.map((entry, i) => (
+              <li key={entry.id}>
+                <button type="button" className="point-quote" onClick={() => setReaderIndex(i)}>
+                  <span className="point-date">{formatDate(entry.date)}</span>
+                  <span className="custom-entry-preview">{entry.text.slice(0, 96)}…</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {pass && !isCustom ? (
         <>
           <p className="pass-meta">
             {pass.generatedBy} · one long-context pass
