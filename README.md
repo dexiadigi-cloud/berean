@@ -108,6 +108,10 @@ node scripts/proxy.mjs https://api.subq.ai/v1 8787
 # then set http://localhost:8787 as the Proxy URL in Connect model
 ```
 
+For a proxy deployed next to the contest demo (Vercel or Cloudflare), see
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) - GitHub Pages itself cannot host it,
+since it serves static files only.
+
 Deployed to GitHub Pages from `main` via
 `.github/workflows/deploy.yml` (repo settings -> Pages -> Source: GitHub
 Actions).
