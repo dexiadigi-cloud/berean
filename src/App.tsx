@@ -11,7 +11,7 @@ import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import type { Anachronism } from './lib/canonTimeline'
 import { renderCorpus } from './lib/corpusText'
-import { download, harmonyMarkdown } from './lib/export'
+import { download, exportJson, harmonyMarkdown } from './lib/export'
 import { extractJson } from './lib/json'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { useDialogFocus } from './lib/useDialogFocus'
@@ -1041,7 +1041,16 @@ export default function App() {
                 <ExportBar
                   onMarkdown={() => download('berean-harmony.md', harmonyMarkdown(harmony))}
                   onJson={() =>
-                    download('berean-harmony.json', JSON.stringify(harmony, null, 2), 'application/json')
+                    exportJson(
+                      'berean-harmony.json',
+                      {
+                        kind: 'harmony',
+                        source: harmony.translation,
+                        model: harmony.generatedBy,
+                        generatedAt: harmony.generatedAt,
+                      },
+                      harmony,
+                    )
                   }
                 />
               )}

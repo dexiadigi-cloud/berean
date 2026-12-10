@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { normalizeQuote, verifyChronicle } from '../lib/chronicleCheck'
 import { renderCorpus } from '../lib/corpusText'
-import { chronicleMarkdown, download } from '../lib/export'
+import { chronicleMarkdown, download, exportJson } from '../lib/export'
 import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
 import { useDialogFocus } from '../lib/useDialogFocus'
@@ -486,7 +486,18 @@ export default function Chronicle({
           </section>
           <ExportBar
             onMarkdown={() => download('berean-chronicle.md', chronicleMarkdown(pass))}
-            onJson={() => download('berean-chronicle.json', JSON.stringify(pass, null, 2), 'application/json')}
+            onJson={() =>
+              exportJson(
+                'berean-chronicle.json',
+                {
+                  kind: 'chronicle',
+                  source: pass.source,
+                  model: pass.generatedBy,
+                  generatedAt: pass.generatedAt,
+                },
+                pass,
+              )
+            }
           />
         </>
       ) : (

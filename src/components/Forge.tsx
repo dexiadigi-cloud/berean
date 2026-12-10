@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { checkAnachronisms, type Anachronism } from '../lib/canonTimeline'
 import { renderCorpus } from '../lib/corpusText'
-import { download, forgeMarkdown } from '../lib/export'
+import { download, exportJson, forgeMarkdown } from '../lib/export'
 import { verifyForgeDraft } from '../lib/forgeCheck'
 import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
@@ -468,10 +468,16 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
         <ExportBar
           onMarkdown={() => download('berean-forge.md', forgeMarkdown(pass, draft))}
           onJson={() =>
-            download(
+            exportJson(
               'berean-forge.json',
-              JSON.stringify({ worldBible: pass.worldBible, outline: pass.outline, draft }, null, 2),
-              'application/json',
+              {
+                kind: 'forge',
+                source: pass.worldBible.title,
+                model: pass.generatedBy,
+                generatedAt: pass.generatedAt,
+                extra: { draft: draft.label },
+              },
+              { worldBible: pass.worldBible, outline: pass.outline, draft },
             )
           }
         />
