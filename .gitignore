@@ -1,6 +1,7 @@
 node_modules/
 dist/
 corpus/
+generated/
 public/data/bibles/
 .env
 .env.local

@@ -1,0 +1,147 @@
+// Validates a generated harmony pass and promotes it into the app.
+//
+//   node scripts/accept-harmony.mjs generated/harmony-birth-and-infancy.json
+//
+// Reuses existing event ids when titles match, so artwork and cross-reference
+// links survive regeneration. If validation fails, the previous state is kept.
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+
+const file = process.argv[2]
+if (!file) {
+  console.error('Usage: node scripts/accept-harmony.mjs <generated file>')
+  process.exit(1)
+}
+
+const generated = JSON.parse(readFileSync(file, 'utf8'))
+const rawEvents = Array.isArray(generated.events) ? generated.events : []
+const period = generated.period
+
+if (rawEvents.length === 0 || !period) {
+  console.error('The generated file has no events or no period.')
+  process.exit(1)
+}
+
+const current = JSON.parse(readFileSync('public/data/demo/harmony.json', 'utf8'))
+
+const ROMAN = {
+  '1': 'I',
+  '1st': 'I',
+  first: 'I',
+  i: 'I',
+  '2': 'II',
+  '2nd': 'II',
+  second: 'II',
+  ii: 'II',
+  '3': 'III',
+  '3rd': 'III',
+  third: 'III',
+  iii: 'III',
+}
+const NUMBERED = new Set([
+  'samuel',
+  'kings',
+  'chronicles',
+  'corinthians',
+  'thessalonians',
+  'timothy',
+  'peter',
+  'john',
+])
+const ALIASES = {
+  psalm: 'Psalms',
+  psalms: 'Psalms',
+  ps: 'Psalms',
+  revelation: 'Revelation of John',
+  rev: 'Revelation of John',
+  apocalypse: 'Revelation of John',
+  'song of songs': 'Song of Solomon',
+  canticles: 'Song of Solomon',
+}
+
+function normalizeBook(raw) {
+  const cleaned = String(raw ?? '').trim().replace(/\s+/g, ' ')
+  const lower = cleaned.toLowerCase()
+  if (ALIASES[lower]) return ALIASES[lower]
+  const match = lower.match(/^(1st|2nd|3rd|1|2|3|first|second|third|i{1,3})\s+(.+)$/)
+  if (match) {
+    const numeral = ROMAN[match[1]]
+    const rest = match[2].trim()
+    if (numeral && NUMBERED.has(rest)) return `${numeral} ${rest[0].toUpperCase()}${rest.slice(1)}`
+  }
+  return cleaned
+}
+
+function titleKey(title) {
+  return String(title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/^the /, '')
+    .trim()
+}
+
+const byTitle = new Map(current.events.map((event) => [titleKey(event.title), event]))
+const usedIds = new Set(current.events.map((event) => event.id))
+
+const events = rawEvents.map((event, i) => {
+  const title = String(event.title ?? `Event ${i + 1}`)
+  const previous = byTitle.get(titleKey(title))
+
+  let id = previous?.id
+  if (!id) {
+    const base = titleKey(title).replace(/\s+/g, '-') || `event-${i + 1}`
+    id = `live-${base}`
+    let n = 2
+    while (usedIds.has(id)) id = `live-${base}-${n++}`
+  }
+  usedIds.add(id)
+
+  const accounts = (event.accounts ?? []).map((account) => ({
+    book: normalizeBook(account.book),
+    reference: account.reference,
+    ...(account.note ? { note: account.note } : {}),
+  }))
+  const crossRefs = (event.crossRefs ?? previous?.crossRefs ?? []).map((ref) => ({
+    ...ref,
+    book: normalizeBook(ref.book),
+  }))
+
+  return {
+    id,
+    order: i + 1,
+    period,
+    title,
+    summary: String(event.summary ?? ''),
+    accounts,
+    ...(crossRefs.length > 0 ? { crossRefs } : {}),
+    ...(event.difficulty ? { difficulty: true } : {}),
+    ...(event.harmonization ? { harmonization: String(event.harmonization) } : {}),
+  }
+})
+
+const livePath = 'harmony-parts/_live.json'
+const previousLive = existsSync(livePath) ? readFileSync(livePath, 'utf8') : null
+const existingLive = previousLive ? JSON.parse(previousLive) : { events: [] }
+
+const nextLive = {
+  generatedBy: 'SubQ Savant · subq-savant-1.4 · live API pass',
+  corpusTokens: generated.usage?.prompt_tokens ?? generated.promptTokenEstimate ?? existingLive.corpusTokens,
+  events: [...existingLive.events.filter((event) => event.period !== period), ...events],
+}
+
+writeFileSync(livePath, JSON.stringify(nextLive, null, 2) + '\n')
+
+const result = spawnSync('npm', ['run', 'harmony'], { encoding: 'utf8' })
+if (result.status !== 0) {
+  if (previousLive !== null) writeFileSync(livePath, previousLive)
+  else rmSync(livePath, { force: true })
+  console.error(result.stdout)
+  console.error(result.stderr)
+  console.error('Rejected: the generated pass failed validation. Previous state restored.')
+  process.exit(1)
+}
+
+console.log(result.stdout)
+console.log(
+  `accepted ${events.length} events for "${period}" · prompt tokens: ${nextLive.corpusTokens ?? 'unknown'}`,
+)

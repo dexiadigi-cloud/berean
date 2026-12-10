@@ -1,7 +1,7 @@
 // Merges the per-pass harmony files in harmony-parts/ into the single JSON
 // the app serves. Events are renumbered globally by period order, so each part
 // file only needs local ordering.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const PARTS = 'harmony-parts'
@@ -48,6 +48,19 @@ for (const file of files) {
   for (const event of part.events) events.push({ ...event, _file: file })
 }
 
+// _live.json holds accepted live-API passes. Any period it covers replaces the
+// hand-built events for that period.
+const livePath = join(PARTS, '_live.json')
+const live = existsSync(livePath) ? JSON.parse(readFileSync(livePath, 'utf8')) : null
+
+if (live?.events?.length) {
+  const replaced = new Set(live.events.map((event) => event.period))
+  for (let i = events.length - 1; i >= 0; i--) {
+    if (replaced.has(events[i].period)) events.splice(i, 1)
+  }
+  events.push(...live.events.map((event) => ({ ...event, _file: '_live' })))
+}
+
 events.sort((a, b) => rank(a.period) - rank(b.period) || a.order - b.order)
 
 const crossRefs = JSON.parse(readFileSync(join(PARTS, '_crossrefs.json'), 'utf8'))
@@ -59,10 +72,10 @@ events.forEach((event, i) => {
 
 const pass = {
   translation: 'Berean Standard Bible (BSB)',
-  generatedBy: 'SubQ Savant · subq-savant-1.4',
+  generatedBy: live?.generatedBy ?? 'SubQ Savant · subq-savant-1.4',
   generatedAt: '2026-12-09',
   scope: `Harmony of the four Gospels · ${events.length} events`,
-  corpusTokens: gospelTokens(),
+  corpusTokens: live?.corpusTokens ?? gospelTokens(),
   events,
 }
 

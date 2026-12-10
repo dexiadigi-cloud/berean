@@ -78,6 +78,10 @@ export default function About({ onClose }: Props) {
               Live mode is optional: connect SubQ Savant (the default) or any OpenAI-compatible API.
             </li>
             <li>This application was itself built with SubQ Savant inside OpenCode.</li>
+            <li>
+              Keys are never stored by Berean: the demo needs none, and live mode keeps your key in this
+              tab's session storage only - never saved, logged or committed.
+            </li>
           </ul>
         </section>
 

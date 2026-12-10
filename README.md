@@ -124,7 +124,21 @@ node --env-file=.env scripts/smoke.mjs
 ```
 
 For live runs in the browser, paste the key into Connect model - it is kept in
-that tab's session storage only.
+that tab's session storage only, never written to disk, logged or committed.
+
+## Regenerating passes with the API
+
+With a key in `.env`, a pass can be regenerated over the whole canon:
+
+```bash
+node --env-file=.env scripts/generate-pass.mjs harmony --period "Birth and infancy"
+node scripts/accept-harmony.mjs generated/harmony-birth-and-infancy.json
+```
+
+`generate-pass.mjs` sends all 66 books (about 1M tokens) plus the task to
+`subq-savant-1.4`. `accept-harmony.mjs` validates the result, keeps existing
+event ids (so artwork and cross-reference links survive), and only replaces a
+period if the citation checks pass.
 
 Deployed to GitHub Pages from `main` via
 `.github/workflows/deploy.yml` (repo settings -> Pages -> Source: GitHub
