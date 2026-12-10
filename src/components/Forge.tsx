@@ -1,14 +1,77 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { ForgeCheck, ForgePass, ForgeVerdict } from '../types'
+import { renderCorpus } from '../lib/corpusText'
+import { verifyForgeDraft } from '../lib/forgeCheck'
+import { chatComplete, type ProviderConfig } from '../lib/providers'
+import type { Book, ForgeCheck, ForgeDraft, ForgePass, ForgeVerdict } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 const VERDICTS: ForgeVerdict[] = ['aligned', 'allusion', 'invented', 'contradiction']
 
-export default function Forge() {
+const FORGE_PROMPT = `You are Berean's Forge pass: you draft one beat of a Christian historical novel from a world bible, then annotate your own prose against the canon.
+
+You will receive the world bible, the outline, and (when available) the whole canon of Scripture.
+
+Write the drafted beat as 3-5 paragraphs of literary prose in third person. Then return checks for every sentence or phrase that makes a claim about God, quotes Scripture, alludes to it, invents setting or characters, or risks contradicting the canon.
+
+Each check:
+- text: an EXACT substring of your prose (copy it character for character)
+- verdict: aligned | allusion | invented | contradiction
+- note: one sentence
+- references: chapter:verse citations, only from the canon; never invent one
+
+Do not leave a contradiction uncorrected: fix the prose instead.
+Return ONLY JSON: {"paragraphs":[string],"checks":[{"text","verdict","note","references":[{"book","reference"}]}]}`
+
+const FORGE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    paragraphs: { type: 'array', items: { type: 'string' } },
+    checks: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          text: { type: 'string' },
+          verdict: { type: 'string', enum: ['aligned', 'allusion', 'invented', 'contradiction'] },
+          note: { type: 'string' },
+          references: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: { book: { type: 'string' }, reference: { type: 'string' } },
+              required: ['book', 'reference'],
+            },
+          },
+        },
+        required: ['text', 'verdict'],
+      },
+    },
+  },
+  required: ['paragraphs', 'checks'],
+}
+
+function extractJson(text: string): string {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  if (fenced) return fenced[1].trim()
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  return start >= 0 && end > start ? text.slice(start, end + 1) : text
+}
+
+interface Props {
+  provider: ProviderConfig | null
+  books: Book[]
+  onConnect: () => void
+}
+
+export default function Forge({ provider, books, onConnect }: Props) {
   const [pass, setPass] = useState<ForgePass | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
   const [selectedCheck, setSelectedCheck] = useState<string | null>(null)
+  const [running, setRunning] = useState(false)
+  const [liveError, setLiveError] = useState<string | null>(null)
+  const [liveCheck, setLiveCheck] = useState<{ checks: number; refs: number; ok: boolean } | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -33,6 +96,74 @@ export default function Forge() {
   if (error) return <p className="error">{error}</p>
   if (!pass || !draft) return <p className="muted-note">Loading the forge pass…</p>
 
+  async function runLive() {
+    if (!provider || !pass) return
+    setRunning(true)
+    setLiveError(null)
+    setLiveCheck(null)
+    try {
+      const canon = books.length > 0 ? renderCorpus(books) : ''
+      const draftedBeat = pass.outline.find((beat) => beat.status === 'drafted')
+      const worldBible = [pass.worldBible.summary, ...pass.worldBible.facts.map((fact) => `- ${fact}`)].join('\n')
+      const outline = pass.outline
+        .map((beat, i) => `${i + 1}. ${beat.title} - ${beat.summary} (${beat.status})`)
+        .join('\n')
+
+      const content = await chatComplete({
+        config: provider,
+        messages: [
+          { role: 'system', content: FORGE_PROMPT },
+          {
+            role: 'user',
+            content: `${canon ? `# The canon\n\n${canon}\n\n` : ''}# World bible\n\n${worldBible}\n\n# Outline\n\n${outline}\n\nDraft this beat: ${draftedBeat?.title ?? 'the drafted beat'}.`,
+          },
+        ],
+        jsonSchema: FORGE_SCHEMA,
+      })
+
+      const parsed = JSON.parse(extractJson(content)) as { paragraphs?: unknown; checks?: unknown }
+      if (!Array.isArray(parsed.paragraphs) || parsed.paragraphs.length === 0 || !Array.isArray(parsed.checks)) {
+        throw new Error('The model returned no paragraphs or checks.')
+      }
+
+      const paragraphs = parsed.paragraphs.filter(
+        (paragraph): paragraph is string => typeof paragraph === 'string' && paragraph.trim().length > 0,
+      )
+      const checks = (parsed.checks as ForgeCheck[])
+        .filter(
+          (check) =>
+            check &&
+            typeof check.text === 'string' &&
+            ['aligned', 'allusion', 'invented', 'contradiction'].includes(check.verdict),
+        )
+        .map((check) => ({ ...check, references: Array.isArray(check.references) ? check.references : [] }))
+
+      const report = verifyForgeDraft({ paragraphs, checks }, books)
+      setLiveCheck({ checks: report.checkedChecks, refs: report.checkedRefs, ok: report.ok })
+      if (!report.ok) {
+        setLiveError(
+          `${report.issues.length} issue${report.issues.length === 1 ? '' : 's'} in the model output, so the previous draft was kept. ${report.issues[0]}`,
+        )
+        return
+      }
+
+      const candidate: ForgeDraft = {
+        id: `draft-live-${Date.now()}`,
+        label: 'Live draft',
+        note: `Live · ${provider.model || provider.label}`,
+        paragraphs,
+        checks,
+        summary: report.summary,
+      }
+      setPass((current) => (current ? { ...current, drafts: [...current.drafts, candidate] } : current))
+      setDraftId(candidate.id)
+    } catch (err) {
+      setLiveError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setRunning(false)
+    }
+  }
+
   return (
     <div className="forge">
       <header className="forge-world">
@@ -49,6 +180,32 @@ export default function Forge() {
           ))}
         </ul>
       </header>
+
+      <div className="live-run">
+        <span className="live-run-info">
+          <span className={provider ? 'dot ready' : 'dot'} />
+          {provider ? `Live · ${provider.model || provider.label}` : 'Demo pass · precomputed'}
+          {books.length > 0 && <span className="live-run-canon">· {books.length} books in context</span>}
+        </span>
+        {provider ? (
+          <button className="ghost small" onClick={runLive} disabled={running}>
+            {running ? 'Writing…' : 'Run forge pass'}
+          </button>
+        ) : (
+          <button className="ghost small" onClick={onConnect}>
+            Connect model
+          </button>
+        )}
+      </div>
+
+      {liveCheck && (
+        <p className={`live-check ${liveCheck.ok ? 'ok' : 'bad'}`}>
+          {liveCheck.ok
+            ? `Verified: ${liveCheck.checks} annotations anchored in the prose, ${liveCheck.refs} references checked.`
+            : 'Verification failed - the previous draft was kept.'}
+        </p>
+      )}
+      {liveError && <p className="error">{liveError}</p>}
 
       <section>
         <h3 className="chronicle-heading">Outline</h3>

@@ -619,7 +619,9 @@ export default function App() {
             <Chronicle provider={provider} books={books} onConnect={() => setConnectOpen(true)} />
           )}
 
-          {lens === 'forge' && <Forge />}
+          {lens === 'forge' && (
+            <Forge provider={provider} books={books} onConnect={() => setConnectOpen(true)} />
+          )}
         </section>
 
         <aside className="panel citations">
