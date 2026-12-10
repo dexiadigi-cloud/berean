@@ -4,7 +4,8 @@ import type { HarmonyCheckpoint } from '../lib/checkpoints'
 import type { VerificationReport } from '../lib/verify'
 
 interface Props {
-  gospelCount: number
+  bookCount: number
+  canonReady: boolean
   providerLabel: string | null
   running: boolean
   phase: 'idle' | 'reading' | 'auditing'
@@ -26,7 +27,8 @@ interface Props {
 }
 
 export default function RunPanel({
-  gospelCount,
+  bookCount,
+  canonReady,
   providerLabel,
   running,
   phase,
@@ -55,7 +57,7 @@ export default function RunPanel({
     }
   }, [running, errorText, verification, auditError, audit])
 
-  const corpusReady = gospelCount === 4
+  const corpusReady = canonReady
   const canRun = corpusReady && !!providerLabel && !running
   const flagged = audit ? audit.findings.filter((f) => f.verdict !== 'confirmed') : []
 
@@ -71,7 +73,7 @@ export default function RunPanel({
         : `Verification failed · ${verification.issues.length} issue${verification.issues.length === 1 ? '' : 's'}`
       : corpusReady
         ? 'Corpus ready · Demo pass active'
-        : `${gospelCount} of 4 Gospels loaded`
+        : `${bookCount} books loaded`
 
   return (
     <section className={`run-panel${open ? ' open' : ' collapsed'}`}>
@@ -137,12 +139,11 @@ export default function RunPanel({
             <li className={corpusReady ? 'done' : ''}>
               <span className="step-mark">{corpusReady ? '✓' : '1'}</span>
               <span className="step-label">
-                Gospel text in context
-                {gospelCount > 0 && !corpusReady ? ` (${gospelCount} of 4)` : ''}
+                Whole canon in context{bookCount > 0 ? ` · ${bookCount} books` : ''}
               </span>
               {!corpusReady && (
                 <button type="button" className="btn btn-ghost btn-sm" onClick={onLoadCorpus}>
-                  Load the Gospels
+                  Load the whole canon
                 </button>
               )}
             </li>

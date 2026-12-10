@@ -1,6 +1,6 @@
 {
   "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
-  "corpusTokens": 989786,
+  "corpusTokens": 989784,
   "events": [
     {
       "id": "genealogies",
@@ -447,6 +447,560 @@
           "reference": "2:26",
           "kind": "echo",
           "note": "Samuel's growth in favor with God and men; compare Luke 2:52."
+        }
+      ]
+    },
+    {
+      "id": "live-word-made-flesh-john-s-prologue",
+      "order": 1,
+      "period": "Preparation",
+      "title": "The Word Made Flesh (John's Prologue)",
+      "summary": "Before any birth narrative, John sets the story in eternity: the Word was with God and was God, the agent of creation, the light and life of men. That Word became flesh and pitched His tent among us, and we have seen His glory, full of grace and truth. John the Baptist appears only as the witness who is not the Light.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "1:1-18"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Genesis",
+          "reference": "1:1-3",
+          "kind": "echo",
+          "note": "The opening 'In the beginning' and the creative Word deliberately echo the creation account."
+        },
+        {
+          "book": "Psalms",
+          "reference": "33:6",
+          "kind": "echo",
+          "note": "'By the word of the LORD the heavens were made.'"
+        },
+        {
+          "book": "Exodus",
+          "reference": "40:34-35",
+          "kind": "echo",
+          "note": "'Made His dwelling among us' (literally pitched His tent) evokes the tabernacle filled with the glory of the LORD."
+        },
+        {
+          "book": "Exodus",
+          "reference": "34:6",
+          "kind": "echo",
+          "note": "The LORD's self-description as abounding in loving devotion and faithfulness lies behind 'grace and truth came through Jesus Christ.'"
+        }
+      ]
+    },
+    {
+      "id": "live-luke-s-preface-to-theophilus",
+      "order": 2,
+      "period": "Preparation",
+      "title": "Luke's Preface to Theophilus",
+      "summary": "Luke addresses Theophilus, explaining that many have written accounts handed down by eyewitnesses and that he has carefully investigated everything from the beginning in order to write an orderly account. His purpose is that the reader may know the certainty of what he has been taught.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:1-4"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Acts",
+          "reference": "1:1",
+          "kind": "echo",
+          "note": "Luke resumes the same address to Theophilus in his second volume."
+        }
+      ]
+    },
+    {
+      "id": "live-genealogies-of-jesus",
+      "order": 3,
+      "period": "Preparation",
+      "title": "The Genealogies of Jesus",
+      "summary": "Matthew opens with the lineage of Jesus from Abraham through David and the exile to Joseph, arranged in three sets of fourteen generations. Luke traces the line in reverse from Jesus through David, Abraham, Noah, and Adam to God, and places it after the baptism narrative rather than in the infancy story.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:1-17"
+        },
+        {
+          "book": "Luke",
+          "reference": "3:23-38",
+          "note": "Placed after the baptism in Luke's narrative, not alongside the birth."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "The promise of an everlasting Davidic dynasty underlies both genealogies."
+        },
+        {
+          "book": "Psalms",
+          "reference": "132:11",
+          "kind": "prophecy",
+          "note": "The LORD's oath to David that a descendant of his would sit on his throne."
+        },
+        {
+          "book": "Ruth",
+          "reference": "4:18-22",
+          "kind": "echo",
+          "note": "Matthew's line from Perez to David matches the genealogy that closes Ruth."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Both lists agree from Abraham to David, then diverge: Matthew runs through Solomon and the kings of Judah to Joseph, compressing the list into three sets of fourteen; Luke runs through Nathan to a different line ending in Heli, then Joseph, and continues back to Adam. Proposed solutions include: Matthew records Joseph's legal/royal line while Luke records his natural line (often taken as Mary's line, with Joseph called 'son of Heli' as legal heir or son-in-law); or the lists reflect levirate legal descent versus physical descent. None is proven, and the question is disputed. The lists do not match generation by generation (for example, Shealtiel is a son of Jeconiah in Matthew but of Neri in Luke), and Luke places his list at the start of the ministry."
+    },
+    {
+      "id": "live-gabriel-announces-the-birth-of-john-to-zechariah",
+      "order": 4,
+      "period": "Preparation",
+      "title": "Gabriel Announces the Birth of John to Zechariah",
+      "summary": "While Zechariah is serving as priest in the temple, the angel Gabriel appears at the altar of incense and announces that his aged, barren wife Elizabeth will bear a son. The child, John, will be great before the Lord, will drink no wine, will be filled with the Spirit from the womb, and will go before the Lord in the spirit and power of Elijah to prepare a people. Zechariah asks for assurance and is struck mute until the word is fulfilled.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:5-25"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "prophecy",
+          "note": "The messenger who prepares the way before the Lord."
+        },
+        {
+          "book": "Malachi",
+          "reference": "4:5-6",
+          "kind": "prophecy",
+          "note": "Elijah's return to turn the hearts of fathers to their children, echoed almost verbatim in Luke 1:17."
+        },
+        {
+          "book": "Numbers",
+          "reference": "6:3",
+          "kind": "echo",
+          "note": "The Nazirite abstention from wine and strong drink lies behind 'he shall never take wine or strong drink.'"
+        },
+        {
+          "book": "Judges",
+          "reference": "13:5",
+          "kind": "echo",
+          "note": "The announcement to Samson's mother shares the pattern: no razor, a child set apart from the womb."
+        }
+      ]
+    },
+    {
+      "id": "live-gabriel-announces-the-birth-of-jesus-to-mary",
+      "order": 5,
+      "period": "Preparation",
+      "title": "Gabriel Announces the Birth of Jesus to Mary",
+      "summary": "In the sixth month of Elizabeth's pregnancy Gabriel is sent to Nazareth, to a virgin named Mary pledged to Joseph of the house of David. He announces a son named Jesus who will be great, called the Son of the Most High, given the throne of David, and whose kingdom will never end. Told that the Holy Spirit will overshadow her and that no word from God will fail, Mary answers as the Lord's servant.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:26-38"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "The throne of David established forever, echoed in 'the Lord God will give Him the throne of His father David.'"
+        },
+        {
+          "book": "Isaiah",
+          "reference": "9:6-7",
+          "kind": "prophecy",
+          "note": "The child born to us who reigns on David's throne with an endless kingdom."
+        },
+        {
+          "book": "Genesis",
+          "reference": "18:14",
+          "kind": "echo",
+          "note": "'Is anything too difficult for the LORD?' lies behind 'no word from God will ever fail.'"
+        }
+      ]
+    },
+    {
+      "id": "live-mary-visits-elizabeth-and-sings-the-magnificat",
+      "order": 6,
+      "period": "Preparation",
+      "title": "Mary Visits Elizabeth and Sings the Magnificat",
+      "summary": "Mary hurries to the hill country of Judah and greets Elizabeth; at the sound the baby leaps in the womb, and Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries. Mary answers with a hymn praising God's mercy, His reversal of the proud and the humble, His care for the hungry, and His faithfulness to Abraham. She stays about three months and returns home.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:39-56"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:1-10",
+          "kind": "echo",
+          "note": "Hannah's prayer is the closest model for the Magnificat: the proud brought low, the hungry filled, the barren vindicated."
+        },
+        {
+          "book": "Psalms",
+          "reference": "103:17",
+          "kind": "echo",
+          "note": "The LORD's loving devotion to those who fear Him 'from generation to generation' is echoed in Luke 1:50."
+        }
+      ]
+    },
+    {
+      "id": "live-birth-of-john-the-baptist-and-the-benedictus",
+      "order": 7,
+      "period": "Preparation",
+      "title": "The Birth of John the Baptist and the Benedictus",
+      "summary": "Elizabeth bears her son, and on the eighth day Zechariah, still mute, writes on a tablet, 'His name is John.' His mouth is opened and he prophesies: God has visited His people, raised up a horn of salvation in David's house, and remembered His covenant with Abraham. His song also defines John's role as the prophet of the Most High who will go before the Lord to prepare His way, and the chapter closes with the child growing in the wilderness.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:57-80"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Psalms",
+          "reference": "132:17",
+          "kind": "echo",
+          "note": "'There I will make a horn grow for David' is echoed in 'He has raised up a horn of salvation for us in the house of His servant David.'"
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "echo",
+          "note": "'You will go on before the Lord to prepare the way for Him' (Luke 1:76)."
+        },
+        {
+          "book": "Genesis",
+          "reference": "22:16-18",
+          "kind": "echo",
+          "note": "The oath sworn to Abraham, which Luke 1:73 says God remembered."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "9:2",
+          "kind": "echo",
+          "note": "The Dawn shining on those who live in darkness and the shadow of death (Luke 1:78-79)."
+        }
+      ]
+    },
+    {
+      "id": "live-joseph-s-dream-and-the-naming-of-jesus",
+      "order": 8,
+      "period": "Preparation",
+      "title": "Joseph's Dream and the Naming of Jesus",
+      "summary": "Mary is found to be with child before the wedding, and Joseph, a righteous man, resolves to divorce her quietly rather than disgrace her. An angel of the Lord appears to him in a dream, telling him the child is from the Holy Spirit, to take Mary as his wife, and to name the child Jesus, 'for He will save His people from their sins.' Joseph obeys, and Matthew reads this as the fulfillment of Isaiah's sign of the virgin who bears Immanuel.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:18-25"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "7:14",
+          "kind": "quotation",
+          "note": "Explicitly quoted in Matthew 1:22-23. Note that the Hebrew 'almah is rendered parthenos ('virgin') by Matthew's Greek, and that Isaiah's original setting was a sign to Ahaz."
+        },
+        {
+          "book": "Psalms",
+          "reference": "130:8",
+          "kind": "echo",
+          "note": "'He will redeem Israel from all iniquity' echoes 'He will save His people from their sins.'"
+        }
+      ]
+    },
+    {
+      "id": "live-birth-of-jesus-in-bethlehem",
+      "order": 9,
+      "period": "Preparation",
+      "title": "The Birth of Jesus in Bethlehem",
+      "summary": "An imperial decree for registration brings Joseph and Mary to Bethlehem, the city of David, and while they are there Mary gives birth. She wraps the child and lays Him in a manger because there was no room for them in the guest room (Greek katalyma). Matthew also presupposes Bethlehem as the birthplace when he later writes of the magi.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:1-7"
+        },
+        {
+          "book": "Matthew",
+          "reference": "1:25",
+          "note": "Matthew mentions the birth only in passing, from Joseph's perspective, and stresses the naming."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "prophecy",
+          "note": "The ruler of Israel to come from Bethlehem Ephrathah."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "There is no conflict between Matthew and Luke here, but a historical tension with Luke's dating. Quirinius is commonly dated to 6/7 AD as governor of Syria, after Herod's death in 4 BC, yet Luke places the birth in Herod's reign (Luke 1:5). Proposed solutions include an earlier registration during Herod's reign with Quirinius in an earlier eastern role, a census begun earlier and completed under him, or a non-technical sense of 'governor' in Luke 2:2. None is settled, and the question remains disputed. A second point concerns 'inn': katalyma normally means a guest room, so some picture a crowded family home with the child placed in the animals' area rather than a commercial inn."
+    },
+    {
+      "id": "live-shepherds-and-the-heavenly-host",
+      "order": 10,
+      "period": "Preparation",
+      "title": "The Shepherds and the Heavenly Host",
+      "summary": "An angel announces to shepherds keeping watch near Bethlehem the birth of 'a Savior, who is Christ the Lord,' and a multitude of the heavenly host praises God. The shepherds find Mary, Joseph, and the child lying in the manger, spread the message, and return glorifying God. Mary treasures all these things in her heart.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:8-20"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "52:7",
+          "kind": "echo",
+          "note": "The good news announced to Zion, 'Your God reigns,' echoed in the angel's 'good news of great joy.'"
+        }
+      ]
+    },
+    {
+      "id": "live-circumcision-and-naming-of-jesus",
+      "order": 11,
+      "period": "Preparation",
+      "title": "The Circumcision and Naming of Jesus",
+      "summary": "On the eighth day the child is circumcised and named Jesus, the name the angel had given before His conception. The family thus keeps the Law of Moses from the first. Matthew also notes that Joseph named Him Jesus.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:21"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "12:3",
+          "kind": "echo",
+          "note": "The law requiring circumcision on the eighth day."
+        }
+      ]
+    },
+    {
+      "id": "live-presentation-in-the-temple-simeon-and-anna",
+      "order": 12,
+      "period": "Preparation",
+      "title": "The Presentation in the Temple: Simeon and Anna",
+      "summary": "When the days of purification are complete, the parents bring Jesus to Jerusalem with the poor man's offering of doves. Simeon, who has waited for the consolation of Israel, takes Him in his arms, blesses God, calls Him a light for the Gentiles and glory for Israel, and warns Mary that He is a sign spoken against and that a sword will pierce her soul. The prophetess Anna also gives thanks and speaks of Him to all awaiting Jerusalem's redemption.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:22-38"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "13:2",
+          "kind": "quotation",
+          "note": "Luke 2:23 cites it: 'Every firstborn male shall be consecrated to the Lord.'"
+        },
+        {
+          "book": "Leviticus",
+          "reference": "12:8",
+          "kind": "quotation",
+          "note": "The provision for the poor: 'a pair of turtledoves or two young pigeons.'"
+        },
+        {
+          "book": "Isaiah",
+          "reference": "49:6",
+          "kind": "echo",
+          "note": "'A light for the nations' lies behind Simeon's 'light for revelation to the Gentiles.'"
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "echo",
+          "note": "The Lord coming suddenly to His temple."
+        }
+      ]
+    },
+    {
+      "id": "live-visit-of-the-magi",
+      "order": 13,
+      "period": "Preparation",
+      "title": "The Visit of the Magi",
+      "summary": "Magi from the east arrive in Jerusalem asking for the child born King of the Jews, since they have seen His star. Herod is disturbed, learns from the scribes that the Christ is to be born in Bethlehem, and sends them to search for the child. Led by the star, they worship Him in a house and offer gold, frankincense, and myrrh, then return by another route, warned in a dream.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:1-12"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "quotation",
+          "note": "Quoted by the chief priests and scribes in Matthew 2:5-6."
+        },
+        {
+          "book": "Numbers",
+          "reference": "24:17",
+          "kind": "prophecy",
+          "note": "'A star will come forth from Jacob' - the star motif. Matthew does not cite it, and the connection is a matter of interpretation."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "60:6",
+          "kind": "echo",
+          "note": "Sheba bringing gold and frankincense."
+        },
+        {
+          "book": "Psalms",
+          "reference": "72:10-11",
+          "kind": "echo",
+          "note": "Kings bringing tribute and bowing before the Davidic king."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew calls Jesus a 'child' (paidion) in 'the house' and reports that Herod killed boys two years old and under, which suggests the magi came months after the birth, likely after the forty-day presentation of Luke 2:22-38, whose timing is tied to the Law. Luke, however, narrates a return to Nazareth right after the presentation. Harmonists either treat Luke 2:39 as a telescoped summary that omits the magi and the Egyptian sojourn, or suppose the family returned to Bethlehem. The sequence is disputed, as is the magi's homeland and the nature of the star."
+    },
+    {
+      "id": "live-flight-to-egypt",
+      "order": 14,
+      "period": "Preparation",
+      "title": "The Flight to Egypt",
+      "summary": "An angel warns Joseph in a dream that Herod will hunt the child, so the family leaves by night for Egypt and stays there until Herod's death. Matthew presents this as the fulfillment of Hosea's word, 'Out of Egypt I called My Son,' reading Jesus as the true Son who recapitulates the history of Israel.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:13-15"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Hosea",
+          "reference": "11:1",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 2:15. In Hosea the line refers to Israel's exodus; Matthew applies it typologically to Jesus."
+        }
+      ]
+    },
+    {
+      "id": "live-massacre-of-the-innocents",
+      "order": 15,
+      "period": "Preparation",
+      "title": "The Massacre of the Innocents",
+      "summary": "Realizing he has been outwitted by the magi, Herod slaughters all the boys in Bethlehem and its vicinity who are two years old or under. Matthew hears in this the voice of Rachel weeping, drawn from Jeremiah's picture of the exile.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:16-18"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Jeremiah",
+          "reference": "31:15",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 2:18. In Jeremiah the next verses promise return and hope (31:16-17), which the quotation may also imply."
+        }
+      ]
+    },
+    {
+      "id": "live-return-from-egypt-to-nazareth",
+      "order": 16,
+      "period": "Preparation",
+      "title": "The Return from Egypt to Nazareth",
+      "summary": "After Herod's death the angel tells Joseph to return to the land of Israel. Hearing that Archelaus rules Judea, he is afraid and, warned in a dream, withdraws to Galilee and settles in Nazareth, which Matthew ties to the title 'Nazarene.' Luke likewise reports the family's return to Nazareth.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:19-23"
+        },
+        {
+          "book": "Luke",
+          "reference": "2:39",
+          "note": "Says the family returned to Nazareth after the temple presentation."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "11:1",
+          "kind": "echo",
+          "note": "A possible wordplay on Hebrew netser ('branch'), since Matthew says 'through the prophets' without naming a text. This is suggested, not certain."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke 2:39 reads as if the family went straight from the temple to Nazareth, while Matthew has them stay in Bethlehem, flee to Egypt, and reach Nazareth only after Herod's death, avoiding Archelaus's Judea. The most common solution is that Luke has compressed the narrative: his sentence states the family's eventual destination, and he omits the magi and Egypt entirely, just as Matthew omits the shepherds and the presentation. A stricter reading of Luke would require an unmentioned return to Bethlehem after the presentation. The matter is disputed. Matthew's 'Nazarene' formula is also debated, since it cites no known verse directly; a wordplay on netser ('branch') or an allusion to the Nazirite idea have been proposed."
+    },
+    {
+      "id": "live-hidden-years-at-nazareth",
+      "order": 17,
+      "period": "Preparation",
+      "title": "The Hidden Years at Nazareth",
+      "summary": "Luke summarizes the years in Nazareth: the child grew, became strong, was filled with wisdom, and the grace of God was upon Him.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:40"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "'Samuel grew in stature and in favor with the LORD and with man' - the wording Luke echoes twice."
+        }
+      ]
+    },
+    {
+      "id": "live-boy-jesus-at-the-temple-age-twelve",
+      "order": 18,
+      "period": "Preparation",
+      "title": "The Boy Jesus at the Temple (Age Twelve)",
+      "summary": "At twelve Jesus goes up with His parents for the Passover and stays behind in Jerusalem. After three days they find Him in the temple courts listening to and questioning the teachers, who are astounded at His understanding and answers. His reply, 'Did you not know I had to be in My Father's house?', is not understood by them.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:41-50"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Deuteronomy",
+          "reference": "16:16",
+          "kind": "echo",
+          "note": "The thrice-yearly pilgrimage law that shaped the family's practice."
+        }
+      ]
+    },
+    {
+      "id": "live-growth-in-wisdom-and-favor",
+      "order": 19,
+      "period": "Preparation",
+      "title": "Growth in Wisdom and Favor",
+      "summary": "After the temple episode, Jesus goes down to Nazareth and is obedient to His parents, and His mother treasures these things in her heart. Luke closes the infancy cycle by saying that Jesus grew in wisdom and stature, and in favor with God and man.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:51-52"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "The same pattern of growth in favor with the LORD and with men."
+        },
+        {
+          "book": "Proverbs",
+          "reference": "3:4",
+          "kind": "echo",
+          "note": "Finding favor and high regard in the sight of God and man."
         }
       ]
     }

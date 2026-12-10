@@ -2,8 +2,8 @@
   "translation": "Berean Standard Bible (BSB)",
   "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
   "generatedAt": "2026-12-09",
-  "scope": "Harmony of the four Gospels · 102 events",
-  "corpusTokens": 989786,
+  "scope": "Harmony of the four Gospels · 111 events",
+  "corpusTokens": 989784,
   "events": [
     {
       "id": "genealogies",
@@ -436,279 +436,562 @@
       ]
     },
     {
-      "id": "john-ministry",
+      "id": "live-word-made-flesh-john-s-prologue",
       "order": 17,
       "period": "Preparation",
-      "title": "The ministry of John the Baptist",
-      "summary": "John preaches repentance in the wilderness, baptizes in the Jordan, and announces the coming one who will baptize with the Holy Spirit.",
+      "title": "The Word Made Flesh (John's Prologue)",
+      "summary": "Before any birth narrative, John sets the story in eternity: the Word was with God and was God, the agent of creation, the light and life of men. That Word became flesh and pitched His tent among us, and we have seen His glory, full of grace and truth. John the Baptist appears only as the witness who is not the Light.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "3:1-12"
-        },
-        {
-          "book": "Mark",
-          "reference": "1:1-8"
-        },
-        {
-          "book": "Luke",
-          "reference": "3:1-18"
-        },
-        {
           "book": "John",
-          "reference": "1:19-28"
+          "reference": "1:1-18"
         }
       ],
       "crossRefs": [
         {
-          "book": "Isaiah",
-          "reference": "40:3-5",
-          "kind": "quotation",
-          "note": "The voice in the wilderness."
+          "book": "Genesis",
+          "reference": "1:1-3",
+          "kind": "echo",
+          "note": "The opening 'In the beginning' and the creative Word deliberately echo the creation account."
         },
+        {
+          "book": "Psalms",
+          "reference": "33:6",
+          "kind": "echo",
+          "note": "'By the word of the LORD the heavens were made.'"
+        },
+        {
+          "book": "Exodus",
+          "reference": "40:34-35",
+          "kind": "echo",
+          "note": "'Made His dwelling among us' (literally pitched His tent) evokes the tabernacle filled with the glory of the LORD."
+        },
+        {
+          "book": "Exodus",
+          "reference": "34:6",
+          "kind": "echo",
+          "note": "The LORD's self-description as abounding in loving devotion and faithfulness lies behind 'grace and truth came through Jesus Christ.'"
+        }
+      ]
+    },
+    {
+      "id": "live-luke-s-preface-to-theophilus",
+      "order": 18,
+      "period": "Preparation",
+      "title": "Luke's Preface to Theophilus",
+      "summary": "Luke addresses Theophilus, explaining that many have written accounts handed down by eyewitnesses and that he has carefully investigated everything from the beginning in order to write an orderly account. His purpose is that the reader may know the certainty of what he has been taught.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:1-4"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Acts",
+          "reference": "1:1",
+          "kind": "echo",
+          "note": "Luke resumes the same address to Theophilus in his second volume."
+        }
+      ]
+    },
+    {
+      "id": "live-genealogies-of-jesus",
+      "order": 19,
+      "period": "Preparation",
+      "title": "The Genealogies of Jesus",
+      "summary": "Matthew opens with the lineage of Jesus from Abraham through David and the exile to Joseph, arranged in three sets of fourteen generations. Luke traces the line in reverse from Jesus through David, Abraham, Noah, and Adam to God, and places it after the baptism narrative rather than in the infancy story.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:1-17"
+        },
+        {
+          "book": "Luke",
+          "reference": "3:23-38",
+          "note": "Placed after the baptism in Luke's narrative, not alongside the birth."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "The promise of an everlasting Davidic dynasty underlies both genealogies."
+        },
+        {
+          "book": "Psalms",
+          "reference": "132:11",
+          "kind": "prophecy",
+          "note": "The LORD's oath to David that a descendant of his would sit on his throne."
+        },
+        {
+          "book": "Ruth",
+          "reference": "4:18-22",
+          "kind": "echo",
+          "note": "Matthew's line from Perez to David matches the genealogy that closes Ruth."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Both lists agree from Abraham to David, then diverge: Matthew runs through Solomon and the kings of Judah to Joseph, compressing the list into three sets of fourteen; Luke runs through Nathan to a different line ending in Heli, then Joseph, and continues back to Adam. Proposed solutions include: Matthew records Joseph's legal/royal line while Luke records his natural line (often taken as Mary's line, with Joseph called 'son of Heli' as legal heir or son-in-law); or the lists reflect levirate legal descent versus physical descent. None is proven, and the question is disputed. The lists do not match generation by generation (for example, Shealtiel is a son of Jeconiah in Matthew but of Neri in Luke), and Luke places his list at the start of the ministry."
+    },
+    {
+      "id": "live-gabriel-announces-the-birth-of-john-to-zechariah",
+      "order": 20,
+      "period": "Preparation",
+      "title": "Gabriel Announces the Birth of John to Zechariah",
+      "summary": "While Zechariah is serving as priest in the temple, the angel Gabriel appears at the altar of incense and announces that his aged, barren wife Elizabeth will bear a son. The child, John, will be great before the Lord, will drink no wine, will be filled with the Spirit from the womb, and will go before the Lord in the spirit and power of Elijah to prepare a people. Zechariah asks for assurance and is struck mute until the word is fulfilled.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:5-25"
+        }
+      ],
+      "crossRefs": [
         {
           "book": "Malachi",
           "reference": "3:1",
-          "kind": "quotation",
-          "note": "The messenger who prepares the way."
+          "kind": "prophecy",
+          "note": "The messenger who prepares the way before the Lord."
         },
         {
           "book": "Malachi",
           "reference": "4:5-6",
           "kind": "prophecy",
-          "note": "Elijah before the great day."
+          "note": "Elijah's return to turn the hearts of fathers to their children, echoed almost verbatim in Luke 1:17."
+        },
+        {
+          "book": "Numbers",
+          "reference": "6:3",
+          "kind": "echo",
+          "note": "The Nazirite abstention from wine and strong drink lies behind 'he shall never take wine or strong drink.'"
+        },
+        {
+          "book": "Judges",
+          "reference": "13:5",
+          "kind": "echo",
+          "note": "The announcement to Samson's mother shares the pattern: no razor, a child set apart from the womb."
         }
       ]
     },
     {
-      "id": "baptism-jesus",
-      "order": 18,
+      "id": "live-gabriel-announces-the-birth-of-jesus-to-mary",
+      "order": 21,
       "period": "Preparation",
-      "title": "The baptism of Jesus",
-      "summary": "Jesus is baptized by John; the Spirit descends like a dove and the Father declares, 'This is my beloved Son.'",
+      "title": "Gabriel Announces the Birth of Jesus to Mary",
+      "summary": "In the sixth month of Elizabeth's pregnancy Gabriel is sent to Nazareth, to a virgin named Mary pledged to Joseph of the house of David. He announces a son named Jesus who will be great, called the Son of the Most High, given the throne of David, and whose kingdom will never end. Told that the Holy Spirit will overshadow her and that no word from God will fail, Mary answers as the Lord's servant.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "3:13-17"
-        },
-        {
-          "book": "Mark",
-          "reference": "1:9-11"
-        },
-        {
           "book": "Luke",
-          "reference": "3:21-22"
-        },
-        {
-          "book": "John",
-          "reference": "1:29-34",
-          "note": "John's account is the Baptist's testimony to the event."
+          "reference": "1:26-38"
         }
       ],
       "crossRefs": [
         {
-          "book": "Psalms",
-          "reference": "2:7",
-          "kind": "quotation",
-          "note": "The voice echoes the royal decree."
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "The throne of David established forever, echoed in 'the Lord God will give Him the throne of His father David.'"
         },
         {
           "book": "Isaiah",
-          "reference": "42:1",
-          "kind": "quotation",
-          "note": "The Servant in whom God delights."
+          "reference": "9:6-7",
+          "kind": "prophecy",
+          "note": "The child born to us who reigns on David's throne with an endless kingdom."
         },
         {
-          "book": "Romans",
-          "reference": "6:3-4",
-          "kind": "commentary",
-          "note": "Baptism into his death and resurrection."
+          "book": "Genesis",
+          "reference": "18:14",
+          "kind": "echo",
+          "note": "'Is anything too difficult for the LORD?' lies behind 'no word from God will ever fail.'"
         }
       ]
     },
     {
-      "id": "temptation",
-      "order": 19,
+      "id": "live-mary-visits-elizabeth-and-sings-the-magnificat",
+      "order": 22,
       "period": "Preparation",
-      "title": "The temptation in the wilderness",
-      "summary": "After forty days of fasting Jesus is tempted three times and answers each with Scripture; Luke notes that the devil departed until an opportune time.",
+      "title": "Mary Visits Elizabeth and Sings the Magnificat",
+      "summary": "Mary hurries to the hill country of Judah and greets Elizabeth; at the sound the baby leaps in the womb, and Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries. Mary answers with a hymn praising God's mercy, His reversal of the proud and the humble, His care for the hungry, and His faithfulness to Abraham. She stays about three months and returns home.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "4:1-11"
-        },
-        {
-          "book": "Mark",
-          "reference": "1:12-13"
-        },
-        {
           "book": "Luke",
-          "reference": "4:1-13"
+          "reference": "1:39-56"
         }
       ],
       "crossRefs": [
         {
-          "book": "Deuteronomy",
-          "reference": "8:3",
-          "kind": "quotation",
-          "note": "Man does not live by bread alone."
+          "book": "I Samuel",
+          "reference": "2:1-10",
+          "kind": "echo",
+          "note": "Hannah's prayer is the closest model for the Magnificat: the proud brought low, the hungry filled, the barren vindicated."
         },
         {
           "book": "Psalms",
-          "reference": "91:11-12",
-          "kind": "quotation",
-          "note": "The devil quotes it, and misapplies it."
+          "reference": "103:17",
+          "kind": "echo",
+          "note": "The LORD's loving devotion to those who fear Him 'from generation to generation' is echoed in Luke 1:50."
+        }
+      ]
+    },
+    {
+      "id": "live-birth-of-john-the-baptist-and-the-benedictus",
+      "order": 23,
+      "period": "Preparation",
+      "title": "The Birth of John the Baptist and the Benedictus",
+      "summary": "Elizabeth bears her son, and on the eighth day Zechariah, still mute, writes on a tablet, 'His name is John.' His mouth is opened and he prophesies: God has visited His people, raised up a horn of salvation in David's house, and remembered His covenant with Abraham. His song also defines John's role as the prophet of the Most High who will go before the Lord to prepare His way, and the chapter closes with the child growing in the wilderness.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:57-80"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Psalms",
+          "reference": "132:17",
+          "kind": "echo",
+          "note": "'There I will make a horn grow for David' is echoed in 'He has raised up a horn of salvation for us in the house of His servant David.'"
         },
         {
-          "book": "Deuteronomy",
-          "reference": "6:16",
-          "kind": "quotation",
-          "note": "Do not test the Lord."
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "echo",
+          "note": "'You will go on before the Lord to prepare the way for Him' (Luke 1:76)."
         },
         {
-          "book": "Hebrews",
-          "reference": "4:15",
-          "kind": "commentary",
-          "note": "Tempted in every way, yet without sin."
+          "book": "Genesis",
+          "reference": "22:16-18",
+          "kind": "echo",
+          "note": "The oath sworn to Abraham, which Luke 1:73 says God remembered."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "9:2",
+          "kind": "echo",
+          "note": "The Dawn shining on those who live in darkness and the shadow of death (Luke 1:78-79)."
         }
       ]
     },
     {
-      "id": "first-disciples",
-      "order": 20,
+      "id": "live-joseph-s-dream-and-the-naming-of-jesus",
+      "order": 24,
       "period": "Preparation",
-      "title": "Andrew and Simon follow Jesus",
-      "summary": "Andrew hears John's testimony, follows Jesus, and brings his brother Simon, who is renamed Cephas.",
+      "title": "Joseph's Dream and the Naming of Jesus",
+      "summary": "Mary is found to be with child before the wedding, and Joseph, a righteous man, resolves to divorce her quietly rather than disgrace her. An angel of the Lord appears to him in a dream, telling him the child is from the Holy Spirit, to take Mary as his wife, and to name the child Jesus, 'for He will save His people from their sins.' Joseph obeys, and Matthew reads this as the fulfillment of Isaiah's sign of the virgin who bears Immanuel.",
       "accounts": [
         {
-          "book": "John",
-          "reference": "1:35-42"
+          "book": "Matthew",
+          "reference": "1:18-25"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "7:14",
+          "kind": "quotation",
+          "note": "Explicitly quoted in Matthew 1:22-23. Note that the Hebrew 'almah is rendered parthenos ('virgin') by Matthew's Greek, and that Isaiah's original setting was a sign to Ahaz."
+        },
+        {
+          "book": "Psalms",
+          "reference": "130:8",
+          "kind": "echo",
+          "note": "'He will redeem Israel from all iniquity' echoes 'He will save His people from their sins.'"
         }
       ]
     },
     {
-      "id": "philip-nathanael",
-      "order": 21,
+      "id": "live-birth-of-jesus-in-bethlehem",
+      "order": 25,
       "period": "Preparation",
-      "title": "Philip and Nathanael",
-      "summary": "Philip follows Jesus and brings Nathanael, who confesses him as the Son of God and King of Israel.",
+      "title": "The Birth of Jesus in Bethlehem",
+      "summary": "An imperial decree for registration brings Joseph and Mary to Bethlehem, the city of David, and while they are there Mary gives birth. She wraps the child and lays Him in a manger because there was no room for them in the guest room (Greek katalyma). Matthew also presupposes Bethlehem as the birthplace when he later writes of the magi.",
       "accounts": [
         {
-          "book": "John",
-          "reference": "1:43-51"
+          "book": "Luke",
+          "reference": "2:1-7"
+        },
+        {
+          "book": "Matthew",
+          "reference": "1:25",
+          "note": "Matthew mentions the birth only in passing, from Joseph's perspective, and stresses the naming."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "prophecy",
+          "note": "The ruler of Israel to come from Bethlehem Ephrathah."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "There is no conflict between Matthew and Luke here, but a historical tension with Luke's dating. Quirinius is commonly dated to 6/7 AD as governor of Syria, after Herod's death in 4 BC, yet Luke places the birth in Herod's reign (Luke 1:5). Proposed solutions include an earlier registration during Herod's reign with Quirinius in an earlier eastern role, a census begun earlier and completed under him, or a non-technical sense of 'governor' in Luke 2:2. None is settled, and the question remains disputed. A second point concerns 'inn': katalyma normally means a guest room, so some picture a crowded family home with the child placed in the animals' area rather than a commercial inn."
+    },
+    {
+      "id": "live-shepherds-and-the-heavenly-host",
+      "order": 26,
+      "period": "Preparation",
+      "title": "The Shepherds and the Heavenly Host",
+      "summary": "An angel announces to shepherds keeping watch near Bethlehem the birth of 'a Savior, who is Christ the Lord,' and a multitude of the heavenly host praises God. The shepherds find Mary, Joseph, and the child lying in the manger, spread the message, and return glorifying God. Mary treasures all these things in her heart.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:8-20"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "52:7",
+          "kind": "echo",
+          "note": "The good news announced to Zion, 'Your God reigns,' echoed in the angel's 'good news of great joy.'"
         }
       ]
     },
     {
-      "id": "cana-wedding",
-      "order": 22,
+      "id": "live-circumcision-and-naming-of-jesus",
+      "order": 27,
       "period": "Preparation",
-      "title": "The wedding at Cana",
-      "summary": "Jesus turns water into wine - his first sign - and his disciples believe in him.",
+      "title": "The Circumcision and Naming of Jesus",
+      "summary": "On the eighth day the child is circumcised and named Jesus, the name the angel had given before His conception. The family thus keeps the Law of Moses from the first. Matthew also notes that Joseph named Him Jesus.",
       "accounts": [
         {
-          "book": "John",
+          "book": "Luke",
+          "reference": "2:21"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "12:3",
+          "kind": "echo",
+          "note": "The law requiring circumcision on the eighth day."
+        }
+      ]
+    },
+    {
+      "id": "live-presentation-in-the-temple-simeon-and-anna",
+      "order": 28,
+      "period": "Preparation",
+      "title": "The Presentation in the Temple: Simeon and Anna",
+      "summary": "When the days of purification are complete, the parents bring Jesus to Jerusalem with the poor man's offering of doves. Simeon, who has waited for the consolation of Israel, takes Him in his arms, blesses God, calls Him a light for the Gentiles and glory for Israel, and warns Mary that He is a sign spoken against and that a sword will pierce her soul. The prophetess Anna also gives thanks and speaks of Him to all awaiting Jerusalem's redemption.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:22-38"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "13:2",
+          "kind": "quotation",
+          "note": "Luke 2:23 cites it: 'Every firstborn male shall be consecrated to the Lord.'"
+        },
+        {
+          "book": "Leviticus",
+          "reference": "12:8",
+          "kind": "quotation",
+          "note": "The provision for the poor: 'a pair of turtledoves or two young pigeons.'"
+        },
+        {
+          "book": "Isaiah",
+          "reference": "49:6",
+          "kind": "echo",
+          "note": "'A light for the nations' lies behind Simeon's 'light for revelation to the Gentiles.'"
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "echo",
+          "note": "The Lord coming suddenly to His temple."
+        }
+      ]
+    },
+    {
+      "id": "live-visit-of-the-magi",
+      "order": 29,
+      "period": "Preparation",
+      "title": "The Visit of the Magi",
+      "summary": "Magi from the east arrive in Jerusalem asking for the child born King of the Jews, since they have seen His star. Herod is disturbed, learns from the scribes that the Christ is to be born in Bethlehem, and sends them to search for the child. Led by the star, they worship Him in a house and offer gold, frankincense, and myrrh, then return by another route, warned in a dream.",
+      "accounts": [
+        {
+          "book": "Matthew",
           "reference": "2:1-12"
         }
       ],
       "crossRefs": [
         {
-          "book": "Isaiah",
-          "reference": "25:6-9",
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "quotation",
+          "note": "Quoted by the chief priests and scribes in Matthew 2:5-6."
+        },
+        {
+          "book": "Numbers",
+          "reference": "24:17",
           "kind": "prophecy",
-          "note": "A feast of wine on the mountain, death swallowed up."
+          "note": "'A star will come forth from Jacob' - the star motif. Matthew does not cite it, and the connection is a matter of interpretation."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "60:6",
+          "kind": "echo",
+          "note": "Sheba bringing gold and frankincense."
+        },
+        {
+          "book": "Psalms",
+          "reference": "72:10-11",
+          "kind": "echo",
+          "note": "Kings bringing tribute and bowing before the Davidic king."
         }
-      ]
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew calls Jesus a 'child' (paidion) in 'the house' and reports that Herod killed boys two years old and under, which suggests the magi came months after the birth, likely after the forty-day presentation of Luke 2:22-38, whose timing is tied to the Law. Luke, however, narrates a return to Nazareth right after the presentation. Harmonists either treat Luke 2:39 as a telescoped summary that omits the magi and the Egyptian sojourn, or suppose the family returned to Bethlehem. The sequence is disputed, as is the magi's homeland and the nature of the star."
     },
     {
-      "id": "nicodemus",
-      "order": 23,
+      "id": "live-flight-to-egypt",
+      "order": 30,
       "period": "Preparation",
-      "title": "Jesus teaches Nicodemus",
-      "summary": "Jesus tells the Pharisee Nicodemus, 'Unless one is born again, he cannot see the kingdom of God,' and speaks of God's love for the world.",
+      "title": "The Flight to Egypt",
+      "summary": "An angel warns Joseph in a dream that Herod will hunt the child, so the family leaves by night for Egypt and stays there until Herod's death. Matthew presents this as the fulfillment of Hosea's word, 'Out of Egypt I called My Son,' reading Jesus as the true Son who recapitulates the history of Israel.",
       "accounts": [
         {
-          "book": "John",
-          "reference": "2:23-25, 3:1-21"
+          "book": "Matthew",
+          "reference": "2:13-15"
         }
       ],
       "crossRefs": [
         {
-          "book": "Numbers",
-          "reference": "21:4-9",
+          "book": "Hosea",
+          "reference": "11:1",
           "kind": "quotation",
-          "note": "Jesus cites the serpent lifted up."
-        },
-        {
-          "book": "Ezekiel",
-          "reference": "36:25-27",
-          "kind": "prophecy",
-          "note": "Cleansing water and a new spirit."
+          "note": "Quoted in Matthew 2:15. In Hosea the line refers to Israel's exodus; Matthew applies it typologically to Jesus."
         }
       ]
     },
     {
-      "id": "john-testimony",
-      "order": 24,
+      "id": "live-massacre-of-the-innocents",
+      "order": 31,
       "period": "Preparation",
-      "title": "John's final testimony",
-      "summary": "John explains, 'He must increase, but I must decrease,' and declares that the Father has given all things into the Son's hands.",
+      "title": "The Massacre of the Innocents",
+      "summary": "Realizing he has been outwitted by the magi, Herod slaughters all the boys in Bethlehem and its vicinity who are two years old or under. Matthew hears in this the voice of Rachel weeping, drawn from Jeremiah's picture of the exile.",
       "accounts": [
         {
-          "book": "John",
-          "reference": "3:22-36"
-        }
-      ]
-    },
-    {
-      "id": "samaritan-woman",
-      "order": 25,
-      "period": "Preparation",
-      "title": "The Samaritan woman at the well",
-      "summary": "Jesus offers living water and speaks of worship in spirit and truth; the woman says, 'I know that Messiah is coming,' and Jesus answers, 'I who speak to you am he.'",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "4:1-42"
+          "book": "Matthew",
+          "reference": "2:16-18"
         }
       ],
       "crossRefs": [
         {
           "book": "Jeremiah",
-          "reference": "2:13",
-          "kind": "prophecy",
-          "note": "Forsaken the fountain of living waters."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "55:1",
+          "reference": "31:15",
           "kind": "quotation",
-          "note": "Come to the waters."
-        },
-        {
-          "book": "Revelation of John",
-          "reference": "7:17",
-          "kind": "commentary",
-          "note": "The Lamb leads them to springs of living water."
+          "note": "Quoted in Matthew 2:18. In Jeremiah the next verses promise return and hope (31:16-17), which the quotation may also imply."
         }
       ]
     },
     {
-      "id": "nobleman-son",
-      "order": 26,
+      "id": "live-return-from-egypt-to-nazareth",
+      "order": 32,
       "period": "Preparation",
-      "title": "The healing of the nobleman's son",
-      "summary": "In Cana Jesus tells a royal official, 'Your son lives,' and the boy is healed - the second sign in Galilee.",
+      "title": "The Return from Egypt to Nazareth",
+      "summary": "After Herod's death the angel tells Joseph to return to the land of Israel. Hearing that Archelaus rules Judea, he is afraid and, warned in a dream, withdraws to Galilee and settles in Nazareth, which Matthew ties to the title 'Nazarene.' Luke likewise reports the family's return to Nazareth.",
       "accounts": [
         {
-          "book": "John",
-          "reference": "4:43-54"
+          "book": "Matthew",
+          "reference": "2:19-23"
+        },
+        {
+          "book": "Luke",
+          "reference": "2:39",
+          "note": "Says the family returned to Nazareth after the temple presentation."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "11:1",
+          "kind": "echo",
+          "note": "A possible wordplay on Hebrew netser ('branch'), since Matthew says 'through the prophets' without naming a text. This is suggested, not certain."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke 2:39 reads as if the family went straight from the temple to Nazareth, while Matthew has them stay in Bethlehem, flee to Egypt, and reach Nazareth only after Herod's death, avoiding Archelaus's Judea. The most common solution is that Luke has compressed the narrative: his sentence states the family's eventual destination, and he omits the magi and Egypt entirely, just as Matthew omits the shepherds and the presentation. A stricter reading of Luke would require an unmentioned return to Bethlehem after the presentation. The matter is disputed. Matthew's 'Nazarene' formula is also debated, since it cites no known verse directly; a wordplay on netser ('branch') or an allusion to the Nazirite idea have been proposed."
+    },
+    {
+      "id": "live-hidden-years-at-nazareth",
+      "order": 33,
+      "period": "Preparation",
+      "title": "The Hidden Years at Nazareth",
+      "summary": "Luke summarizes the years in Nazareth: the child grew, became strong, was filled with wisdom, and the grace of God was upon Him.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:40"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "'Samuel grew in stature and in favor with the LORD and with man' - the wording Luke echoes twice."
+        }
+      ]
+    },
+    {
+      "id": "live-boy-jesus-at-the-temple-age-twelve",
+      "order": 34,
+      "period": "Preparation",
+      "title": "The Boy Jesus at the Temple (Age Twelve)",
+      "summary": "At twelve Jesus goes up with His parents for the Passover and stays behind in Jerusalem. After three days they find Him in the temple courts listening to and questioning the teachers, who are astounded at His understanding and answers. His reply, 'Did you not know I had to be in My Father's house?', is not understood by them.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:41-50"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Deuteronomy",
+          "reference": "16:16",
+          "kind": "echo",
+          "note": "The thrice-yearly pilgrimage law that shaped the family's practice."
+        }
+      ]
+    },
+    {
+      "id": "live-growth-in-wisdom-and-favor",
+      "order": 35,
+      "period": "Preparation",
+      "title": "Growth in Wisdom and Favor",
+      "summary": "After the temple episode, Jesus goes down to Nazareth and is obedient to His parents, and His mother treasures these things in her heart. Luke closes the infancy cycle by saying that Jesus grew in wisdom and stature, and in favor with God and man.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:51-52"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "The same pattern of growth in favor with the LORD and with men."
+        },
+        {
+          "book": "Proverbs",
+          "reference": "3:4",
+          "kind": "echo",
+          "note": "Finding favor and high regard in the sight of God and man."
         }
       ]
     },
     {
       "id": "return-galilee",
-      "order": 27,
+      "order": 36,
       "period": "Galilean ministry",
       "title": "Jesus returns to Galilee and preaches",
       "summary": "Jesus withdraws to Galilee, teaches in the synagogues, and proclaims, 'The kingdom of heaven is at hand.'",
@@ -729,7 +1012,7 @@
     },
     {
       "id": "nazareth-rejection",
-      "order": 28,
+      "order": 37,
       "period": "Galilean ministry",
       "title": "Rejected at Nazareth",
       "summary": "Jesus reads Isaiah in the synagogue, claims the prophecy for himself, and is driven out; he passes through the crowd.",
@@ -754,7 +1037,7 @@
     },
     {
       "id": "call-first-disciples",
-      "order": 29,
+      "order": 38,
       "period": "Galilean ministry",
       "title": "The call of Simon, Andrew, James and John",
       "summary": "By the Sea of Galilee Jesus calls the fishermen, who leave their nets and follow him.",
@@ -776,7 +1059,7 @@
     },
     {
       "id": "capernaum-demoniac",
-      "order": 30,
+      "order": 39,
       "period": "Galilean ministry",
       "title": "The demoniac in the Capernaum synagogue",
       "summary": "Jesus casts out an unclean spirit, and the crowd marvels at his authority over unclean spirits.",
@@ -793,7 +1076,7 @@
     },
     {
       "id": "peters-mother-in-law",
-      "order": 31,
+      "order": 40,
       "period": "Galilean ministry",
       "title": "Healing Peter's mother-in-law",
       "summary": "Jesus heals her fever, and at evening he heals many sick and casts out many demons.",
@@ -814,7 +1097,7 @@
     },
     {
       "id": "galilee-tour",
-      "order": 32,
+      "order": 41,
       "period": "Galilean ministry",
       "title": "The preaching tour of Galilee",
       "summary": "Jesus rises early to pray and then preaches in the synagogues of Galilee, healing the sick, as great crowds follow him.",
@@ -835,7 +1118,7 @@
     },
     {
       "id": "cleansing-leper",
-      "order": 33,
+      "order": 42,
       "period": "Galilean ministry",
       "title": "The cleansing of a leper",
       "summary": "Jesus touches a leper and makes him clean; the man spreads the news, and Jesus withdraws to lonely places.",
@@ -856,7 +1139,7 @@
     },
     {
       "id": "healing-paralytic",
-      "order": 34,
+      "order": 43,
       "period": "Galilean ministry",
       "title": "The paralytic lowered through the roof",
       "summary": "Jesus forgives the paralytic's sins, answers the scribes' charge of blasphemy, and heals him before them all.",
@@ -877,7 +1160,7 @@
     },
     {
       "id": "call-matthew",
-      "order": 35,
+      "order": 44,
       "period": "Galilean ministry",
       "title": "The call of Matthew",
       "summary": "Jesus calls the tax collector Levi/Matthew, dines with sinners, and says, 'I desire mercy, and not sacrifice.'",
@@ -898,7 +1181,7 @@
     },
     {
       "id": "question-fasting",
-      "order": 36,
+      "order": 45,
       "period": "Galilean ministry",
       "title": "The question about fasting",
       "summary": "Jesus explains that the bridegroom is present, and tells the parables of the old garment and the old wineskins.",
@@ -919,7 +1202,7 @@
     },
     {
       "id": "sabbath-grain",
-      "order": 37,
+      "order": 46,
       "period": "Galilean ministry",
       "title": "Plucking grain on the Sabbath",
       "summary": "Jesus defends his disciples by the example of David and declares, 'The Son of Man is lord of the Sabbath.'",
@@ -940,7 +1223,7 @@
     },
     {
       "id": "withered-hand",
-      "order": 38,
+      "order": 47,
       "period": "Galilean ministry",
       "title": "The man with a withered hand",
       "summary": "On the Sabbath Jesus heals the man's hand, and the Pharisees leave to plot against him.",
@@ -961,7 +1244,7 @@
     },
     {
       "id": "choosing-twelve",
-      "order": 39,
+      "order": 48,
       "period": "Galilean ministry",
       "title": "The choosing of the Twelve",
       "summary": "After a night of prayer Jesus appoints twelve apostles to be with him and to be sent out.",
@@ -982,7 +1265,7 @@
     },
     {
       "id": "sermon-mount",
-      "order": 40,
+      "order": 49,
       "period": "Galilean ministry",
       "title": "The Sermon on the Mount",
       "summary": "Jesus teaches the Beatitudes, the Lord's Prayer, and the righteousness of the kingdom, closing with the houses built on rock and sand.",
@@ -1022,7 +1305,7 @@
     },
     {
       "id": "centurion-servant",
-      "order": 41,
+      "order": 50,
       "period": "Galilean ministry",
       "title": "Healing the centurion's servant",
       "summary": "A Roman centurion asks for his servant to be healed; Jesus marvels at his faith, and the servant is healed at a distance.",
@@ -1039,7 +1322,7 @@
     },
     {
       "id": "widows-son-nain",
-      "order": 42,
+      "order": 51,
       "period": "Galilean ministry",
       "title": "Raising the widow's son at Nain",
       "summary": "Jesus raises the only son of a widow, and the crowd declares that a great prophet has arisen.",
@@ -1060,7 +1343,7 @@
     },
     {
       "id": "johns-question",
-      "order": 43,
+      "order": 52,
       "period": "Galilean ministry",
       "title": "John's question from prison",
       "summary": "John sends disciples to ask, 'Are you the one who is to come?'; Jesus answers by his works and praises John.",
@@ -1091,7 +1374,7 @@
     },
     {
       "id": "sinful-woman-anoints",
-      "order": 44,
+      "order": 53,
       "period": "Galilean ministry",
       "title": "The sinful woman anoints Jesus",
       "summary": "A woman washes his feet with tears, and Jesus tells Simon that the one forgiven much loves much.",
@@ -1104,7 +1387,7 @@
     },
     {
       "id": "parable-sower",
-      "order": 45,
+      "order": 54,
       "period": "Galilean ministry",
       "title": "The parable of the sower",
       "summary": "The seed falls on four soils, and Jesus explains that the good soil is the one who hears the word and bears fruit.",
@@ -1133,7 +1416,7 @@
     },
     {
       "id": "stilling-storm",
-      "order": 46,
+      "order": 55,
       "period": "Galilean ministry",
       "title": "Stilling the storm",
       "summary": "Jesus rebukes the wind and sea, and the disciples ask, 'Who then is this, that even the wind and the sea obey him?'",
@@ -1168,7 +1451,7 @@
     },
     {
       "id": "gerasene-demoniac",
-      "order": 47,
+      "order": 56,
       "period": "Galilean ministry",
       "title": "The Gerasene demoniac",
       "summary": "Jesus frees a man possessed by many demons; the man is sent home to tell what the Lord has done for him.",
@@ -1190,7 +1473,7 @@
     },
     {
       "id": "jairus-bleeding-woman",
-      "order": 48,
+      "order": 57,
       "period": "Galilean ministry",
       "title": "Jairus' daughter and the bleeding woman",
       "summary": "A woman is healed by touching his garment, and the daughter of Jairus is raised: 'Talitha koum.'",
@@ -1211,7 +1494,7 @@
     },
     {
       "id": "death-john-baptist",
-      "order": 49,
+      "order": 58,
       "period": "Galilean ministry",
       "title": "The death of John the Baptist",
       "summary": "Herod has John beheaded at a banquet, and John's disciples bury him and tell Jesus.",
@@ -1232,7 +1515,7 @@
     },
     {
       "id": "feeding-five-thousand",
-      "order": 50,
+      "order": 59,
       "period": "Galilean ministry",
       "title": "The feeding of the five thousand",
       "summary": "Jesus takes five loaves and two fish, blesses them, and feeds a crowd of five thousand men besides women and children, with twelve baskets left over.",
@@ -1277,7 +1560,7 @@
     },
     {
       "id": "walking-water",
-      "order": 51,
+      "order": 60,
       "period": "Galilean ministry",
       "title": "Walking on the water",
       "summary": "Jesus comes to the disciples on the sea, Peter walks toward him, and the wind calms when Jesus enters the boat.",
@@ -1313,7 +1596,7 @@
     },
     {
       "id": "bread-of-life",
-      "order": 52,
+      "order": 61,
       "period": "Galilean ministry",
       "title": "The bread of life discourse",
       "summary": "In Capernaum Jesus says, 'I am the bread of life,' and many disciples turn back when he speaks of eating his flesh and drinking his blood.",
@@ -1346,7 +1629,7 @@
     },
     {
       "id": "syrophoenician-woman",
-      "order": 53,
+      "order": 62,
       "period": "Galilean ministry",
       "title": "The Syrophoenician woman",
       "summary": "A Gentile woman asks for her daughter's healing; Jesus commends her faith, and the demon leaves.",
@@ -1377,7 +1660,7 @@
     },
     {
       "id": "feeding-four-thousand",
-      "order": 54,
+      "order": 63,
       "period": "Galilean ministry",
       "title": "The feeding of the four thousand",
       "summary": "Jesus feeds four thousand with seven loaves and a few fish, and seven baskets are left over.",
@@ -1394,7 +1677,7 @@
     },
     {
       "id": "peters-confession",
-      "order": 55,
+      "order": 64,
       "period": "Galilean ministry",
       "title": "Peter's confession",
       "summary": "At Caesarea Philippi Peter confesses, 'You are the Christ, the Son of the living God,' and Jesus blesses him.",
@@ -1435,7 +1718,7 @@
     },
     {
       "id": "first-prediction",
-      "order": 56,
+      "order": 65,
       "period": "Galilean ministry",
       "title": "The first prediction of the passion",
       "summary": "Jesus foretells his death and resurrection, rebukes Peter, and calls the crowd to take up their cross and follow him.",
@@ -1456,7 +1739,7 @@
     },
     {
       "id": "transfiguration",
-      "order": 57,
+      "order": 66,
       "period": "Galilean ministry",
       "title": "The Transfiguration",
       "summary": "Jesus is transfigured before Peter, James and John; Moses and Elijah appear, and the Father says, 'This is my beloved Son.'",
@@ -1497,7 +1780,7 @@
     },
     {
       "id": "epileptic-boy",
-      "order": 58,
+      "order": 67,
       "period": "Galilean ministry",
       "title": "The healing of the epileptic boy",
       "summary": "The disciples cannot heal the boy; Jesus does, and tells them that this kind comes out only by prayer and fasting.",
@@ -1518,7 +1801,7 @@
     },
     {
       "id": "second-prediction",
-      "order": 59,
+      "order": 68,
       "period": "Galilean ministry",
       "title": "The second prediction of the passion",
       "summary": "Jesus again foretells his death and resurrection, and the disciples are afraid to ask him.",
@@ -1539,7 +1822,7 @@
     },
     {
       "id": "samaritans-reject",
-      "order": 60,
+      "order": 69,
       "period": "Journey to Jerusalem",
       "title": "Samaritans reject Jesus",
       "summary": "A Samaritan village refuses him lodging, and Jesus rebukes James and John for wanting fire from heaven.",
@@ -1552,7 +1835,7 @@
     },
     {
       "id": "seventy-sent",
-      "order": 61,
+      "order": 70,
       "period": "Journey to Jerusalem",
       "title": "The seventy sent out",
       "summary": "Jesus sends seventy disciples ahead of him, warns them as lambs among wolves, and rejoices that their names are written in heaven.",
@@ -1565,7 +1848,7 @@
     },
     {
       "id": "good-samaritan",
-      "order": 62,
+      "order": 71,
       "period": "Journey to Jerusalem",
       "title": "The parable of the good Samaritan",
       "summary": "A lawyer asks who his neighbor is; Jesus tells of a Samaritan who showed mercy, and says, 'Go and do likewise.'",
@@ -1592,7 +1875,7 @@
     },
     {
       "id": "martha-mary",
-      "order": 63,
+      "order": 72,
       "period": "Journey to Jerusalem",
       "title": "Martha and Mary",
       "summary": "Martha serves while Mary sits at Jesus' feet; Jesus says Mary has chosen the good portion.",
@@ -1605,7 +1888,7 @@
     },
     {
       "id": "teaching-prayer",
-      "order": 64,
+      "order": 73,
       "period": "Journey to Jerusalem",
       "title": "Teaching on prayer",
       "summary": "Jesus gives the Lord's Prayer and urges persistence: ask, seek, knock, for the Father gives good gifts.",
@@ -1618,7 +1901,7 @@
     },
     {
       "id": "woes-pharisees",
-      "order": 65,
+      "order": 74,
       "period": "Journey to Jerusalem",
       "title": "Woes to the Pharisees",
       "summary": "At a Pharisee's dinner Jesus denounces outward cleansing without inward, and the burden the lawyers load on others.",
@@ -1631,7 +1914,7 @@
     },
     {
       "id": "feast-tabernacles",
-      "order": 66,
+      "order": 75,
       "period": "Journey to Jerusalem",
       "title": "Jesus at the Feast of Tabernacles",
       "summary": "Jesus teaches in the temple and offers living water to the thirsty, while the crowd divides over who he is.",
@@ -1658,7 +1941,7 @@
     },
     {
       "id": "crippled-woman",
-      "order": 67,
+      "order": 76,
       "period": "Journey to Jerusalem",
       "title": "Healing the crippled woman",
       "summary": "On the Sabbath Jesus heals a woman bent over for eighteen years, calling her a daughter of Abraham.",
@@ -1671,7 +1954,7 @@
     },
     {
       "id": "great-banquet",
-      "order": 68,
+      "order": 77,
       "period": "Journey to Jerusalem",
       "title": "The parable of the great banquet",
       "summary": "Invited guests make excuses, so the master fills his table from the streets, and none of the first guests taste the feast.",
@@ -1684,7 +1967,7 @@
     },
     {
       "id": "prodigal-son",
-      "order": 69,
+      "order": 78,
       "period": "Journey to Jerusalem",
       "title": "The parable of the prodigal son",
       "summary": "A son squanders his inheritance and returns in repentance; the father runs to meet him, and the older brother struggles to rejoice.",
@@ -1717,7 +2000,7 @@
     },
     {
       "id": "man-born-blind",
-      "order": 70,
+      "order": 79,
       "period": "Journey to Jerusalem",
       "title": "The healing of the man born blind",
       "summary": "Jesus heals a blind man on the Sabbath; the Pharisees expel him, and Jesus reveals himself as the Son of Man to him.",
@@ -1744,7 +2027,7 @@
     },
     {
       "id": "good-shepherd",
-      "order": 71,
+      "order": 80,
       "period": "Journey to Jerusalem",
       "title": "The good shepherd",
       "summary": "Jesus says, 'I am the good shepherd,' who lays down his life for the sheep, and the sheep hear his voice.",
@@ -1777,7 +2060,7 @@
     },
     {
       "id": "raising-lazarus",
-      "order": 72,
+      "order": 81,
       "period": "Journey to Jerusalem",
       "title": "The raising of Lazarus",
       "summary": "After four days in the tomb Lazarus is raised; Jesus weeps, and many believe, while the council plots Jesus' death.",
@@ -1810,7 +2093,7 @@
     },
     {
       "id": "pharisee-publican",
-      "order": 73,
+      "order": 82,
       "period": "Journey to Jerusalem",
       "title": "The Pharisee and the tax collector",
       "summary": "Two men pray in the temple; the humble tax collector is justified rather than the self-righteous Pharisee.",
@@ -1837,7 +2120,7 @@
     },
     {
       "id": "rich-young-ruler",
-      "order": 74,
+      "order": 83,
       "period": "Journey to Jerusalem",
       "title": "The rich young ruler",
       "summary": "He keeps the commandments but goes away sorrowful at 'Sell what you have'; Jesus says it is hard for the rich to enter the kingdom, but all things are possible with God.",
@@ -1872,7 +2155,7 @@
     },
     {
       "id": "third-prediction",
-      "order": 75,
+      "order": 84,
       "period": "Journey to Jerusalem",
       "title": "The third prediction of the passion",
       "summary": "Going up to Jerusalem, Jesus foretells his condemnation, mocking, scourging and death, and his resurrection on the third day.",
@@ -1901,7 +2184,7 @@
     },
     {
       "id": "request-james-john",
-      "order": 76,
+      "order": 85,
       "period": "Journey to Jerusalem",
       "title": "The request of James and John",
       "summary": "The brothers ask to sit at his right and left; Jesus answers that whoever would be first must be servant of all.",
@@ -1919,7 +2202,7 @@
     },
     {
       "id": "blind-bartimaeus",
-      "order": 77,
+      "order": 86,
       "period": "Journey to Jerusalem",
       "title": "The healing of blind Bartimaeus",
       "summary": "A blind beggar cries, 'Jesus, Son of David, have mercy on me!' and receives his sight; Matthew records two blind men.",
@@ -1954,7 +2237,7 @@
     },
     {
       "id": "zacchaeus",
-      "order": 78,
+      "order": 87,
       "period": "Journey to Jerusalem",
       "title": "Zacchaeus",
       "summary": "The tax collector climbs a sycamore tree, receives Jesus into his house, repents of extortion, and the Son of Man seeks the lost.",
@@ -1981,7 +2264,7 @@
     },
     {
       "id": "anointing-bethany",
-      "order": 79,
+      "order": 88,
       "period": "Journey to Jerusalem",
       "title": "The anointing at Bethany",
       "summary": "A woman pours costly ointment on Jesus, and he says she has done it for his burial; Judas objects to the waste.",
@@ -2007,7 +2290,7 @@
     },
     {
       "id": "triumphal-entry",
-      "order": 80,
+      "order": 89,
       "period": "Passion week",
       "title": "The triumphal entry",
       "summary": "Jesus enters Jerusalem on a donkey while the crowds cry Hosanna, fulfilling Zechariah 9:9.",
@@ -2052,7 +2335,7 @@
     },
     {
       "id": "temple-cleansing",
-      "order": 81,
+      "order": 90,
       "period": "Passion week",
       "title": "Cleansing of the temple",
       "summary": "Jesus drives out the merchants and money changers, quoting Isaiah 56:7 and Jeremiah 7:11.",
@@ -2100,7 +2383,7 @@
     },
     {
       "id": "fig-tree",
-      "order": 82,
+      "order": 91,
       "period": "Passion week",
       "title": "The fig tree withered",
       "summary": "Jesus curses a fig tree with no fruit, and the next day it is withered; he teaches the disciples about faith.",
@@ -2117,7 +2400,7 @@
     },
     {
       "id": "authority-questioned",
-      "order": 83,
+      "order": 92,
       "period": "Passion week",
       "title": "The chief priests question his authority",
       "summary": "The leaders ask by what authority he acts; Jesus answers with a question about John's baptism, and they decline to answer.",
@@ -2138,7 +2421,7 @@
     },
     {
       "id": "parable-tenants",
-      "order": 84,
+      "order": 93,
       "period": "Passion week",
       "title": "The parable of the tenants",
       "summary": "The tenants kill the servants and then the beloved son; the chief priests and Pharisees understand he speaks of them.",
@@ -2159,7 +2442,7 @@
     },
     {
       "id": "render-caesar",
-      "order": 85,
+      "order": 94,
       "period": "Passion week",
       "title": "Render to Caesar",
       "summary": "Asked about the tribute tax, Jesus asks whose image is on the coin and says, 'Render therefore to Caesar the things that are Caesar's, and to God the things that are God's.'",
@@ -2180,7 +2463,7 @@
     },
     {
       "id": "sadducees-resurrection",
-      "order": 86,
+      "order": 95,
       "period": "Passion week",
       "title": "The Sadducees question the resurrection",
       "summary": "The Sadducees pose a riddle about seven brothers; Jesus says they neither marry nor are given in marriage, but are like angels, and that God is God of the living.",
@@ -2201,7 +2484,7 @@
     },
     {
       "id": "greatest-commandment",
-      "order": 87,
+      "order": 96,
       "period": "Passion week",
       "title": "The greatest commandment",
       "summary": "Jesus names love of God with all the heart, soul and mind, and love of neighbor as oneself, on which hang all the Law and the Prophets.",
@@ -2218,7 +2501,7 @@
     },
     {
       "id": "woes-pharisees-passion",
-      "order": 88,
+      "order": 97,
       "period": "Passion week",
       "title": "Woes to the scribes and Pharisees",
       "summary": "Jesus pronounces seven woes on the Pharisees and laments over Jerusalem as the city that kills the prophets.",
@@ -2239,7 +2522,7 @@
     },
     {
       "id": "widows-mite",
-      "order": 89,
+      "order": 98,
       "period": "Passion week",
       "title": "The widow's mite",
       "summary": "Jesus praises a poor widow who put in two small coins, saying she gave more than all the wealthy.",
@@ -2256,7 +2539,7 @@
     },
     {
       "id": "olivet-discourse",
-      "order": 90,
+      "order": 99,
       "period": "Passion week",
       "title": "The Olivet discourse",
       "summary": "Jesus foretells the temple's destruction, warns of false christs and tribulation, and calls his disciples to watchful readiness in the parables of the ten virgins and the talents.",
@@ -2277,7 +2560,7 @@
     },
     {
       "id": "judas-betrayal-agreement",
-      "order": 91,
+      "order": 100,
       "period": "Passion week",
       "title": "Judas agrees to betray Jesus",
       "summary": "Judas goes to the chief priests for thirty pieces of silver and seeks an opportunity to hand Jesus over.",
@@ -2298,7 +2581,7 @@
     },
     {
       "id": "last-supper",
-      "order": 92,
+      "order": 101,
       "period": "Passion week",
       "title": "The Last Supper",
       "summary": "Jesus shares the Passover meal with the Twelve, washes their feet, institutes the supper and announces his betrayal.",
@@ -2346,7 +2629,7 @@
     },
     {
       "id": "gethsemane",
-      "order": 93,
+      "order": 102,
       "period": "Betrayal and trials",
       "title": "Agony in Gethsemane",
       "summary": "Jesus prays in the garden, is strengthened by an angel in Luke, and is betrayed and arrested.",
@@ -2385,7 +2668,7 @@
     },
     {
       "id": "before-sanhedrin",
-      "order": 94,
+      "order": 103,
       "period": "Betrayal and trials",
       "title": "Trial before the Sanhedrin",
       "summary": "Jesus is questioned by the high priest and condemned on the charge of blasphemy after affirming he is the Christ.",
@@ -2410,7 +2693,7 @@
     },
     {
       "id": "before-pilate",
-      "order": 95,
+      "order": 104,
       "period": "Betrayal and trials",
       "title": "Trial before Pilate",
       "summary": "Pilate examines Jesus, finds no guilt, but yields to the crowd and hands him over to be crucified.",
@@ -2435,7 +2718,7 @@
     },
     {
       "id": "crucifixion",
-      "order": 96,
+      "order": 105,
       "period": "Crucifixion and burial",
       "title": "The crucifixion",
       "summary": "Jesus is crucified at Golgotha between two criminals, speaks from the cross, and commits his spirit to the Father.",
@@ -2486,7 +2769,7 @@
     },
     {
       "id": "burial",
-      "order": 97,
+      "order": 106,
       "period": "Crucifixion and burial",
       "title": "The burial",
       "summary": "Joseph of Arimathea and Nicodemus lay Jesus in a new tomb, watched by the women from Galilee.",
@@ -2511,7 +2794,7 @@
     },
     {
       "id": "empty-tomb",
-      "order": 98,
+      "order": 107,
       "period": "Resurrection",
       "title": "The empty tomb",
       "summary": "Women come at dawn, find the stone rolled away and the tomb empty, and are told that Jesus has risen.",
@@ -2556,7 +2839,7 @@
     },
     {
       "id": "mary-magdalene",
-      "order": 99,
+      "order": 108,
       "period": "Resurrection",
       "title": "Appearance to Mary Magdalene",
       "summary": "Mary weeps at the tomb, hears Jesus call her by name, and is sent to tell the disciples.",
@@ -2577,7 +2860,7 @@
     },
     {
       "id": "emmaus",
-      "order": 100,
+      "order": 109,
       "period": "Resurrection",
       "title": "The road to Emmaus",
       "summary": "Two disciples walk with the risen Jesus, who expounds Moses and the Prophets until they recognize him in the breaking of bread.",
@@ -2608,7 +2891,7 @@
     },
     {
       "id": "upper-room",
-      "order": 101,
+      "order": 110,
       "period": "Resurrection",
       "title": "Appearance to the Eleven",
       "summary": "Jesus appears behind closed doors, shows his hands and side, and blesses the disciples; Thomas believes after seeing.",
@@ -2629,7 +2912,7 @@
     },
     {
       "id": "great-commission",
-      "order": 102,
+      "order": 111,
       "period": "Resurrection",
       "title": "Great Commission and ascension",
       "summary": "Jesus sends the disciples to all nations, promises his presence, and ascends to the Father.",

@@ -271,12 +271,14 @@ export default function App() {
       setError(null)
       try {
         const nextBooks = await loadBooks(targetTranslation.id, slugs)
-        if (loadSeqRef.current !== seq) return
+        if (loadSeqRef.current !== seq) return null
         setBooks(nextBooks)
         setLoadedScope(scope)
+        return nextBooks
       } catch (err) {
-        if (loadSeqRef.current !== seq) return
+        if (loadSeqRef.current !== seq) return null
         setError(errorMessage(err))
+        return null
       } finally {
         if (loadSeqRef.current === seq) setBusy(false)
       }
@@ -417,7 +419,7 @@ export default function App() {
   }, [lightbox, connectOpen, aboutOpen, mobileInspectorOpen, lens, stepHarmonyEvent])
 
   async function runHarmony() {
-    if (!provider || gospelCount < 4) return
+    if (!provider || !translation) return
     harmonyAbortRef.current?.abort()
     const controller = new AbortController()
     harmonyAbortRef.current = controller
@@ -429,7 +431,6 @@ export default function App() {
     setPhase('reading')
     setStreamPreview('')
 
-    const corpus = renderCorpus(books)
     const startingPass: HarmonyPass = checkpoint?.pass ?? {
       translation: translation?.name ?? '',
       generatedBy: 'SubQ Savant · subq-savant-1.4',
@@ -441,6 +442,14 @@ export default function App() {
     let merged: HarmonyEvent[] = [...startingPass.events]
 
     try {
+      let corpusBooks = books
+      if (loadedScope !== 'canon') {
+        const loaded = await loadCorpusScope(translation, 'canon')
+        if (!loaded) throw new Error('Could not load the whole canon, so the run was not started.')
+        corpusBooks = loaded
+      }
+      const corpus = renderCorpus(corpusBooks)
+
       const pending = HARMONY_PERIODS.filter((period) => !merged.some((event) => event.period === period))
 
       for (const [index, period] of pending.entries()) {
@@ -456,7 +465,7 @@ export default function App() {
             },
             {
               role: 'user',
-              content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
+              content: `The whole canon is in context. The four Gospels record the events to align; use the rest of the canon for prophecy, quotation checking and theological context, and cite every book you draw on.\n\n${corpus}`,
             },
           ],
           jsonSchema: HARMONY_SCHEMA,
@@ -851,7 +860,8 @@ export default function App() {
               )}
 
               <RunPanel
-                gospelCount={gospelCount}
+                bookCount={books.length}
+                canonReady={loadedScope === 'canon'}
                 providerLabel={provider ? provider.model || provider.label : null}
                 running={running}
                 phase={phase}
@@ -861,7 +871,7 @@ export default function App() {
                 auditEnabled={auditEnabled}
                 audit={audit}
                 auditError={auditError}
-                onLoadCorpus={() => translation && loadCorpusScope(translation, 'gospels')}
+                onLoadCorpus={() => translation && loadCorpusScope(translation, 'canon')}
                 onConnect={() => setConnectOpen(true)}
                 onRun={runHarmony}
                 onCancel={() => harmonyAbortRef.current?.abort()}

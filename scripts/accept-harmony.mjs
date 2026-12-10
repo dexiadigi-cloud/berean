@@ -88,16 +88,20 @@ for (const existing of current.events) {
   }
 }
 const usedIds = new Set(current.events.map((event) => event.id))
+const assignedIds = new Set()
 
 const events = rawEvents.map((event, i) => {
   const title = String(event.title ?? `Event ${i + 1}`)
   const generatedRefs = (event.accounts ?? []).map(
     (account) => `${normalizeBook(account.book).toLowerCase()} ${account.reference}`,
   )
-  const previous =
+  const matched =
     byTitle.get(titleKey(title)) ?? generatedRefs.map((ref) => byReference.get(ref)).find(Boolean)
 
-  let id = previous?.id
+  // Reuse an id only when it belongs to the same period and has not already
+  // been claimed in this batch - otherwise the merged pass would have
+  // duplicate ids.
+  let id = matched && matched.period === period && !assignedIds.has(matched.id) ? matched.id : undefined
   if (!id) {
     const base = titleKey(title).replace(/\s+/g, '-') || `event-${i + 1}`
     id = `live-${base}`
@@ -105,13 +109,14 @@ const events = rawEvents.map((event, i) => {
     while (usedIds.has(id)) id = `live-${base}-${n++}`
   }
   usedIds.add(id)
+  assignedIds.add(id)
 
   const accounts = (event.accounts ?? []).map((account) => ({
     book: normalizeBook(account.book),
     reference: account.reference,
     ...(account.note ? { note: account.note } : {}),
   }))
-  const crossRefs = (event.crossRefs ?? previous?.crossRefs ?? []).map((ref) => ({
+  const crossRefs = (event.crossRefs ?? matched?.crossRefs ?? []).map((ref) => ({
     ...ref,
     book: normalizeBook(ref.book),
   }))
@@ -130,7 +135,9 @@ const events = rawEvents.map((event, i) => {
 })
 
 const livePath = 'harmony-parts/_live.json'
+const outPath = 'public/data/demo/harmony.json'
 const previousLive = existsSync(livePath) ? readFileSync(livePath, 'utf8') : null
+const previousOut = readFileSync(outPath, 'utf8')
 const existingLive = previousLive ? JSON.parse(previousLive) : { events: [] }
 
 const nextLive = {
@@ -145,6 +152,7 @@ const result = spawnSync('npm', ['run', 'harmony'], { encoding: 'utf8' })
 if (result.status !== 0) {
   if (previousLive !== null) writeFileSync(livePath, previousLive)
   else rmSync(livePath, { force: true })
+  writeFileSync(outPath, previousOut)
   console.error(result.stdout)
   console.error(result.stderr)
   console.error('Rejected: the generated pass failed validation. Previous state restored.')
