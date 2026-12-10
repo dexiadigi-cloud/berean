@@ -89,6 +89,12 @@ export interface ChronicleCitation {
   quote: string
 }
 
+export interface ChronicleEcho {
+  book: string
+  reference: string
+  note?: string
+}
+
 export interface ChronicleTheme {
   id: string
   title: string
@@ -96,6 +102,7 @@ export interface ChronicleTheme {
   from: string
   to: string
   points: ChronicleCitation[]
+  echoes?: ChronicleEcho[]
 }
 
 export type PrayerStatus = 'longing' | 'pleading' | 'partly-answered' | 'resolved' | 'unresolved'

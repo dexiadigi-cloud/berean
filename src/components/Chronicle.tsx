@@ -30,7 +30,8 @@ Rules:
 - Never invent a date or a quote; every quote must be copied verbatim from the entries.
 - Keep the diary's own voice; do not modernize it.
 - Dates use YYYY-MM-DD.
-- Return ONLY JSON: {"themes":[{"id","title","summary","from","to","points":[{"date","quote"}]}],"prayers":[{"id","request","status","summary","entries":[{"date","quote"}]}]}`
+- For each theme add 2-4 Scripture echoes: passages the diary's language echoes, with exact chapter:verse references from the canon and a one-line note.
+- Return ONLY JSON: {"themes":[{"id","title","summary","from","to","points":[{"date","quote"}],"echoes":[{"book","reference","note"}]}],"prayers":[{"id","request","status","summary","entries":[{"date","quote"}]}]}`
 
 const CHRONICLE_SCHEMA: Record<string, unknown> = {
   type: 'object',
@@ -51,6 +52,18 @@ const CHRONICLE_SCHEMA: Record<string, unknown> = {
               type: 'object',
               properties: { date: { type: 'string' }, quote: { type: 'string' } },
               required: ['date', 'quote'],
+            },
+          },
+          echoes: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                book: { type: 'string' },
+                reference: { type: 'string' },
+                note: { type: 'string' },
+              },
+              required: ['book', 'reference'],
             },
           },
         },
@@ -210,7 +223,7 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
         prayers: parsed.prayers,
       }
 
-      const check = verifyChronicle(candidate, corpus.entries)
+      const check = verifyChronicle(candidate, corpus.entries, books)
       setLiveCheck({ checked: check.checked, ok: check.ok })
       if (!check.ok) {
         setLiveError(
@@ -404,6 +417,18 @@ function ThemeCard({ theme, onOpen }: { theme: ChronicleTheme; onOpen: (date: st
           </li>
         ))}
       </ol>
+      {theme.echoes && theme.echoes.length > 0 && (
+        <div className="theme-echoes">
+          <span className="echo-label">Scripture echoes</span>
+          <div className="echo-list">
+            {theme.echoes.map((echo) => (
+              <span key={`${echo.book}-${echo.reference}`} className="echo" title={echo.note ?? ''}>
+                {echo.book} {echo.reference}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </article>
   )
 }

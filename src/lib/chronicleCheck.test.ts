@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChronicleEntry } from '../types'
+import type { Book, ChronicleEntry } from '../types'
 import { normalizeQuote, verifyChronicle } from './chronicleCheck'
 
 const entries: ChronicleEntry[] = [
@@ -64,5 +64,27 @@ describe('verifyChronicle', () => {
 
   it('normalizes typographic variants', () => {
     expect(normalizeQuote('“God’s  grace”')).toBe('"god\'s grace"')
+  })
+
+  it('validates echo references against the canon when provided', () => {
+    const canon: Book[] = [
+      { name: 'Psalms', chapters: [{ chapter: 42, verses: [{ verse: 1, text: 'a' }] }] },
+    ]
+    const base = theme('1742-04-01', 'declining')
+
+    const good = verifyChronicle(
+      { themes: [{ ...base, echoes: [{ book: 'Psalms', reference: '42:1' }] }], prayers: [] },
+      entries,
+      canon,
+    )
+    expect(good.ok).toBe(true)
+
+    const bad = verifyChronicle(
+      { themes: [{ ...base, echoes: [{ book: 'Psalms', reference: '42:9' }] }], prayers: [] },
+      entries,
+      canon,
+    )
+    expect(bad.ok).toBe(false)
+    expect(bad.issues[0].message).toMatch(/out of range/)
   })
 })

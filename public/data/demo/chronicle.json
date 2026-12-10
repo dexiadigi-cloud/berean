@@ -3,7 +3,10 @@
   "generatedBy": "SubQ Savant · subq-savant-1.4",
   "generatedAt": "2026-12-09",
   "entryCount": 138,
-  "range": { "from": "1742-04-01", "to": "1747-07-25" },
+  "range": {
+    "from": "1742-04-01",
+    "to": "1747-07-25"
+  },
   "corpusTokens": 35531,
   "themes": [
     {
@@ -13,10 +16,39 @@
       "from": "1742-04-28",
       "to": "1746-08-01",
       "points": [
-        { "date": "1742-04-28", "quote": "Thirsting desires after perfect holiness" },
-        { "date": "1743-04-19", "quote": "My soul seemed lifted above the deep waters, wherein it has long been almost drowned" },
-        { "date": "1744-03-10", "quote": "I longed to be perpetually and entirely crucified to all things here below, by the cross of Christ." },
-        { "date": "1746-08-01", "quote": "'Thy will be done,' was a petition sweet to my soul" }
+        {
+          "date": "1742-04-28",
+          "quote": "Thirsting desires after perfect holiness"
+        },
+        {
+          "date": "1743-04-19",
+          "quote": "My soul seemed lifted above the deep waters, wherein it has long been almost drowned"
+        },
+        {
+          "date": "1744-03-10",
+          "quote": "I longed to be perpetually and entirely crucified to all things here below, by the cross of Christ."
+        },
+        {
+          "date": "1746-08-01",
+          "quote": "'Thy will be done,' was a petition sweet to my soul"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Psalms",
+          "reference": "42:1-2",
+          "note": "As a deer pants for water."
+        },
+        {
+          "book": "Psalms",
+          "reference": "63:1",
+          "note": "My soul thirsts for you."
+        },
+        {
+          "book": "John",
+          "reference": "7:37",
+          "note": "If anyone thirsts, let him come to me."
+        }
       ]
     },
     {
@@ -26,11 +58,48 @@
       "from": "1742-04-01",
       "to": "1747-06-18",
       "points": [
-        { "date": "1742-04-01", "quote": "I seem to be declining, with respect to my life and warmth in divine things" },
-        { "date": "1742-07-30", "quote": "I had no power to pray; but seemed shut out from God." },
-        { "date": "1743-03-19", "quote": "bitterly distressed under a sense of my ignorance, darkness, and unworthiness" },
-        { "date": "1747-04-04", "quote": "how dreadful is a want of inward peace and composure of soul!" },
-        { "date": "1747-06-18", "quote": "I was taken exceedingly ill, and brought to the gates of death" }
+        {
+          "date": "1742-04-01",
+          "quote": "I seem to be declining, with respect to my life and warmth in divine things"
+        },
+        {
+          "date": "1742-07-30",
+          "quote": "I had no power to pray; but seemed shut out from God."
+        },
+        {
+          "date": "1743-03-19",
+          "quote": "bitterly distressed under a sense of my ignorance, darkness, and unworthiness"
+        },
+        {
+          "date": "1747-04-04",
+          "quote": "how dreadful is a want of inward peace and composure of soul!"
+        },
+        {
+          "date": "1747-06-18",
+          "quote": "I was taken exceedingly ill, and brought to the gates of death"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Psalms",
+          "reference": "69:1-2",
+          "note": "The waters have come up to my neck."
+        },
+        {
+          "book": "Psalms",
+          "reference": "130:1",
+          "note": "Out of the depths I cry to you."
+        },
+        {
+          "book": "Lamentations",
+          "reference": "3:55-57",
+          "note": "I called on your name from the depths."
+        },
+        {
+          "book": "II Corinthians",
+          "reference": "4:8-9",
+          "note": "Afflicted, but not crushed."
+        }
       ]
     },
     {
@@ -40,10 +109,44 @@
       "from": "1742-04-19",
       "to": "1746-06-19",
       "points": [
-        { "date": "1742-04-19", "quote": "I felt the power of intercession for precious, immortal souls" },
-        { "date": "1744-06-28", "quote": "My great concern was for the conversion of the heathen to God; and the Lord helped me to plead with him for it." },
-        { "date": "1745-06-22", "quote": "Their number, which at first consisted of seven or eight persons, was now increased to nearly thirty." },
-        { "date": "1746-06-19", "quote": "What amazing things has God wrought, in this space of time, for this poor people!" }
+        {
+          "date": "1742-04-19",
+          "quote": "I felt the power of intercession for precious, immortal souls"
+        },
+        {
+          "date": "1744-06-28",
+          "quote": "My great concern was for the conversion of the heathen to God; and the Lord helped me to plead with him for it."
+        },
+        {
+          "date": "1745-06-22",
+          "quote": "Their number, which at first consisted of seven or eight persons, was now increased to nearly thirty."
+        },
+        {
+          "date": "1746-06-19",
+          "quote": "What amazing things has God wrought, in this space of time, for this poor people!"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Isaiah",
+          "reference": "55:11",
+          "note": "My word shall not return empty."
+        },
+        {
+          "book": "Matthew",
+          "reference": "28:19",
+          "note": "Make disciples of all nations."
+        },
+        {
+          "book": "Romans",
+          "reference": "10:14-15",
+          "note": "How beautiful are the feet of those who preach."
+        },
+        {
+          "book": "Psalms",
+          "reference": "67:1-2",
+          "note": "That your way may be known on earth."
+        }
       ]
     },
     {
@@ -53,9 +156,35 @@
       "from": "1742-07-01",
       "to": "1746-08-01",
       "points": [
-        { "date": "1742-07-01", "quote": "desired nothing so ardently as that God should do with me just as he pleased." },
-        { "date": "1744-03-10", "quote": "My soul was sweetly resigned to God's disposal of me, in every regard" },
-        { "date": "1746-08-01", "quote": "clouds of darkness and perplexing care were sweetly scattered, and nothing anxious remained" }
+        {
+          "date": "1742-07-01",
+          "quote": "desired nothing so ardently as that God should do with me just as he pleased."
+        },
+        {
+          "date": "1744-03-10",
+          "quote": "My soul was sweetly resigned to God's disposal of me, in every regard"
+        },
+        {
+          "date": "1746-08-01",
+          "quote": "clouds of darkness and perplexing care were sweetly scattered, and nothing anxious remained"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Psalms",
+          "reference": "46:10",
+          "note": "Be still, and know that I am God."
+        },
+        {
+          "book": "Matthew",
+          "reference": "26:39",
+          "note": "Not as I will, but as you will."
+        },
+        {
+          "book": "Romans",
+          "reference": "8:28",
+          "note": "All things work together for good."
+        }
       ]
     },
     {
@@ -65,8 +194,36 @@
       "from": "1743-03-19",
       "to": "1745-06-11",
       "points": [
-        { "date": "1743-03-19", "quote": "had some sweetness in conversation and prayer with Mr. Burr" },
-        { "date": "1745-06-11", "quote": "O how desirable it is to keep company with God's dear children!" }
+        {
+          "date": "1743-03-19",
+          "quote": "had some sweetness in conversation and prayer with Mr. Burr"
+        },
+        {
+          "date": "1745-06-11",
+          "quote": "O how desirable it is to keep company with God's dear children!"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Proverbs",
+          "reference": "17:17",
+          "note": "A friend loves at all times."
+        },
+        {
+          "book": "I John",
+          "reference": "1:3",
+          "note": "Fellowship with one another."
+        },
+        {
+          "book": "Hebrews",
+          "reference": "10:24-25",
+          "note": "Stir up one another to love."
+        },
+        {
+          "book": "Revelation of John",
+          "reference": "7:9",
+          "note": "The great multitude he longed to join."
+        }
       ]
     }
   ],
@@ -77,9 +234,18 @@
       "status": "pleading",
       "summary": "From thirst for holiness to explicit resignation, the request matures from wanting a feeling to wanting God's will, whatever it costs.",
       "entries": [
-        { "date": "1742-04-28", "quote": "Thirsting desires after perfect holiness" },
-        { "date": "1744-03-10", "quote": "My soul was sweetly resigned to God's disposal of me, in every regard" },
-        { "date": "1746-08-01", "quote": "'Thy will be done,' was a petition sweet to my soul" }
+        {
+          "date": "1742-04-28",
+          "quote": "Thirsting desires after perfect holiness"
+        },
+        {
+          "date": "1744-03-10",
+          "quote": "My soul was sweetly resigned to God's disposal of me, in every regard"
+        },
+        {
+          "date": "1746-08-01",
+          "quote": "'Thy will be done,' was a petition sweet to my soul"
+        }
       ]
     },
     {
@@ -88,10 +254,22 @@
       "status": "partly-answered",
       "summary": "Pleaded for years without visible fruit, then a handful grew to a congregation. He records it as God's work, not his own.",
       "entries": [
-        { "date": "1742-04-19", "quote": "I felt the power of intercession for precious, immortal souls" },
-        { "date": "1744-06-28", "quote": "the Lord helped me to plead with him for it" },
-        { "date": "1745-06-22", "quote": "increased to nearly thirty" },
-        { "date": "1746-06-19", "quote": "What amazing things has God wrought, in this space of time, for this poor people!" }
+        {
+          "date": "1742-04-19",
+          "quote": "I felt the power of intercession for precious, immortal souls"
+        },
+        {
+          "date": "1744-06-28",
+          "quote": "the Lord helped me to plead with him for it"
+        },
+        {
+          "date": "1745-06-22",
+          "quote": "increased to nearly thirty"
+        },
+        {
+          "date": "1746-06-19",
+          "quote": "What amazing things has God wrought, in this space of time, for this poor people!"
+        }
       ]
     },
     {
@@ -100,9 +278,18 @@
       "status": "unresolved",
       "summary": "The plea for light returns with the darkness, still being prayed near the end of his life - the diary leaves it with God.",
       "entries": [
-        { "date": "1742-07-30", "quote": "I had no power to pray; but seemed shut out from God." },
-        { "date": "1743-04-19", "quote": "My soul seemed lifted above the deep waters" },
-        { "date": "1747-04-04", "quote": "how dreadful is a want of inward peace and composure of soul!" }
+        {
+          "date": "1742-07-30",
+          "quote": "I had no power to pray; but seemed shut out from God."
+        },
+        {
+          "date": "1743-04-19",
+          "quote": "My soul seemed lifted above the deep waters"
+        },
+        {
+          "date": "1747-04-04",
+          "quote": "how dreadful is a want of inward peace and composure of soul!"
+        }
       ]
     },
     {
@@ -111,9 +298,18 @@
       "status": "unresolved",
       "summary": "Illness shadows the whole diary. He asks for strength to keep working, rides to recover his health, and reaches the gates of death.",
       "entries": [
-        { "date": "1745-05-07", "quote": "Was still weak, and concerned how I should perform so difficult a journey" },
-        { "date": "1747-04-21", "quote": "I set out on my journey for New England, in order (if it might be the will of God) to recover my health by riding." },
-        { "date": "1747-06-18", "quote": "I was taken exceedingly ill, and brought to the gates of death" }
+        {
+          "date": "1745-05-07",
+          "quote": "Was still weak, and concerned how I should perform so difficult a journey"
+        },
+        {
+          "date": "1747-04-21",
+          "quote": "I set out on my journey for New England, in order (if it might be the will of God) to recover my health by riding."
+        },
+        {
+          "date": "1747-06-18",
+          "quote": "I was taken exceedingly ill, and brought to the gates of death"
+        }
       ]
     },
     {
@@ -122,8 +318,14 @@
       "status": "resolved",
       "summary": "He fasts for guidance before ordination, then records ordination as a giving of himself to God rather than a career step.",
       "entries": [
-        { "date": "1742-04-19", "quote": "to prepare me for the work of the ministry" },
-        { "date": "1744-06-12", "quote": "I gave myself up to God, to be for him, and not for another." }
+        {
+          "date": "1742-04-19",
+          "quote": "to prepare me for the work of the ministry"
+        },
+        {
+          "date": "1744-06-12",
+          "quote": "I gave myself up to God, to be for him, and not for another."
+        }
       ]
     }
   ]
