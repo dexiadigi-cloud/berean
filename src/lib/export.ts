@@ -43,7 +43,7 @@ function provenance(lines: string[]): string {
 }
 
 function contextLine(tokens?: number): string {
-  return tokens ? `Context: ~${Math.round(tokens / 1000)}k tokens in one request` : ''
+  return tokens ? `Context: up to ~${Math.round(tokens / 1000)}k tokens per request` : ''
 }
 
 export interface ExportMeta {

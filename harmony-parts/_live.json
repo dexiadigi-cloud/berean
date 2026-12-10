@@ -1,0 +1,454 @@
+{
+  "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
+  "corpusTokens": 989786,
+  "events": [
+    {
+      "id": "genealogies",
+      "order": 1,
+      "period": "Birth and infancy",
+      "title": "The genealogies of Jesus are recorded",
+      "summary": "Matthew traces Jesus' royal-legal line from Abraham through David and Solomon to Joseph in three sets of fourteen generations. Luke traces a different line from Joseph back through David's son Nathan to Abraham and Adam, placing it after Jesus' baptism.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:1-17",
+          "note": "Abraham to Joseph; includes Tamar, Rahab, Ruth, and Bathsheba."
+        },
+        {
+          "book": "Luke",
+          "reference": "3:23-38",
+          "note": "Joseph is called son of Heli; the line runs through Nathan to Adam."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "Promise of an eternal Davidic dynasty."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "11:1",
+          "kind": "prophecy",
+          "note": "The shoot from the stump of Jesse."
+        },
+        {
+          "book": "Jeremiah",
+          "reference": "23:5",
+          "kind": "prophecy",
+          "note": "A righteous Branch raised up for David."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The two genealogies differ between David and Joseph and are arranged differently. A common historical-grammatical proposal is that Matthew gives Joseph's legal/royal descent, establishing Jesus' Davidic claim in a Jewish legal sense, while Luke gives a different descent, often understood as Mary's physical line (with Heli as Mary's father and Joseph called 'son of Heli' as son-in-law) or as another legal line involving levirate marriage. The text does not explicitly say which, so the exact explanation is disputed. Both accounts agree on the essential claim that Jesus is descended from David and Abraham."
+    },
+    {
+      "id": "annunciation-john",
+      "order": 2,
+      "period": "Birth and infancy",
+      "title": "The birth of John the Baptist is foretold to Zechariah",
+      "summary": "During Herod's reign in Judea, the priest Zechariah of Abijah's division is serving in the temple. The angel Gabriel announces that his aged wife Elizabeth will bear a son, John, who will be great before the Lord, abstain from wine and strong drink, be filled with the Holy Spirit, and prepare people for the Lord in the spirit and power of Elijah.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:5-25"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "prophecy",
+          "note": "The messenger who prepares the way."
+        },
+        {
+          "book": "Malachi",
+          "reference": "4:5-6",
+          "kind": "prophecy",
+          "note": "Elijah's mission of turning hearts before the Day of the LORD."
+        }
+      ]
+    },
+    {
+      "id": "annunciation-jesus",
+      "order": 3,
+      "period": "Birth and infancy",
+      "title": "The birth of Jesus is announced to Mary",
+      "summary": "In the sixth month of Elizabeth's pregnancy, Gabriel comes to Mary, a virgin pledged to Joseph of the house of David, in Nazareth. He announces that she will bear Jesus, the Son of the Most High, who will receive David's throne and reign forever. Mary asks how this can be; Gabriel answers that the Holy Spirit and the power of the Most High will overshadow her, and Mary submits as the Lord's servant.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:26-38"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:12-16",
+          "kind": "prophecy",
+          "note": "Davidic throne and kingdom."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "9:6-7",
+          "kind": "prophecy",
+          "note": "The child born to reign on David's throne."
+        },
+        {
+          "book": "Daniel",
+          "reference": "7:14",
+          "kind": "prophecy",
+          "note": "An everlasting kingdom given to the Son of Man."
+        }
+      ]
+    },
+    {
+      "id": "visitation-magnificat",
+      "order": 4,
+      "period": "Birth and infancy",
+      "title": "Mary visits Elizabeth and sings the Magnificat",
+      "summary": "Mary hurries to Zechariah's home in the hill country of Judah. When she greets Elizabeth, the baby leaps in Elizabeth's womb, and Elizabeth, filled with the Holy Spirit, blesses Mary and the fruit of her womb. Mary responds with a song praising God's mercy, His scattering of the proud, His raising of the humble, and His remembrance of Abraham. She stays about three months and returns home.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:39-56"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:1-10",
+          "kind": "echo",
+          "note": "Hannah's song is a major literary model for the Magnificat."
+        }
+      ]
+    },
+    {
+      "id": "birth-john",
+      "order": 5,
+      "period": "Birth and infancy",
+      "title": "John the Baptist is born, circumcised, and named; Zechariah prophesies",
+      "summary": "Elizabeth gives birth to a son. On the eighth day, relatives want to name him after his father, but Elizabeth says John; Zechariah writes 'His name is John,' his speech returns, and he blesses God. Zechariah prophesies of God's visitation, a horn of salvation from David, the covenant with Abraham, and John as a prophet preparing the Lord's way. The child grows and lives in the wilderness.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "1:57-80"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "prophecy",
+          "note": "Echoed in Luke 1:76."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "40:3",
+          "kind": "prophecy",
+          "note": "The voice preparing the way in the wilderness."
+        }
+      ]
+    },
+    {
+      "id": "live-joseph-is-reassured-in-a-dream-and-takes-mary-as-his-wife",
+      "order": 6,
+      "period": "Birth and infancy",
+      "title": "Joseph is reassured in a dream and takes Mary as his wife",
+      "summary": "Mary is found to be with child before she and Joseph come together. Joseph, a righteous man, resolves to divorce her quietly. An angel of the Lord appears to him in a dream, saying the child is from the Holy Spirit, that he should take Mary as his wife, and that the child is to be named Jesus because He will save His people from their sins. Joseph obeys.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:18-24"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "7:14",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 1:23: the virgin will bear Immanuel."
+        }
+      ]
+    },
+    {
+      "id": "birth-jesus",
+      "order": 7,
+      "period": "Birth and infancy",
+      "title": "Jesus is born in Bethlehem",
+      "summary": "A census decree from Caesar Augustus brings Joseph and Mary to Bethlehem, the city of David. While they are there, Mary gives birth to her firstborn Son, wraps Him in swaddling cloths, and lays Him in a manger because there is no room in the inn. Joseph names Him Jesus.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "1:25",
+          "note": "Birth and naming of Jesus."
+        },
+        {
+          "book": "Luke",
+          "reference": "2:1-7",
+          "note": "Census, Bethlehem, manger."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "prophecy",
+          "note": "Bethlehem as the Messiah's birthplace; quoted in Matthew 2:6."
+        },
+        {
+          "book": "John",
+          "reference": "7:42",
+          "kind": "commentary",
+          "note": "John records the expectation that the Christ comes from David's line and Bethlehem."
+        },
+        {
+          "book": "John",
+          "reference": "1:14",
+          "kind": "commentary",
+          "note": "Theological statement that the Word became flesh."
+        },
+        {
+          "book": "Acts",
+          "reference": "5:37",
+          "kind": "commentary",
+          "note": "The census under Quirinius that sparked Judas the Galilean's revolt."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke's census notice is historically difficult: Herod the Great was reigning in Matthew 2:1 and Luke 1:5, and Herod died in 4 BC, while Quirinius is securely attested as governing Syria around AD 6, when a census provoked revolt (cf. Acts 5:37). Proposed harmonizations include an earlier registration in Herod's reign with Quirinius holding some earlier military or administrative role, a census begun earlier and completed under Quirinius, or a different reading of Luke's chronology. Some historians conclude Luke is mistaken. The question is disputed; the Gospel accounts agree that Jesus was born in Bethlehem and later raised in Nazareth."
+    },
+    {
+      "id": "live-an-angel-announces-the-savior-s-birth-to-shepherds",
+      "order": 8,
+      "period": "Birth and infancy",
+      "title": "An angel announces the Savior's birth to shepherds",
+      "summary": "In the fields near Bethlehem, shepherds keep night watch. An angel of the Lord appears in the Lord's glory and tells them not to fear: good news of great joy for all people, for today in the city of David a Savior has been born, Christ the Lord. The sign is a baby wrapped in swaddling cloths and lying in a manger. The heavenly host praises God: glory in the highest, and peace on earth among those on whom His favor rests.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:8-14"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "40:9-11",
+          "kind": "echo",
+          "note": "Good news to Zion and shepherd imagery."
+        }
+      ]
+    },
+    {
+      "id": "live-shepherds-find-jesus-and-spread-the-word",
+      "order": 9,
+      "period": "Birth and infancy",
+      "title": "The shepherds find Jesus and spread the word",
+      "summary": "The shepherds hurry to Bethlehem and find Mary, Joseph, and the Baby lying in the manger. They spread what they were told about the Child; hearers are amazed. Mary treasures and ponders these things in her heart. The shepherds return glorifying and praising God for all they heard and saw, just as it had been told them.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:15-20"
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-is-circumcised-and-named-on-the-eighth-day",
+      "order": 10,
+      "period": "Birth and infancy",
+      "title": "Jesus is circumcised and named on the eighth day",
+      "summary": "On the eighth day, according to the law, the Child is circumcised and given the name Jesus, the name the angel had announced before He was conceived.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:21"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "12:3",
+          "kind": "echo",
+          "note": "The law's command to circumcise a son on the eighth day."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-is-presented-in-the-temple-simeon-and-anna-testify",
+      "order": 11,
+      "period": "Birth and infancy",
+      "title": "Jesus is presented in the temple; Simeon and Anna testify",
+      "summary": "After the days of purification, Mary and Joseph bring Jesus to Jerusalem to present Him to the Lord and offer the sacrifice of the poor. Simeon, righteous and waiting for Israel's consolation, takes the Child and blesses God: he has seen salvation, a light for the Gentiles and glory for Israel. He tells Mary the Child is appointed for the rise and fall of many and that a sword will pierce her soul. The prophetess Anna gives thanks and speaks of Him to all awaiting Jerusalem's redemption.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:22-38"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "13:2",
+          "kind": "quotation",
+          "note": "The firstborn male is to be consecrated to the Lord; echoed in Luke 2:23."
+        },
+        {
+          "book": "Leviticus",
+          "reference": "12:3-8",
+          "kind": "echo",
+          "note": "Purification and the poor woman's turtledove offering."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "42:6",
+          "kind": "prophecy",
+          "note": "A light for the nations."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "8:14",
+          "kind": "prophecy",
+          "note": "A sign spoken against and a stone of stumbling."
+        }
+      ]
+    },
+    {
+      "id": "magi",
+      "order": 12,
+      "period": "Birth and infancy",
+      "title": "Magi from the east worship the child and bring gifts",
+      "summary": "After Jesus is born in Bethlehem during Herod's reign, Magi from the east arrive in Jerusalem asking for the One born King of the Jews, having seen His star. Herod is disturbed and learns from the chief priests and scribes that the Christ is to be born in Bethlehem. He secretly sends the Magi to find the Child and report back. The star leads them to the house; they fall down in worship and offer gold, frankincense, and myrrh. Warned in a dream, they return by another route.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:1-12",
+          "note": "The text does not state their number or call them kings."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Micah",
+          "reference": "5:2",
+          "kind": "quotation",
+          "note": "Quoted and expounded in Matthew 2:5-6."
+        },
+        {
+          "book": "Numbers",
+          "reference": "24:17",
+          "kind": "prophecy",
+          "note": "A star will rise from Jacob."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "60:6",
+          "kind": "prophecy",
+          "note": "Gold and frankincense brought by nations."
+        },
+        {
+          "book": "Psalms",
+          "reference": "72:10-11",
+          "kind": "echo",
+          "note": "Kings bring gifts and bow down."
+        }
+      ]
+    },
+    {
+      "id": "flight-egypt",
+      "order": 13,
+      "period": "Birth and infancy",
+      "title": "Joseph flees with Jesus and Mary to Egypt",
+      "summary": "After the Magi leave, an angel of the Lord tells Joseph in a dream to take the Child and His mother to Egypt and stay until further word, because Herod will search for the Child to kill Him. Joseph rises by night and departs. Matthew cites the prophet: 'Out of Egypt I called My Son.'",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:13-15"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Hosea",
+          "reference": "11:1",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 2:15; originally about Israel, applied to Jesus as God's Son."
+        }
+      ]
+    },
+    {
+      "id": "slaughter-innocents",
+      "order": 14,
+      "period": "Birth and infancy",
+      "title": "Herod kills the boys in Bethlehem",
+      "summary": "When Herod sees that the Magi outwitted him, he is enraged and orders all boys in Bethlehem and its vicinity who are two years old and under to be killed, according to the time he learned from the Magi. Matthew cites Jeremiah: a voice in Ramah, Rachel weeping for her children and refusing comfort.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:16-18"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Jeremiah",
+          "reference": "31:15",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 2:18; originally Rachel's lament in the exile, applied to the slaughter."
+        },
+        {
+          "book": "Exodus",
+          "reference": "1:16-22",
+          "kind": "echo",
+          "note": "Pharaoh's earlier attempt to kill Hebrew boys."
+        }
+      ]
+    },
+    {
+      "id": "return-nazareth",
+      "order": 15,
+      "period": "Birth and infancy",
+      "title": "The family returns from Egypt and settles in Nazareth",
+      "summary": "After Herod dies, an angel tells Joseph in Egypt to return to the land of Israel. When Joseph hears that Archelaus reigns in Judea in his father's place, he is afraid; warned in a dream, he withdraws to Galilee and lives in a town called Nazareth. Matthew sees this as fulfillment: 'He will be called a Nazarene.' Luke summarizes that after fulfilling the Law the family returned to Galilee, to their own town Nazareth, where the Child grew and became strong, filled with wisdom, and the grace of God was upon Him.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "2:19-23"
+        },
+        {
+          "book": "Luke",
+          "reference": "2:39-40"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "11:1",
+          "kind": "echo",
+          "note": "Possible wordplay on netzer ('branch'); Matthew names no specific passage, so this is disputed."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew has the family flee to Egypt, remain until Herod's death, and then settle in Nazareth. Luke 2:22-39 has the presentation in the temple followed immediately by a return to Nazareth. A common harmonization is that Luke gives a compressed legal summary and the family's eventual domicile, not an exhaustive itinerary; he omits the Magi, Egypt, and the Bethlehem massacre, while Matthew supplies the intervening events. The sequence would then be birth, shepherds, circumcision, presentation, Magi, flight, massacre, return after Herod's death, and settlement in Nazareth. This is a reasonable but disputed harmonization; some readers see the two accounts as genuinely conflicting. The chronology also depends on the date of Herod's death and the census question."
+    },
+    {
+      "id": "boy-in-temple",
+      "order": 16,
+      "period": "Birth and infancy",
+      "title": "At twelve, Jesus is found in the temple",
+      "summary": "Jesus' parents go yearly to Jerusalem for Passover. When He is twelve, they go up according to custom. After the feast, Jesus remains in Jerusalem without their knowledge. They travel a day, search among relatives, and return. After three days they find Him in the temple courts among the teachers, listening and asking questions; all are astounded at His understanding and answers. Mary asks why; He replies that He must be in His Father's house, which they do not understand. He returns to Nazareth, obedient to them, and grows in wisdom, stature, and favor with God and man.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "2:41-52",
+          "note": "The close of Luke's infancy and childhood account."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "2:26",
+          "kind": "echo",
+          "note": "Samuel's growth in favor with God and men; compare Luke 2:52."
+        }
+      ]
+    }
+  ]
+}

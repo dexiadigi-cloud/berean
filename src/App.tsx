@@ -861,7 +861,7 @@ export default function App() {
                 <div className="harmony-table">
                   <p className="pass-meta">
                     {harmony.scope} · {harmony.translation} · {harmony.generatedBy}
-                    {harmony.corpusTokens ? ` · ~${compact(harmony.corpusTokens)} tokens in context` : ''}
+                    {harmony.corpusTokens ? ` · up to ~${compact(harmony.corpusTokens)} tokens in context` : ''}
                   </p>
                   <div className="harmony-tools">
                     <div className="search-wrap">

@@ -81,11 +81,21 @@ function titleKey(title) {
 }
 
 const byTitle = new Map(current.events.map((event) => [titleKey(event.title), event]))
+const byReference = new Map()
+for (const existing of current.events) {
+  for (const account of existing.accounts ?? []) {
+    byReference.set(`${normalizeBook(account.book).toLowerCase()} ${account.reference}`, existing)
+  }
+}
 const usedIds = new Set(current.events.map((event) => event.id))
 
 const events = rawEvents.map((event, i) => {
   const title = String(event.title ?? `Event ${i + 1}`)
-  const previous = byTitle.get(titleKey(title))
+  const generatedRefs = (event.accounts ?? []).map(
+    (account) => `${normalizeBook(account.book).toLowerCase()} ${account.reference}`,
+  )
+  const previous =
+    byTitle.get(titleKey(title)) ?? generatedRefs.map((ref) => byReference.get(ref)).find(Boolean)
 
   let id = previous?.id
   if (!id) {
@@ -142,6 +152,7 @@ if (result.status !== 0) {
 }
 
 console.log(result.stdout)
+const reused = events.filter((event) => current.events.some((existing) => existing.id === event.id)).length
 console.log(
-  `accepted ${events.length} events for "${period}" · prompt tokens: ${nextLive.corpusTokens ?? 'unknown'}`,
+  `accepted ${events.length} events for "${period}" · ${reused} existing ids reused · prompt tokens: ${nextLive.corpusTokens ?? 'unknown'}`,
 )
