@@ -8,6 +8,7 @@ interface Props {
   providerLabel: string | null
   running: boolean
   phase: 'idle' | 'reading' | 'auditing'
+  progress?: { period: string; index: number; total: number } | null
   streamText?: string
   verification: VerificationReport | null
   auditEnabled: boolean
@@ -29,6 +30,7 @@ export default function RunPanel({
   providerLabel,
   running,
   phase,
+  progress,
   streamText,
   verification,
   auditEnabled,
@@ -60,7 +62,9 @@ export default function RunPanel({
   const statusText = running
     ? phase === 'auditing'
       ? 'Auditing cited passages…'
-      : 'Reading the Gospels in one context…'
+      : progress
+        ? `${progress.period} · ${progress.index} of ${progress.total} · whole canon in one context…`
+        : 'Reading the whole corpus in one context…'
     : verification
       ? verification.ok
         ? `Verified · ${verification.events} events · ${verification.references} citations checked`

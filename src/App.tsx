@@ -46,6 +46,16 @@ const LENSES: { id: LensId; label: string; blurb: string }[] = [
 
 const GOSPELS = ['matthew', 'mark', 'luke', 'john']
 const GOSPEL_NAMES = ['Matthew', 'Mark', 'Luke', 'John']
+const HARMONY_PERIODS = [
+  'Birth and infancy',
+  'Preparation',
+  'Galilean ministry',
+  'Journey to Jerusalem',
+  'Passion week',
+  'Betrayal and trials',
+  'Crucifixion and burial',
+  'Resurrection',
+]
 const GOSPEL_ABBR = ['Mt', 'Mk', 'Lk', 'Jn']
 
 const HARMONY_PROMPT = `You are Berean, a whole-corpus Scripture workbench.
@@ -140,6 +150,7 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [running, setRunning] = useState(false)
   const [streamPreview, setStreamPreview] = useState('')
+  const [progress, setProgress] = useState<{ period: string; index: number; total: number } | null>(null)
   const [checkpoint, setCheckpoint] = useState<HarmonyCheckpoint | null>(() => loadHarmonyCheckpoint())
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
@@ -417,84 +428,105 @@ export default function App() {
     setAuditError(null)
     setPhase('reading')
     setStreamPreview('')
+
+    const corpus = renderCorpus(books)
+    const startingPass: HarmonyPass = checkpoint?.pass ?? {
+      translation: translation?.name ?? '',
+      generatedBy: 'SubQ Savant · subq-savant-1.4',
+      generatedAt: new Date().toISOString().slice(0, 10),
+      scope: 'Harmony',
+      corpusTokens: corpusStats(books).tokens,
+      events: [],
+    }
+    let merged: HarmonyEvent[] = [...startingPass.events]
+
     try {
-      const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
-      const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
-      const corpus = [renderCorpus(gospelBooks), renderCorpus(otherBooks)].filter(Boolean).join('\n\n')
+      const pending = HARMONY_PERIODS.filter((period) => !merged.some((event) => event.period === period))
 
-      const content = await chatComplete({
-        config: provider,
-        messages: [
-          { role: 'system', content: HARMONY_PROMPT },
-          {
-            role: 'user',
-            content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
-          },
-        ],
-        jsonSchema: HARMONY_SCHEMA,
-        signal: controller.signal,
-        onToken: (delta) => setStreamPreview((prev) => (prev + delta).slice(-400)),
-      })
+      for (const [index, period] of pending.entries()) {
+        setProgress({ period, index: index + 1, total: pending.length })
+        setStreamPreview('')
 
-      const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
-      if (!Array.isArray(parsed.events) || parsed.events.length === 0) {
-        throw new Error('The model returned no harmony events.')
+        const content = await chatComplete({
+          config: provider,
+          messages: [
+            {
+              role: 'system',
+              content: `${HARMONY_PROMPT}\n\nScope: return events for this period only: "${period}".`,
+            },
+            {
+              role: 'user',
+              content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
+            },
+          ],
+          jsonSchema: HARMONY_SCHEMA,
+          signal: controller.signal,
+          onToken: (delta) => setStreamPreview((prev) => (prev + delta).slice(-400)),
+        })
+
+        const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
+        if (!Array.isArray(parsed.events) || parsed.events.length === 0) {
+          throw new Error(`The model returned no events for "${period}".`)
+        }
+
+        const periodEvents = [...parsed.events]
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+          .map((event, i) => ({ ...event, period, order: i + 1 }))
+
+        const report = verifyHarmony(periodEvents, books)
+        if (!report.ok) {
+          setVerification(report)
+          throw new Error(
+            `"${period}" failed verification (${report.issues.length} issue${report.issues.length === 1 ? '' : 's'}): ${report.issues[0].message}. Completed periods are kept.`,
+          )
+        }
+
+        merged = [...merged.filter((event) => event.period !== period), ...periodEvents]
+
+        const progressPass: HarmonyPass = {
+          ...startingPass,
+          generatedBy: `live pass · ${provider.label} · ${provider.model}`,
+          generatedAt: new Date().toISOString().slice(0, 10),
+          scope: `Harmony · ${merged.length} events`,
+          corpusTokens: corpusStats(books).tokens,
+          events: merged,
+        }
+        setHarmony(progressPass)
+        setVerification(verifyHarmony(merged, books))
+
+        const saved: HarmonyCheckpoint = {
+          pass: progressPass,
+          savedAt: new Date().toISOString(),
+          label: `live · ${merged.length} events`,
+        }
+        saveHarmonyCheckpoint(saved)
+        setCheckpoint(saved)
       }
 
-      const events = [...parsed.events]
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        .map((event, i) => ({ ...event, order: i + 1 }))
+      setSelectedEvent(merged[0] ?? null)
+      setPeriodFilter('all')
 
-      const report = verifyHarmony(events, books)
-      setVerification(report)
-      if (!report.ok) {
-        setError(
-          `The live pass failed verification (${report.issues.length} issue${report.issues.length === 1 ? '' : 's'}), so the previous pass was kept. See the report under Live workbench.`,
-        )
-        return
-      }
-
-      if (auditEnabled) {
+      if (auditEnabled && merged.length > 0) {
         setPhase('auditing')
         try {
-          const auditReport = await auditHarmony({ provider, events, corpus })
+          const auditReport = await auditHarmony({ provider, events: merged, corpus })
           setAudit(auditReport)
           if (auditReport.mismatch > 0) {
-            setError(
-              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations, so the previous pass was kept. See the audit under Live workbench.`,
+            setAuditError(
+              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations. Review them before relying on this pass.`,
             )
-            return
           }
         } catch (err) {
           setAuditError(errorMessage(err))
         }
       }
-
-      const nextPass: HarmonyPass = {
-        translation: translation?.name ?? '',
-        generatedBy: `live pass · ${provider.label} · ${provider.model}`,
-        generatedAt: new Date().toISOString().slice(0, 10),
-        scope: 'Full harmony pass',
-        corpusTokens: corpusStats(books).tokens,
-        events,
-      }
-      setHarmony(nextPass)
-      setSelectedEvent(events[0] ?? null)
-      setPeriodFilter('all')
-
-      const saved: HarmonyCheckpoint = {
-        pass: nextPass,
-        savedAt: new Date().toISOString(),
-        label: `live · ${provider.model || provider.label}`,
-      }
-      saveHarmonyCheckpoint(saved)
-      setCheckpoint(saved)
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return
       setError(errorMessage(err))
     } finally {
       setRunning(false)
       setPhase('idle')
+      setProgress(null)
     }
   }
 
@@ -823,6 +855,7 @@ export default function App() {
                 providerLabel={provider ? provider.model || provider.label : null}
                 running={running}
                 phase={phase}
+                progress={progress}
                 streamText={streamPreview}
                 verification={verification}
                 auditEnabled={auditEnabled}
