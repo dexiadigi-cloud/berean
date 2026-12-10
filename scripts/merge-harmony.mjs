@@ -63,8 +63,21 @@ if (live?.events?.length) {
 
 events.sort((a, b) => rank(a.period) - rank(b.period) || a.order - b.order)
 
+// The same event can be returned by more than one period pass (e.g. the
+// denial appears under both Betrayal and Passion week). Keep the first.
+const seenTitles = new Set()
+const uniqueEvents = events.filter((event) => {
+  const key = String(event.title ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+  if (seenTitles.has(key)) return false
+  seenTitles.add(key)
+  return true
+})
+
 const crossRefs = JSON.parse(readFileSync(join(PARTS, '_crossrefs.json'), 'utf8'))
-events.forEach((event, i) => {
+uniqueEvents.forEach((event, i) => {
   event.order = i + 1
   delete event._file
   if (crossRefs[event.id]) event.crossRefs = crossRefs[event.id]
@@ -74,10 +87,12 @@ const pass = {
   translation: 'Berean Standard Bible (BSB)',
   generatedBy: live?.generatedBy ?? 'SubQ Savant · subq-savant-1.4',
   generatedAt: '2026-12-09',
-  scope: `Harmony of the four Gospels · ${events.length} events`,
+  scope: `Harmony of the four Gospels · ${uniqueEvents.length} events`,
   corpusTokens: live?.corpusTokens ?? gospelTokens(),
-  events,
+  events: uniqueEvents,
 }
 
 writeFileSync(OUT, JSON.stringify(pass, null, 2) + '\n')
-console.log(`merged ${files.length} parts -> ${events.length} events -> ${OUT}`)
+console.log(
+  `merged ${files.length} parts -> ${uniqueEvents.length} events (${events.length - uniqueEvents.length} duplicates dropped) -> ${OUT}`,
+)

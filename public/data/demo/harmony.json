@@ -2,7 +2,7 @@
   "translation": "Berean Standard Bible (BSB)",
   "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
   "generatedAt": "2026-12-09",
-  "scope": "Harmony of the four Gospels · 222 events",
+  "scope": "Harmony of the four Gospels · 219 events",
   "corpusTokens": 989785,
   "events": [
     {
@@ -608,35 +608,8 @@
       ]
     },
     {
-      "id": "live-mary-visits-elizabeth-and-sings-the-magnificat",
-      "order": 22,
-      "period": "Preparation",
-      "title": "Mary Visits Elizabeth and Sings the Magnificat",
-      "summary": "Mary hurries to the hill country of Judah and greets Elizabeth; at the sound the baby leaps in the womb, and Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries. Mary answers with a hymn praising God's mercy, His reversal of the proud and the humble, His care for the hungry, and His faithfulness to Abraham. She stays about three months and returns home.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:39-56"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "I Samuel",
-          "reference": "2:1-10",
-          "kind": "echo",
-          "note": "Hannah's prayer is the closest model for the Magnificat: the proud brought low, the hungry filled, the barren vindicated."
-        },
-        {
-          "book": "Psalms",
-          "reference": "103:17",
-          "kind": "echo",
-          "note": "The LORD's loving devotion to those who fear Him 'from generation to generation' is echoed in Luke 1:50."
-        }
-      ]
-    },
-    {
       "id": "live-birth-of-john-the-baptist-and-the-benedictus",
-      "order": 23,
+      "order": 22,
       "period": "Preparation",
       "title": "The Birth of John the Baptist and the Benedictus",
       "summary": "Elizabeth bears her son, and on the eighth day Zechariah, still mute, writes on a tablet, 'His name is John.' His mouth is opened and he prophesies: God has visited His people, raised up a horn of salvation in David's house, and remembered His covenant with Abraham. His song also defines John's role as the prophet of the Most High who will go before the Lord to prepare His way, and the chapter closes with the child growing in the wilderness.",
@@ -675,7 +648,7 @@
     },
     {
       "id": "live-joseph-s-dream-and-the-naming-of-jesus",
-      "order": 24,
+      "order": 23,
       "period": "Preparation",
       "title": "Joseph's Dream and the Naming of Jesus",
       "summary": "Mary is found to be with child before the wedding, and Joseph, a righteous man, resolves to divorce her quietly rather than disgrace her. An angel of the Lord appears to him in a dream, telling him the child is from the Holy Spirit, to take Mary as his wife, and to name the child Jesus, 'for He will save His people from their sins.' Joseph obeys, and Matthew reads this as the fulfillment of Isaiah's sign of the virgin who bears Immanuel.",
@@ -702,7 +675,7 @@
     },
     {
       "id": "live-birth-of-jesus-in-bethlehem",
-      "order": 25,
+      "order": 24,
       "period": "Preparation",
       "title": "The Birth of Jesus in Bethlehem",
       "summary": "An imperial decree for registration brings Joseph and Mary to Bethlehem, the city of David, and while they are there Mary gives birth. She wraps the child and lays Him in a manger because there was no room for them in the guest room (Greek katalyma). Matthew also presupposes Bethlehem as the birthplace when he later writes of the magi.",
@@ -730,7 +703,7 @@
     },
     {
       "id": "live-shepherds-and-the-heavenly-host",
-      "order": 26,
+      "order": 25,
       "period": "Preparation",
       "title": "The Shepherds and the Heavenly Host",
       "summary": "An angel announces to shepherds keeping watch near Bethlehem the birth of 'a Savior, who is Christ the Lord,' and a multitude of the heavenly host praises God. The shepherds find Mary, Joseph, and the child lying in the manger, spread the message, and return glorifying God. Mary treasures all these things in her heart.",
@@ -751,7 +724,7 @@
     },
     {
       "id": "live-circumcision-and-naming-of-jesus",
-      "order": 27,
+      "order": 26,
       "period": "Preparation",
       "title": "The Circumcision and Naming of Jesus",
       "summary": "On the eighth day the child is circumcised and named Jesus, the name the angel had given before His conception. The family thus keeps the Law of Moses from the first. Matthew also notes that Joseph named Him Jesus.",
@@ -772,7 +745,7 @@
     },
     {
       "id": "live-presentation-in-the-temple-simeon-and-anna",
-      "order": 28,
+      "order": 27,
       "period": "Preparation",
       "title": "The Presentation in the Temple: Simeon and Anna",
       "summary": "When the days of purification are complete, the parents bring Jesus to Jerusalem with the poor man's offering of doves. Simeon, who has waited for the consolation of Israel, takes Him in his arms, blesses God, calls Him a light for the Gentiles and glory for Israel, and warns Mary that He is a sign spoken against and that a sword will pierce her soul. The prophetess Anna also gives thanks and speaks of Him to all awaiting Jerusalem's redemption.",
@@ -811,7 +784,7 @@
     },
     {
       "id": "live-visit-of-the-magi",
-      "order": 29,
+      "order": 28,
       "period": "Preparation",
       "title": "The Visit of the Magi",
       "summary": "Magi from the east arrive in Jerusalem asking for the child born King of the Jews, since they have seen His star. Herod is disturbed, learns from the scribes that the Christ is to be born in Bethlehem, and sends them to search for the child. Led by the star, they worship Him in a house and offer gold, frankincense, and myrrh, then return by another route, warned in a dream.",
@@ -852,7 +825,7 @@
     },
     {
       "id": "live-flight-to-egypt",
-      "order": 30,
+      "order": 29,
       "period": "Preparation",
       "title": "The Flight to Egypt",
       "summary": "An angel warns Joseph in a dream that Herod will hunt the child, so the family leaves by night for Egypt and stays there until Herod's death. Matthew presents this as the fulfillment of Hosea's word, 'Out of Egypt I called My Son,' reading Jesus as the true Son who recapitulates the history of Israel.",
@@ -873,7 +846,7 @@
     },
     {
       "id": "live-massacre-of-the-innocents",
-      "order": 31,
+      "order": 30,
       "period": "Preparation",
       "title": "The Massacre of the Innocents",
       "summary": "Realizing he has been outwitted by the magi, Herod slaughters all the boys in Bethlehem and its vicinity who are two years old or under. Matthew hears in this the voice of Rachel weeping, drawn from Jeremiah's picture of the exile.",
@@ -894,7 +867,7 @@
     },
     {
       "id": "live-return-from-egypt-to-nazareth",
-      "order": 32,
+      "order": 31,
       "period": "Preparation",
       "title": "The Return from Egypt to Nazareth",
       "summary": "After Herod's death the angel tells Joseph to return to the land of Israel. Hearing that Archelaus rules Judea, he is afraid and, warned in a dream, withdraws to Galilee and settles in Nazareth, which Matthew ties to the title 'Nazarene.' Luke likewise reports the family's return to Nazareth.",
@@ -922,7 +895,7 @@
     },
     {
       "id": "live-hidden-years-at-nazareth",
-      "order": 33,
+      "order": 32,
       "period": "Preparation",
       "title": "The Hidden Years at Nazareth",
       "summary": "Luke summarizes the years in Nazareth: the child grew, became strong, was filled with wisdom, and the grace of God was upon Him.",
@@ -943,7 +916,7 @@
     },
     {
       "id": "live-boy-jesus-at-the-temple-age-twelve",
-      "order": 34,
+      "order": 33,
       "period": "Preparation",
       "title": "The Boy Jesus at the Temple (Age Twelve)",
       "summary": "At twelve Jesus goes up with His parents for the Passover and stays behind in Jerusalem. After three days they find Him in the temple courts listening to and questioning the teachers, who are astounded at His understanding and answers. His reply, 'Did you not know I had to be in My Father's house?', is not understood by them.",
@@ -964,7 +937,7 @@
     },
     {
       "id": "live-growth-in-wisdom-and-favor",
-      "order": 35,
+      "order": 34,
       "period": "Preparation",
       "title": "Growth in Wisdom and Favor",
       "summary": "After the temple episode, Jesus goes down to Nazareth and is obedient to His parents, and His mother treasures these things in her heart. Luke closes the infancy cycle by saying that Jesus grew in wisdom and stature, and in favor with God and man.",
@@ -991,7 +964,7 @@
     },
     {
       "id": "return-galilee",
-      "order": 36,
+      "order": 35,
       "period": "Galilean ministry",
       "title": "Jesus returns to Galilee and preaches",
       "summary": "Jesus withdraws to Galilee, teaches in the synagogues, and proclaims, 'The kingdom of heaven is at hand.'",
@@ -1012,7 +985,7 @@
     },
     {
       "id": "nazareth-rejection",
-      "order": 37,
+      "order": 36,
       "period": "Galilean ministry",
       "title": "Rejected at Nazareth",
       "summary": "Jesus reads Isaiah in the synagogue, claims the prophecy for himself, and is driven out; he passes through the crowd.",
@@ -1037,7 +1010,7 @@
     },
     {
       "id": "call-first-disciples",
-      "order": 38,
+      "order": 37,
       "period": "Galilean ministry",
       "title": "The call of Simon, Andrew, James and John",
       "summary": "By the Sea of Galilee Jesus calls the fishermen, who leave their nets and follow him.",
@@ -1059,7 +1032,7 @@
     },
     {
       "id": "capernaum-demoniac",
-      "order": 39,
+      "order": 38,
       "period": "Galilean ministry",
       "title": "The demoniac in the Capernaum synagogue",
       "summary": "Jesus casts out an unclean spirit, and the crowd marvels at his authority over unclean spirits.",
@@ -1076,7 +1049,7 @@
     },
     {
       "id": "peters-mother-in-law",
-      "order": 40,
+      "order": 39,
       "period": "Galilean ministry",
       "title": "Healing Peter's mother-in-law",
       "summary": "Jesus heals her fever, and at evening he heals many sick and casts out many demons.",
@@ -1097,7 +1070,7 @@
     },
     {
       "id": "galilee-tour",
-      "order": 41,
+      "order": 40,
       "period": "Galilean ministry",
       "title": "The preaching tour of Galilee",
       "summary": "Jesus rises early to pray and then preaches in the synagogues of Galilee, healing the sick, as great crowds follow him.",
@@ -1118,7 +1091,7 @@
     },
     {
       "id": "cleansing-leper",
-      "order": 42,
+      "order": 41,
       "period": "Galilean ministry",
       "title": "The cleansing of a leper",
       "summary": "Jesus touches a leper and makes him clean; the man spreads the news, and Jesus withdraws to lonely places.",
@@ -1139,7 +1112,7 @@
     },
     {
       "id": "healing-paralytic",
-      "order": 43,
+      "order": 42,
       "period": "Galilean ministry",
       "title": "The paralytic lowered through the roof",
       "summary": "Jesus forgives the paralytic's sins, answers the scribes' charge of blasphemy, and heals him before them all.",
@@ -1160,7 +1133,7 @@
     },
     {
       "id": "call-matthew",
-      "order": 44,
+      "order": 43,
       "period": "Galilean ministry",
       "title": "The call of Matthew",
       "summary": "Jesus calls the tax collector Levi/Matthew, dines with sinners, and says, 'I desire mercy, and not sacrifice.'",
@@ -1181,7 +1154,7 @@
     },
     {
       "id": "question-fasting",
-      "order": 45,
+      "order": 44,
       "period": "Galilean ministry",
       "title": "The question about fasting",
       "summary": "Jesus explains that the bridegroom is present, and tells the parables of the old garment and the old wineskins.",
@@ -1202,7 +1175,7 @@
     },
     {
       "id": "sabbath-grain",
-      "order": 46,
+      "order": 45,
       "period": "Galilean ministry",
       "title": "Plucking grain on the Sabbath",
       "summary": "Jesus defends his disciples by the example of David and declares, 'The Son of Man is lord of the Sabbath.'",
@@ -1223,7 +1196,7 @@
     },
     {
       "id": "withered-hand",
-      "order": 47,
+      "order": 46,
       "period": "Galilean ministry",
       "title": "The man with a withered hand",
       "summary": "On the Sabbath Jesus heals the man's hand, and the Pharisees leave to plot against him.",
@@ -1244,7 +1217,7 @@
     },
     {
       "id": "choosing-twelve",
-      "order": 48,
+      "order": 47,
       "period": "Galilean ministry",
       "title": "The choosing of the Twelve",
       "summary": "After a night of prayer Jesus appoints twelve apostles to be with him and to be sent out.",
@@ -1265,7 +1238,7 @@
     },
     {
       "id": "sermon-mount",
-      "order": 49,
+      "order": 48,
       "period": "Galilean ministry",
       "title": "The Sermon on the Mount",
       "summary": "Jesus teaches the Beatitudes, the Lord's Prayer, and the righteousness of the kingdom, closing with the houses built on rock and sand.",
@@ -1305,7 +1278,7 @@
     },
     {
       "id": "centurion-servant",
-      "order": 50,
+      "order": 49,
       "period": "Galilean ministry",
       "title": "Healing the centurion's servant",
       "summary": "A Roman centurion asks for his servant to be healed; Jesus marvels at his faith, and the servant is healed at a distance.",
@@ -1322,7 +1295,7 @@
     },
     {
       "id": "widows-son-nain",
-      "order": 51,
+      "order": 50,
       "period": "Galilean ministry",
       "title": "Raising the widow's son at Nain",
       "summary": "Jesus raises the only son of a widow, and the crowd declares that a great prophet has arisen.",
@@ -1343,7 +1316,7 @@
     },
     {
       "id": "johns-question",
-      "order": 52,
+      "order": 51,
       "period": "Galilean ministry",
       "title": "John's question from prison",
       "summary": "John sends disciples to ask, 'Are you the one who is to come?'; Jesus answers by his works and praises John.",
@@ -1374,7 +1347,7 @@
     },
     {
       "id": "sinful-woman-anoints",
-      "order": 53,
+      "order": 52,
       "period": "Galilean ministry",
       "title": "The sinful woman anoints Jesus",
       "summary": "A woman washes his feet with tears, and Jesus tells Simon that the one forgiven much loves much.",
@@ -1387,7 +1360,7 @@
     },
     {
       "id": "parable-sower",
-      "order": 54,
+      "order": 53,
       "period": "Galilean ministry",
       "title": "The parable of the sower",
       "summary": "The seed falls on four soils, and Jesus explains that the good soil is the one who hears the word and bears fruit.",
@@ -1416,7 +1389,7 @@
     },
     {
       "id": "stilling-storm",
-      "order": 55,
+      "order": 54,
       "period": "Galilean ministry",
       "title": "Stilling the storm",
       "summary": "Jesus rebukes the wind and sea, and the disciples ask, 'Who then is this, that even the wind and the sea obey him?'",
@@ -1451,7 +1424,7 @@
     },
     {
       "id": "gerasene-demoniac",
-      "order": 56,
+      "order": 55,
       "period": "Galilean ministry",
       "title": "The Gerasene demoniac",
       "summary": "Jesus frees a man possessed by many demons; the man is sent home to tell what the Lord has done for him.",
@@ -1473,7 +1446,7 @@
     },
     {
       "id": "jairus-bleeding-woman",
-      "order": 57,
+      "order": 56,
       "period": "Galilean ministry",
       "title": "Jairus' daughter and the bleeding woman",
       "summary": "A woman is healed by touching his garment, and the daughter of Jairus is raised: 'Talitha koum.'",
@@ -1494,7 +1467,7 @@
     },
     {
       "id": "death-john-baptist",
-      "order": 58,
+      "order": 57,
       "period": "Galilean ministry",
       "title": "The death of John the Baptist",
       "summary": "Herod has John beheaded at a banquet, and John's disciples bury him and tell Jesus.",
@@ -1515,7 +1488,7 @@
     },
     {
       "id": "feeding-five-thousand",
-      "order": 59,
+      "order": 58,
       "period": "Galilean ministry",
       "title": "The feeding of the five thousand",
       "summary": "Jesus takes five loaves and two fish, blesses them, and feeds a crowd of five thousand men besides women and children, with twelve baskets left over.",
@@ -1560,7 +1533,7 @@
     },
     {
       "id": "walking-water",
-      "order": 60,
+      "order": 59,
       "period": "Galilean ministry",
       "title": "Walking on the water",
       "summary": "Jesus comes to the disciples on the sea, Peter walks toward him, and the wind calms when Jesus enters the boat.",
@@ -1596,7 +1569,7 @@
     },
     {
       "id": "bread-of-life",
-      "order": 61,
+      "order": 60,
       "period": "Galilean ministry",
       "title": "The bread of life discourse",
       "summary": "In Capernaum Jesus says, 'I am the bread of life,' and many disciples turn back when he speaks of eating his flesh and drinking his blood.",
@@ -1629,7 +1602,7 @@
     },
     {
       "id": "syrophoenician-woman",
-      "order": 62,
+      "order": 61,
       "period": "Galilean ministry",
       "title": "The Syrophoenician woman",
       "summary": "A Gentile woman asks for her daughter's healing; Jesus commends her faith, and the demon leaves.",
@@ -1660,7 +1633,7 @@
     },
     {
       "id": "feeding-four-thousand",
-      "order": 63,
+      "order": 62,
       "period": "Galilean ministry",
       "title": "The feeding of the four thousand",
       "summary": "Jesus feeds four thousand with seven loaves and a few fish, and seven baskets are left over.",
@@ -1677,7 +1650,7 @@
     },
     {
       "id": "peters-confession",
-      "order": 64,
+      "order": 63,
       "period": "Galilean ministry",
       "title": "Peter's confession",
       "summary": "At Caesarea Philippi Peter confesses, 'You are the Christ, the Son of the living God,' and Jesus blesses him.",
@@ -1718,7 +1691,7 @@
     },
     {
       "id": "first-prediction",
-      "order": 65,
+      "order": 64,
       "period": "Galilean ministry",
       "title": "The first prediction of the passion",
       "summary": "Jesus foretells his death and resurrection, rebukes Peter, and calls the crowd to take up their cross and follow him.",
@@ -1739,7 +1712,7 @@
     },
     {
       "id": "transfiguration",
-      "order": 66,
+      "order": 65,
       "period": "Galilean ministry",
       "title": "The Transfiguration",
       "summary": "Jesus is transfigured before Peter, James and John; Moses and Elijah appear, and the Father says, 'This is my beloved Son.'",
@@ -1780,7 +1753,7 @@
     },
     {
       "id": "epileptic-boy",
-      "order": 67,
+      "order": 66,
       "period": "Galilean ministry",
       "title": "The healing of the epileptic boy",
       "summary": "The disciples cannot heal the boy; Jesus does, and tells them that this kind comes out only by prayer and fasting.",
@@ -1801,7 +1774,7 @@
     },
     {
       "id": "second-prediction",
-      "order": 68,
+      "order": 67,
       "period": "Galilean ministry",
       "title": "The second prediction of the passion",
       "summary": "Jesus again foretells his death and resurrection, and the disciples are afraid to ask him.",
@@ -1822,7 +1795,7 @@
     },
     {
       "id": "samaritans-reject",
-      "order": 69,
+      "order": 68,
       "period": "Journey to Jerusalem",
       "title": "Jesus sets His face toward Jerusalem; a Samaritan village refuses Him",
       "summary": "As the time for His ascension approached, Jesus resolutely turned toward Jerusalem and sent messengers ahead. Samaritans in a village refused to receive Him because He was heading to Jerusalem, and James and John wanted fire called down, but Jesus rebuked them and moved on.",
@@ -1835,7 +1808,7 @@
     },
     {
       "id": "live-three-would-be-followers-and-the-cost-of-following",
-      "order": 70,
+      "order": 69,
       "period": "Journey to Jerusalem",
       "title": "Three would-be followers and the cost of following",
       "summary": "On the road, Jesus answers three men: the Son of Man has nowhere to lay His head; the dead must bury their dead; and no one who puts his hand to the plow and looks back is fit for the kingdom of God.",
@@ -1855,7 +1828,7 @@
     },
     {
       "id": "live-jesus-departs-galilee-for-judea-beyond-the-jordan",
-      "order": 71,
+      "order": 70,
       "period": "Journey to Jerusalem",
       "title": "Jesus departs Galilee for Judea beyond the Jordan",
       "summary": "Having finished these discourses, Jesus left Galilee and came into the region of Judea beyond the Jordan, where large crowds followed Him and He healed and taught them, as was His custom.",
@@ -1873,7 +1846,7 @@
     },
     {
       "id": "live-jesus-brothers-urge-him-to-go-up-to-the-feast-of-tabernacles",
-      "order": 72,
+      "order": 71,
       "period": "Journey to Jerusalem",
       "title": "Jesus' brothers urge Him to go up to the Feast of Tabernacles",
       "summary": "Jesus stayed in Galilee because the Jews in Judea were seeking to kill Him. His unbelieving brothers urged Him to show Himself publicly at the approaching Feast of Tabernacles; He declined their timing, saying His time had not yet come, and remained behind.",
@@ -1888,7 +1861,7 @@
     },
     {
       "id": "live-jesus-goes-secretly-to-the-feast-and-teaches-in-the-temple",
-      "order": 73,
+      "order": 72,
       "period": "Journey to Jerusalem",
       "title": "Jesus goes secretly to the feast and teaches in the temple",
       "summary": "After His brothers left, Jesus went up privately. Halfway through the feast He began teaching in the temple courts, and the crowds marveled that He had not been trained in the schools. He answered that His teaching came from the One who sent Him, and He exposed the intent to kill Him.",
@@ -1909,7 +1882,7 @@
     },
     {
       "id": "live-debate-over-jesus-origin-officers-sent-to-arrest-him-return-empty-handed",
-      "order": 74,
+      "order": 73,
       "period": "Journey to Jerusalem",
       "title": "Debate over Jesus' origin; officers sent to arrest Him return empty-handed",
       "summary": "The crowds were divided over whether Jesus could be the Christ, since some held that the Messiah's origin would be unknown. The Pharisees sent temple officers to arrest Him, but they returned saying, 'Never has anyone spoken like this man!' Nicodemus urged that the law hear Him first, and the assembly dispersed.",
@@ -1922,7 +1895,7 @@
     },
     {
       "id": "live-woman-caught-in-adultery",
-      "order": 75,
+      "order": 74,
       "period": "Journey to Jerusalem",
       "title": "The woman caught in adultery",
       "summary": "Scribes and Pharisees brought a woman taken in adultery before Jesus to test Him. He wrote on the ground and said, 'Let him who is without sin among you be the first to cast a stone at her'; her accusers left one by one, and He told her He did not condemn her, but to sin no more.",
@@ -1937,7 +1910,7 @@
     },
     {
       "id": "live-i-am-the-light-of-the-world-and-the-dispute-at-the-treasury",
-      "order": 76,
+      "order": 75,
       "period": "Journey to Jerusalem",
       "title": "'I am the light of the world' and the dispute at the treasury",
       "summary": "Jesus declared Himself the light of the world and answered the charge that His testimony was invalid. He debated His origin and His Father with the Pharisees, spoke of raising up the Son of Man, of freedom from sin, and of Abraham's descendants, climaxing with 'before Abraham was born, I am' - at which they picked up stones, and He was hidden and went out.",
@@ -1958,7 +1931,7 @@
     },
     {
       "id": "man-born-blind",
-      "order": 77,
+      "order": 76,
       "period": "Journey to Jerusalem",
       "title": "Healing of the man born blind at the Pool of Siloam",
       "summary": "Jesus made mud and anointed a man blind from birth, sending him to wash in the Pool of Siloam. The healed man testified before the Pharisees; since it was a Sabbath, they were divided. His parents feared excommunication, and the man was thrown out for confessing Jesus, whom he then worshiped.",
@@ -1985,7 +1958,7 @@
     },
     {
       "id": "good-shepherd",
-      "order": 78,
+      "order": 77,
       "period": "Journey to Jerusalem",
       "title": "Discourse on the Good Shepherd",
       "summary": "Having received the formerly blind man, Jesus presented Himself as the gate and the good shepherd who calls his sheep by name and lays down His life for them. He spoke of other sheep not of this fold, of one flock and one shepherd, and of His authority to lay down His life and take it up again. The hearers were again divided.",
@@ -2018,7 +1991,7 @@
     },
     {
       "id": "live-feast-of-dedication-i-and-the-father-are-one-withdrawal-across-the-jordan",
-      "order": 79,
+      "order": 78,
       "period": "Journey to Jerusalem",
       "title": "Feast of Dedication: 'I and the Father are one'; withdrawal across the Jordan",
       "summary": "In winter at the Feast of Dedication, Jesus walked in Solomon's Colonnade and was pressed to say plainly whether He was the Christ. He answered with His works and declared 'I and the Father are one,' and they tried to stone and seize Him. He escaped and returned to the place beyond the Jordan where John had baptized, where many believed.",
@@ -2039,7 +2012,7 @@
     },
     {
       "id": "seventy-sent",
-      "order": 80,
+      "order": 79,
       "period": "Journey to Jerusalem",
       "title": "The sending of the seventy-two and the thanksgiving to the Father",
       "summary": "The Lord appointed seventy-two others and sent them two by two ahead of Him, warning that He sends them as lambs among wolves. They returned with joy that demons submitted to them; He warned them to rejoice rather than in their written names in heaven, and He praised the Father for revealing these things to little children. He also pronounced woes on Chorazin, Bethsaida, and Capernaum.",
@@ -2057,7 +2030,7 @@
     },
     {
       "id": "good-samaritan",
-      "order": 81,
+      "order": 80,
       "period": "Journey to Jerusalem",
       "title": "Parable of the Good Samaritan",
       "summary": "An expert in the law tested Jesus about inheriting eternal life; after the man cited love of God and neighbor, he asked, 'Who is my neighbor?' Jesus told of a man beaten by robbers and passed by a priest and a Levite, but tended by a Samaritan. The teacher was told to go and do likewise.",
@@ -2084,7 +2057,7 @@
     },
     {
       "id": "martha-mary",
-      "order": 82,
+      "order": 81,
       "period": "Journey to Jerusalem",
       "title": "Martha receives Jesus; Mary chooses the good portion",
       "summary": "In a village Martha welcomed Jesus. While Mary sat at His feet listening, Martha was distracted with serving and complained; Jesus replied that Mary had chosen the good portion, which would not be taken from her.",
@@ -2105,7 +2078,7 @@
     },
     {
       "id": "teaching-prayer",
-      "order": 83,
+      "order": 82,
       "period": "Journey to Jerusalem",
       "title": "Teaching on prayer",
       "summary": "One of His disciples asked Jesus to teach them to pray, and He gave them the pattern prayer to the Father. He then told the parable of the persistent friend and promised that everyone who asks receives, that the Father gives the Holy Spirit to those who ask Him.",
@@ -2130,7 +2103,7 @@
     },
     {
       "id": "live-controversy-over-casting-out-demons-by-beelzebul",
-      "order": 84,
+      "order": 83,
       "period": "Journey to Jerusalem",
       "title": "Controversy over casting out demons by Beelzebul",
       "summary": "After Jesus cast out a mute demon, some said He did it by Beelzebul; others demanded a sign. He showed that a divided kingdom cannot stand, spoke of binding the strong man, warned of the unforgivable blasphemy against the Holy Spirit, and declared that those who hear God's word and keep it are blessed.",
@@ -2153,7 +2126,7 @@
     },
     {
       "id": "live-demand-for-a-sign-the-sign-of-jonah",
-      "order": 85,
+      "order": 84,
       "period": "Journey to Jerusalem",
       "title": "The demand for a sign; the sign of Jonah",
       "summary": "When others demanded a sign from heaven, Jesus said no sign would be given to that wicked generation except the sign of Jonah, for as Jonah was a sign to the Ninevites so would the Son of Man be. He added that the Queen of the South and the men of Nineveh would condemn this generation, for One greater than Solomon and Jonah was here.",
@@ -2180,7 +2153,7 @@
     },
     {
       "id": "woes-pharisees",
-      "order": 86,
+      "order": 85,
       "period": "Journey to Jerusalem",
       "title": "Woes against the Pharisees and experts in the law",
       "summary": "Dining at a Pharisee's house, Jesus was not ceremonially washed, and He charged the Pharisees with cleaning the outside while the inside was full of greed, with tithing herbs while neglecting justice and love, and with loving the chief seats. He also condemned the lawyers for loading burdens on men and for building tombs of the prophets their fathers killed.",
@@ -2201,7 +2174,7 @@
     },
     {
       "id": "live-beware-the-leaven-of-the-pharisees-fear-god-not-men",
-      "order": 87,
+      "order": 86,
       "period": "Journey to Jerusalem",
       "title": "Beware the leaven of the Pharisees; fear God, not men",
       "summary": "As a vast crowd gathered, Jesus warned His disciples of the leaven of the Pharisees, which is hypocrisy, saying nothing hidden would remain undisclosed. He told them to fear the One who can cast into hell, promised that the Father remembers even the sparrows, and said the Holy Spirit would speak for them when they were brought before rulers.",
@@ -2219,7 +2192,7 @@
     },
     {
       "id": "live-parable-of-the-rich-fool",
-      "order": 88,
+      "order": 87,
       "period": "Journey to Jerusalem",
       "title": "Parable of the rich fool",
       "summary": "Asked to arbitrate an inheritance, Jesus warned against greed and told of a rich man who planned larger barns for a life of ease, only to hear, 'You fool! This very night your life will be required of you.' So it is with anyone who stores up treasure for himself but is not rich toward God.",
@@ -2232,7 +2205,7 @@
     },
     {
       "id": "live-do-not-worry-seek-the-kingdom-treasure-in-heaven",
-      "order": 89,
+      "order": 88,
       "period": "Journey to Jerusalem",
       "title": "Do not worry; seek the kingdom; treasure in heaven",
       "summary": "Jesus told His disciples not to worry about food, drink, or clothing, pointing to the ravens and lilies, and said the Father knows their needs. He urged them to seek His kingdom, to sell possessions and give to the poor, and to store treasure that does not fail, for where their treasure is, their heart will be also.",
@@ -2250,7 +2223,7 @@
     },
     {
       "id": "live-be-ready-watchful-servants-and-the-faithful-steward",
-      "order": 90,
+      "order": 89,
       "period": "Journey to Jerusalem",
       "title": "Be ready: watchful servants and the faithful steward",
       "summary": "Jesus exhorted the disciples to be dressed for service with lamps burning, waiting for their master's return from the wedding banquet, for the Son of Man will come at an unexpected hour. Peter asked whether the parable was for them, and Jesus described the faithful and wise manager and the servant who abused his time and was punished in proportion to what he knew.",
@@ -2268,7 +2241,7 @@
     },
     {
       "id": "live-fire-and-division-discerning-the-times",
-      "order": 91,
+      "order": 90,
       "period": "Journey to Jerusalem",
       "title": "Fire and division; discerning the times",
       "summary": "Jesus said He came to bring fire on the earth and had a baptism to undergo, and that families would be divided (father against son, mother against daughter). He rebuked the crowds for reading the sky but not the present time, and urged them to reconcile with their adversary on the way to the magistrate.",
@@ -2294,7 +2267,7 @@
     },
     {
       "id": "live-repent-or-perish-parable-of-the-barren-fig-tree",
-      "order": 92,
+      "order": 91,
       "period": "Journey to Jerusalem",
       "title": "Repent or perish; parable of the barren fig tree",
       "summary": "When told of Galileans killed by Pilate and of the eighteen crushed by the tower of Siloam, Jesus denied that the victims were worse sinners, but said all must repent. He then told of a fig tree three years without fruit that the vinedresser spared for one more year of digging and fertilizing.",
@@ -2307,7 +2280,7 @@
     },
     {
       "id": "crippled-woman",
-      "order": 93,
+      "order": 92,
       "period": "Journey to Jerusalem",
       "title": "Healing of the crippled woman on the Sabbath",
       "summary": "In a synagogue on the Sabbath, Jesus saw a woman bent double by a spirit for eighteen years. He laid hands on her and she straightened, and the synagogue leader objected; Jesus called him a hypocrite, noting they untie ox and donkey on the Sabbath, and asked whether this daughter of Abraham should not be released. All His adversaries were humiliated.",
@@ -2320,7 +2293,7 @@
     },
     {
       "id": "live-parables-of-the-mustard-seed-and-the-leaven",
-      "order": 94,
+      "order": 93,
       "period": "Journey to Jerusalem",
       "title": "Parables of the mustard seed and the leaven",
       "summary": "Jesus compared the kingdom of God to a mustard seed that becomes a tree where birds nest, and to leaven mixed into measures of flour until all was leavened.",
@@ -2343,7 +2316,7 @@
     },
     {
       "id": "live-narrow-door",
-      "order": 95,
+      "order": 94,
       "period": "Journey to Jerusalem",
       "title": "The narrow door",
       "summary": "When asked whether only a few would be saved, Jesus urged the hearers to strive to enter through the narrow door, for many would knock after the master shut it, claiming they ate and drank with Him, but He would say He did not know where they came from. People would come from east and west and north and south, and the last would be first.",
@@ -2364,7 +2337,7 @@
     },
     {
       "id": "live-herod-the-fox-lament-over-jerusalem",
-      "order": 96,
+      "order": 95,
       "period": "Journey to Jerusalem",
       "title": "Herod the fox; lament over Jerusalem",
       "summary": "Pharisees warned Jesus that Herod wanted to kill Him; He called Herod 'that fox' and said He would continue casting out demons and healing today and tomorrow, and on the third day reach His goal, for a prophet cannot perish outside Jerusalem. He lamented Jerusalem's unwillingness and said they would not see Him until they blessed the one who comes in the name of the Lord.",
@@ -2384,7 +2357,7 @@
     },
     {
       "id": "live-healing-on-the-sabbath-at-a-pharisee-s-table-parables-of-the-honored-seat-and-the-great-banquet",
-      "order": 97,
+      "order": 96,
       "period": "Journey to Jerusalem",
       "title": "Healing on the Sabbath at a Pharisee's table; parables of the honored seat and the great banquet",
       "summary": "Invited to a leading Pharisee's house on the Sabbath, Jesus healed a man with dropsy, arguing that they would rescue a son or ox from a pit on the Sabbath. He taught the guests to take the lowest seat, told the host to invite the poor who cannot repay, and answered a guest's blessing with the parable of the great banquet whose invited guests made excuses, so the poor and the outcast were brought in.",
@@ -2402,7 +2375,7 @@
     },
     {
       "id": "live-counting-the-cost-of-discipleship",
-      "order": 98,
+      "order": 97,
       "period": "Journey to Jerusalem",
       "title": "Counting the cost of discipleship",
       "summary": "As large crowds traveled with Him, Jesus said no one can be His disciple who does not hate father, mother, wife, children, brothers, sisters, and even his own life, or who does not carry his cross. He illustrated with a builder counting cost and a king considering terms of war, and warned that salt without savor is thrown out.",
@@ -2415,7 +2388,7 @@
     },
     {
       "id": "live-parables-of-the-lost-sheep-lost-coin-and-prodigal-son",
-      "order": 99,
+      "order": 98,
       "period": "Journey to Jerusalem",
       "title": "Parables of the lost sheep, lost coin, and prodigal son",
       "summary": "When tax collectors and sinners drew near and Pharisees grumbled that He eats with them, Jesus told of a shepherd seeking one lost sheep, a woman sweeping for one lost coin, and a father who ran to welcome his returning son and rebuked the resentful older brother.",
@@ -2433,7 +2406,7 @@
     },
     {
       "id": "live-parable-of-the-unjust-steward-the-rich-man-and-lazarus",
-      "order": 100,
+      "order": 99,
       "period": "Journey to Jerusalem",
       "title": "Parable of the unjust steward; the rich man and Lazarus",
       "summary": "Jesus told His disciples of a manager who, facing dismissal, reduced his master's debtors' bills to secure a welcome, and the master praised his shrewdness; Jesus drew lessons about faithfulness in little things and the impossibility of serving God and money. Pharisees scoffed at this, and He told of the rich man in torment and Lazarus at Abraham's side, ending with 'if they do not listen to Moses and the prophets, they will not be persuaded even if someone rises from the dead.'",
@@ -2454,7 +2427,7 @@
     },
     {
       "id": "live-forgiveness-faith-like-a-mustard-seed-unworthy-servants",
-      "order": 101,
+      "order": 100,
       "period": "Journey to Jerusalem",
       "title": "Forgiveness, faith like a mustard seed, unworthy servants",
       "summary": "Jesus warned His disciples against causing little ones to stumble and commanded them to rebuke and forgive a repenting brother seven times a day. When they asked for increased faith, He said faith the size of a mustard seed could uproot a mulberry tree, and He taught that servants who had done their duty should call themselves unworthy, having only done what was required.",
@@ -2477,7 +2450,7 @@
     },
     {
       "id": "live-cleansing-of-ten-lepers",
-      "order": 102,
+      "order": 101,
       "period": "Journey to Jerusalem",
       "title": "Cleansing of ten lepers",
       "summary": "On His way to Jerusalem between Samaria and Galilee, Jesus met ten lepers who cried out for mercy. He told them to show themselves to the priests, and as they went they were cleansed. Only one, a Samaritan, returned to give thanks, and Jesus told him his faith had made him well.",
@@ -2498,7 +2471,7 @@
     },
     {
       "id": "live-coming-of-the-kingdom-and-the-day-of-the-son-of-man",
-      "order": 103,
+      "order": 102,
       "period": "Journey to Jerusalem",
       "title": "The coming of the kingdom and the day of the Son of Man",
       "summary": "Asked by the Pharisees when the kingdom would come, Jesus replied that it does not come with observable signs and is in their midst. To His disciples He spoke of the days when they would long to see one day of the Son of Man, warning against following those who say 'Here He is,' for His day would be like lightning, and it would find people unprepared as in the days of Noah and Lot: one taken, one left.",
@@ -2521,7 +2494,7 @@
     },
     {
       "id": "live-parables-of-the-persistent-widow-and-the-pharisee-and-the-tax-collector",
-      "order": 104,
+      "order": 103,
       "period": "Journey to Jerusalem",
       "title": "Parables of the persistent widow and the Pharisee and the tax collector",
       "summary": "Jesus told of a widow who kept appealing to an unjust judge until he granted justice, to teach praying without losing heart and that God will bring justice for His elect. He then told of a Pharisee boasting of fasting and tithing and a tax collector beating his breast and asking for mercy; the tax collector went home justified, for the humble will be exalted.",
@@ -2534,7 +2507,7 @@
     },
     {
       "id": "live-little-children-brought-to-jesus",
-      "order": 105,
+      "order": 104,
       "period": "Journey to Jerusalem",
       "title": "Little children brought to Jesus",
       "summary": "People brought little children for Jesus to touch, and the disciples rebuked them. Jesus said, 'Let the little children come to Me, and do not hinder them, for the kingdom of heaven belongs to such as these,' and He took them in His arms and blessed them.",
@@ -2557,7 +2530,7 @@
     },
     {
       "id": "rich-young-ruler",
-      "order": 106,
+      "order": 105,
       "period": "Journey to Jerusalem",
       "title": "The rich young ruler",
       "summary": "A ruler asked what he must do to inherit eternal life; Jesus pointed him to the commandments and, hearing that he had kept them, told him to sell all, give to the poor, and follow Him. He went away sorrowful, for he was very rich. Jesus warned how hard it is for the rich to enter the kingdom, like a camel through a needle's eye, but said all things are possible with God. He then promised that those who left everything for Him would receive much more and eternal life.",
@@ -2594,7 +2567,7 @@
     },
     {
       "id": "live-parable-of-the-laborers-in-the-vineyard",
-      "order": 107,
+      "order": 106,
       "period": "Journey to Jerusalem",
       "title": "Parable of the laborers in the vineyard",
       "summary": "The kingdom of heaven is like a landowner who hired workers at dawn, the third, sixth, ninth, and eleventh hours and paid all a denarius, so the first-hired grumbled. He answered that he was not unfair, but generous, 'So the last will be first, and the first will be last.'",
@@ -2607,7 +2580,7 @@
     },
     {
       "id": "third-prediction",
-      "order": 108,
+      "order": 107,
       "period": "Journey to Jerusalem",
       "title": "Third prediction of the passion",
       "summary": "Going up the road to Jerusalem, with the disciples amazed and those following afraid, Jesus took the Twelve aside and said the Son of Man would be delivered to the chief priests and scribes, condemned, handed to the Gentiles to be mocked, flogged, and killed, and on the third day rise. The disciples did not understand.",
@@ -2636,7 +2609,7 @@
     },
     {
       "id": "request-james-john",
-      "order": 109,
+      "order": 108,
       "period": "Journey to Jerusalem",
       "title": "The request of James and John (and their mother) for places of honor",
       "summary": "The mother of the sons of Zebedee, with James and John, asked that her sons sit at Jesus' right and left in His kingdom. He answered that they would drink His cup, but such seats belong to whom the Father prepares. The other ten were indignant, and Jesus taught that greatness means serving, as the Son of Man came to serve and give His life as a ransom for many.",
@@ -2663,7 +2636,7 @@
     },
     {
       "id": "blind-bartimaeus",
-      "order": 110,
+      "order": 109,
       "period": "Journey to Jerusalem",
       "title": "Blind men healed near Jericho",
       "summary": "Near Jericho, blind beggars cried out, 'Son of David, have mercy on us!' Despite the crowd's rebuke, they persisted. Jesus stopped, asked what they wanted, touched their eyes, and they received sight and followed Him.",
@@ -2703,7 +2676,7 @@
     },
     {
       "id": "zacchaeus",
-      "order": 111,
+      "order": 110,
       "period": "Journey to Jerusalem",
       "title": "Zacchaeus the tax collector",
       "summary": "Jesus entered Jericho and saw Zacchaeus, a wealthy chief tax collector, in a sycamore tree. He stayed at his house, and Zacchaeus pledged to give half his goods to the poor and repay fourfold what he had cheated. Jesus declared salvation had come to that house, 'For the Son of Man came to seek and to save the lost.'",
@@ -2730,7 +2703,7 @@
     },
     {
       "id": "live-parable-of-the-ten-minas",
-      "order": 112,
+      "order": 111,
       "period": "Journey to Jerusalem",
       "title": "Parable of the ten minas",
       "summary": "Because they were near Jerusalem and expected the kingdom at once, Jesus told of a nobleman who went to a distant country to receive kingship, gave ten servants one mina each, and was opposed by his subjects. On return he rewarded those who traded faithfully, took the mina from the servant who hid it, and had the hostile subjects slain.",
@@ -2751,7 +2724,7 @@
     },
     {
       "id": "raising-lazarus",
-      "order": 113,
+      "order": 112,
       "period": "Journey to Jerusalem",
       "title": "The raising of Lazarus",
       "summary": "Lazarus of Bethany, brother of Martha and Mary, fell sick and died; Jesus waited two days, then went, though the Jews had sought to stone Him. He told Martha that He is the resurrection and the life, wept at the tomb, and called Lazarus out after four days. Many believed, but others went to the Pharisees.",
@@ -2786,7 +2759,7 @@
     },
     {
       "id": "live-sanhedrin-plots-to-kill-jesus-he-withdraws-to-ephraim",
-      "order": 114,
+      "order": 113,
       "period": "Journey to Jerusalem",
       "title": "The Sanhedrin plots to kill Jesus; He withdraws to Ephraim",
       "summary": "After the raising of Lazarus many believed, but some told the Pharisees. The Sanhedrin met: Caiaphas, high priest that year, declared it better that one man die for the people than the whole nation perish - John notes this was prophecy that Jesus would die for the nation and gather the scattered children of God. From that day they plotted to kill Him, and He withdrew to Ephraim near the wilderness. As Passover neared, people looked for Him in the temple courts.",
@@ -2799,7 +2772,7 @@
     },
     {
       "id": "anointing-bethany",
-      "order": 115,
+      "order": 114,
       "period": "Journey to Jerusalem",
       "title": "Anointing at Bethany shortly before the Passover",
       "summary": "At a supper in Bethany, a woman anointed Jesus with costly perfume. Some (and Judas in John) objected at the waste; Jesus defended her, saying the poor would remain but He would not, and that she had anointed Him in preparation for burial. This event closed the journey period as the final Passover approached.",
@@ -2825,7 +2798,7 @@
     },
     {
       "id": "live-mary-anoints-jesus-at-bethany",
-      "order": 116,
+      "order": 115,
       "period": "Passion week",
       "title": "Mary anoints Jesus at Bethany",
       "summary": "Six days before the Passover, at a dinner in Bethany, Mary anoints Jesus with expensive nard. Judas objects that the perfume could have been sold for the poor; Jesus interprets the act as preparation for burial.",
@@ -2847,7 +2820,7 @@
     },
     {
       "id": "live-triumphal-entry-into-jerusalem",
-      "order": 117,
+      "order": 116,
       "period": "Passion week",
       "title": "Triumphal entry into Jerusalem",
       "summary": "Jesus enters Jerusalem on a colt, receiving the crowd's acclamation. The Evangelists see this as the coming of the humble king promised to Zion.",
@@ -2888,7 +2861,7 @@
     },
     {
       "id": "live-jesus-weeps-over-jerusalem",
-      "order": 118,
+      "order": 117,
       "period": "Passion week",
       "title": "Jesus weeps over Jerusalem",
       "summary": "Approaching the city, Jesus laments that Jerusalem did not recognize the time of God's visitation and predicts her encirclement and destruction.",
@@ -2901,7 +2874,7 @@
     },
     {
       "id": "temple-cleansing",
-      "order": 119,
+      "order": 118,
       "period": "Passion week",
       "title": "Cleansing of the temple",
       "summary": "Jesus drives out buyers and sellers from the temple courts and denounces the corruption of worship. He appeals to the temple's vocation as a house of prayer.",
@@ -2949,7 +2922,7 @@
     },
     {
       "id": "live-fig-tree-cursed-and-found-withered",
-      "order": 120,
+      "order": 119,
       "period": "Passion week",
       "title": "The fig tree cursed and found withered",
       "summary": "On the way to Jerusalem Jesus curses a leafy fig tree. The next morning it is withered, and Jesus teaches the disciples about faith and prayer.",
@@ -2980,7 +2953,7 @@
     },
     {
       "id": "live-jesus-lodges-at-bethany-and-teaches-daily-in-the-temple",
-      "order": 121,
+      "order": 120,
       "period": "Passion week",
       "title": "Jesus lodges at Bethany and teaches daily in the temple",
       "summary": "Each evening Jesus leaves the city, usually for Bethany, and each day He teaches in the temple, where the people hang on His words.",
@@ -3005,7 +2978,7 @@
     },
     {
       "id": "live-authority-of-jesus-questioned",
-      "order": 122,
+      "order": 121,
       "period": "Passion week",
       "title": "The authority of Jesus questioned",
       "summary": "The chief priests, scribes, and elders challenge Jesus' authority. He counters with a question about John's baptism, leaving them unable to answer.",
@@ -3026,7 +2999,7 @@
     },
     {
       "id": "live-parable-of-the-two-sons",
-      "order": 123,
+      "order": 122,
       "period": "Passion week",
       "title": "Parable of the two sons",
       "summary": "A father asks two sons to work in his vineyard. The one who first refuses but later goes does the father's will; the other promises but does not go. Jesus applies this to the religious leaders and the tax collectors.",
@@ -3047,7 +3020,7 @@
     },
     {
       "id": "live-parable-of-the-wicked-tenants",
-      "order": 124,
+      "order": 123,
       "period": "Passion week",
       "title": "Parable of the wicked tenants",
       "summary": "The tenants of a vineyard abuse and kill the owner's servants and finally his son. Jesus declares that the vineyard will be given to others and identifies Himself as the rejected stone.",
@@ -3082,7 +3055,7 @@
     },
     {
       "id": "live-parable-of-the-wedding-banquet",
-      "order": 125,
+      "order": 124,
       "period": "Passion week",
       "title": "Parable of the wedding banquet",
       "summary": "A king invites guests to his son's wedding, but they reject the invitation. The banquet is thrown open to others, and an improperly dressed guest is excluded.",
@@ -3103,7 +3076,7 @@
     },
     {
       "id": "live-paying-taxes-to-caesar",
-      "order": 126,
+      "order": 125,
       "period": "Passion week",
       "title": "Paying taxes to Caesar",
       "summary": "Pharisees and Herodians ask whether it is lawful to pay taxes to Caesar. Jesus points to the coin's image and says to render to Caesar what is Caesar's and to God what is God's.",
@@ -3124,7 +3097,7 @@
     },
     {
       "id": "sadducees-resurrection",
-      "order": 127,
+      "order": 126,
       "period": "Passion week",
       "title": "The Sadducees question the resurrection",
       "summary": "The Sadducees pose a case about a widow who married seven brothers. Jesus replies that resurrection life is not like earthly marriage and grounds resurrection in God's self-revelation to Moses.",
@@ -3153,7 +3126,7 @@
     },
     {
       "id": "greatest-commandment",
-      "order": 128,
+      "order": 127,
       "period": "Passion week",
       "title": "The greatest commandment",
       "summary": "A lawyer asks which commandment is greatest. Jesus names love for God and love for neighbor, saying all the Law and Prophets depend on these.",
@@ -3182,7 +3155,7 @@
     },
     {
       "id": "live-whose-son-is-the-christ",
-      "order": 129,
+      "order": 128,
       "period": "Passion week",
       "title": "Whose son is the Christ?",
       "summary": "Jesus asks how the Christ can be both David's son and David's Lord, citing Psalm 110. The leaders are unable to answer.",
@@ -3210,7 +3183,7 @@
     },
     {
       "id": "live-woes-against-the-scribes-and-pharisees",
-      "order": 130,
+      "order": 129,
       "period": "Passion week",
       "title": "Woes against the scribes and Pharisees",
       "summary": "Jesus warns the crowds about the hypocrisy of the religious leaders and pronounces a series of woes against them for shutting the kingdom, for tithing while neglecting justice, and for persecuting the prophets.",
@@ -3239,7 +3212,7 @@
     },
     {
       "id": "live-widow-s-offering",
-      "order": 131,
+      "order": 130,
       "period": "Passion week",
       "title": "The widow's offering",
       "summary": "Jesus watches offerings placed in the treasury and says the poor widow has given more than the rich, because she gave out of her poverty.",
@@ -3256,7 +3229,7 @@
     },
     {
       "id": "live-greeks-seek-jesus-and-a-voice-from-heaven",
-      "order": 132,
+      "order": 131,
       "period": "Passion week",
       "title": "Greeks seek Jesus and a voice from heaven",
       "summary": "Some Greek worshipers ask to see Jesus. He announces that the hour has come for the Son of Man to be glorified, speaks of the grain of wheat dying to bear fruit, and is answered by a voice from heaven.",
@@ -3283,7 +3256,7 @@
     },
     {
       "id": "olivet-discourse",
-      "order": 133,
+      "order": 132,
       "period": "Passion week",
       "title": "The Olivet Discourse",
       "summary": "From the Mount of Olives Jesus speaks of the temple's destruction, coming persecutions, the abomination of desolation, His return, and the need for watchfulness. He closes with parables of the ten virgins, the talents, and the sheep and goats.",
@@ -3331,7 +3304,7 @@
     },
     {
       "id": "live-plot-to-kill-jesus",
-      "order": 134,
+      "order": 133,
       "period": "Passion week",
       "title": "The plot to kill Jesus",
       "summary": "Two days before Passover the chief priests and elders conspire to arrest and kill Jesus, deciding to avoid a public riot during the feast.",
@@ -3360,7 +3333,7 @@
     },
     {
       "id": "live-a-woman-anoints-jesus-at-simon-the-leper-s-house",
-      "order": 135,
+      "order": 134,
       "period": "Passion week",
       "title": "A woman anoints Jesus at Simon the Leper's house",
       "summary": "At Bethany a woman pours expensive perfume on Jesus' head. When the disciples protest, Jesus says she has prepared His body for burial and promises that her act will be remembered.",
@@ -3387,7 +3360,7 @@
     },
     {
       "id": "judas-betrayal-agreement",
-      "order": 136,
+      "order": 135,
       "period": "Passion week",
       "title": "Judas agrees to betray Jesus",
       "summary": "Judas Iscariot goes to the chief priests and agrees to hand Jesus over for thirty pieces of silver. He then seeks an opportunity to betray Him.",
@@ -3422,7 +3395,7 @@
     },
     {
       "id": "live-preparation-for-the-passover",
-      "order": 137,
+      "order": 136,
       "period": "Passion week",
       "title": "Preparation for the Passover",
       "summary": "Jesus sends disciples to prepare the Passover in a large upper room, directing them to follow a man carrying a jug of water.",
@@ -3451,7 +3424,7 @@
     },
     {
       "id": "last-supper",
-      "order": 138,
+      "order": 137,
       "period": "Passion week",
       "title": "The Last Supper",
       "summary": "Jesus eats with the Twelve, announces His betrayal, and gives the bread and cup new covenant meaning. John records the footwashing and the departure of Judas rather than the words of institution.",
@@ -3499,7 +3472,7 @@
     },
     {
       "id": "live-jesus-washes-the-disciples-feet",
-      "order": 139,
+      "order": 138,
       "period": "Passion week",
       "title": "Jesus washes the disciples' feet",
       "summary": "During supper Jesus rises, wraps Himself with a towel, and washes the disciples' feet. He tells them that they should likewise serve one another.",
@@ -3520,7 +3493,7 @@
     },
     {
       "id": "live-jesus-predicts-his-betrayal",
-      "order": 140,
+      "order": 139,
       "period": "Passion week",
       "title": "Jesus predicts His betrayal",
       "summary": "Jesus announces that one at the table will betray Him. The disciples ask who it is, and Jesus identifies Judas by the dipped morsel. Judas departs into the night.",
@@ -3553,7 +3526,7 @@
     },
     {
       "id": "live-jesus-predicts-peter-s-denial",
-      "order": 141,
+      "order": 140,
       "period": "Passion week",
       "title": "Jesus predicts Peter's denial",
       "summary": "Jesus warns that all will fall away and that Peter will deny Him three times. Peter and the others protest that they will remain faithful.",
@@ -3588,7 +3561,7 @@
     },
     {
       "id": "live-agony-in-gethsemane",
-      "order": 142,
+      "order": 141,
       "period": "Passion week",
       "title": "Agony in Gethsemane",
       "summary": "In the garden Jesus is deeply distressed and prays three times that the cup may pass if possible, yet submits to the Father's will. The disciples sleep, despite His warning to watch and pray.",
@@ -3621,7 +3594,7 @@
     },
     {
       "id": "live-betrayal-and-arrest",
-      "order": 143,
+      "order": 142,
       "period": "Passion week",
       "title": "Betrayal and arrest",
       "summary": "Judas arrives with a crowd armed with swords and clubs and betrays Jesus with a kiss. Jesus is arrested; one disciple cuts off the ear of the high priest's servant, and Jesus heals it. The disciples flee.",
@@ -3656,7 +3629,7 @@
     },
     {
       "id": "live-jesus-before-annas",
-      "order": 144,
+      "order": 143,
       "period": "Passion week",
       "title": "Jesus before Annas",
       "summary": "Jesus is first brought bound to Annas, the father-in-law of Caiaphas. Annas questions Him about His disciples and teaching, and an officer strikes Him. Annas then sends Him to Caiaphas.",
@@ -3677,7 +3650,7 @@
     },
     {
       "id": "live-jesus-before-caiaphas-and-the-sanhedrin",
-      "order": 145,
+      "order": 144,
       "period": "Passion week",
       "title": "Jesus before Caiaphas and the Sanhedrin",
       "summary": "The high priest and council seek testimony against Jesus. He is silent before false witnesses, but when charged to say whether He is the Christ, He affirms it and speaks of the Son of Man at the right hand of Power. He is condemned as a blasphemer.",
@@ -3718,7 +3691,7 @@
     },
     {
       "id": "live-peter-denies-jesus-three-times-2",
-      "order": 146,
+      "order": 145,
       "period": "Passion week",
       "title": "Peter denies Jesus three times",
       "summary": "While Jesus is being tried, Peter denies Him three times in the courtyard, the last time with cursing. A rooster crows, and Peter weeps bitterly.",
@@ -3749,7 +3722,7 @@
     },
     {
       "id": "live-judas-s-remorse-and-death",
-      "order": 147,
+      "order": 146,
       "period": "Passion week",
       "title": "Judas's remorse and death",
       "summary": "After Jesus is condemned, Judas returns the thirty pieces of silver to the chief priests, confesses that he betrayed innocent blood, and goes out and hangs himself. The priests use the money to buy the potter's field.",
@@ -3783,7 +3756,7 @@
     },
     {
       "id": "live-jesus-before-pilate-first-phase",
-      "order": 148,
+      "order": 147,
       "period": "Passion week",
       "title": "Jesus before Pilate: first phase",
       "summary": "Pilate questions Jesus about being the King of the Jews. Jesus answers briefly, then is silent before the accusations. Pilate says he finds no basis for a charge.",
@@ -3818,7 +3791,7 @@
     },
     {
       "id": "live-jesus-before-herod-antipas",
-      "order": 149,
+      "order": 148,
       "period": "Passion week",
       "title": "Jesus before Herod Antipas",
       "summary": "Learning that Jesus is a Galilean, Pilate sends Him to Herod, who is in Jerusalem. Herod questions Him at length, his soldiers mock Him, and He is sent back to Pilate.",
@@ -3839,7 +3812,7 @@
     },
     {
       "id": "live-jesus-before-pilate-again-barabbas-and-sentence",
-      "order": 150,
+      "order": 149,
       "period": "Passion week",
       "title": "Jesus before Pilate again: Barabbas and sentence",
       "summary": "Pilate offers to release one prisoner at the feast. The crowd, stirred up by the chief priests, demands Barabbas and shouts for Jesus to be crucified. Pilate washes his hands and hands Jesus over to be crucified.",
@@ -3874,7 +3847,7 @@
     },
     {
       "id": "live-scourging-and-mockery-by-the-soldiers",
-      "order": 151,
+      "order": 150,
       "period": "Passion week",
       "title": "Scourging and mockery by the soldiers",
       "summary": "Pilate has Jesus flogged. The soldiers dress Him in a robe and crown of thorns and mock Him as King of the Jews, spitting on Him and striking Him.",
@@ -3909,7 +3882,7 @@
     },
     {
       "id": "live-road-to-golgotha",
-      "order": 152,
+      "order": 151,
       "period": "Passion week",
       "title": "The road to Golgotha",
       "summary": "Jesus is led out to be crucified. Simon of Cyrene is compelled to carry the cross behind Him.",
@@ -3934,7 +3907,7 @@
     },
     {
       "id": "live-jesus-addresses-the-weeping-women",
-      "order": 153,
+      "order": 152,
       "period": "Passion week",
       "title": "Jesus addresses the weeping women",
       "summary": "A great crowd follows, including women mourning for Him. Jesus tells the daughters of Jerusalem to weep for themselves and their children, and predicts days of judgment.",
@@ -3955,7 +3928,7 @@
     },
     {
       "id": "live-crucifixion-at-golgotha",
-      "order": 154,
+      "order": 153,
       "period": "Passion week",
       "title": "Crucifixion at Golgotha",
       "summary": "Jesus is crucified between two criminals. The soldiers divide His garments by lot, and a sign is posted: Jesus of Nazareth, the King of the Jews.",
@@ -3996,7 +3969,7 @@
     },
     {
       "id": "live-mocking-at-the-cross",
-      "order": 155,
+      "order": 154,
       "period": "Passion week",
       "title": "Mocking at the cross",
       "summary": "Passersby, the chief priests, scribes, and elders mock Jesus, challenging Him to come down from the cross if He is the Son of God.",
@@ -4025,7 +3998,7 @@
     },
     {
       "id": "live-two-criminals-and-the-promise-of-paradise",
-      "order": 156,
+      "order": 155,
       "period": "Passion week",
       "title": "The two criminals and the promise of Paradise",
       "summary": "Both criminals are initially said to revile Jesus, but Luke records that one rebukes the other, confesses that they are justly punished, and asks Jesus to remember him. Jesus promises, Today you will be with Me in Paradise.",
@@ -4056,7 +4029,7 @@
     },
     {
       "id": "live-jesus-entrusts-his-mother-to-the-beloved-disciple-2",
-      "order": 157,
+      "order": 156,
       "period": "Passion week",
       "title": "Jesus entrusts His mother to the beloved disciple",
       "summary": "Seeing His mother and the disciple whom He loved standing nearby, Jesus says, Woman, here is your son, and to the disciple, Here is your mother. The disciple takes her into his home.",
@@ -4077,7 +4050,7 @@
     },
     {
       "id": "live-darkness-over-the-land",
-      "order": 158,
+      "order": 157,
       "period": "Passion week",
       "title": "Darkness over the land",
       "summary": "From the sixth to the ninth hour darkness covers the land.",
@@ -4106,7 +4079,7 @@
     },
     {
       "id": "live-cry-of-forsakenness",
-      "order": 159,
+      "order": 158,
       "period": "Passion week",
       "title": "The cry of forsakenness",
       "summary": "About the ninth hour Jesus cries out, My God, My God, why have You forsaken Me? Some bystanders misunderstand and think He is calling Elijah.",
@@ -4130,7 +4103,7 @@
     },
     {
       "id": "live-sour-wine-offered",
-      "order": 160,
+      "order": 159,
       "period": "Passion week",
       "title": "Sour wine offered",
       "summary": "Someone fills a sponge with sour wine and lifts it to Jesus on a reed or hyssop. Jesus receives it.",
@@ -4159,7 +4132,7 @@
     },
     {
       "id": "live-final-words-and-death-of-jesus",
-      "order": 161,
+      "order": 160,
       "period": "Passion week",
       "title": "Final words and death of Jesus",
       "summary": "Jesus cries out, It is finished, and commits His spirit to the Father. Then He breathes His last.",
@@ -4200,7 +4173,7 @@
     },
     {
       "id": "live-temple-veil-torn-and-the-earthquake",
-      "order": 162,
+      "order": 161,
       "period": "Passion week",
       "title": "The temple veil torn and the earthquake",
       "summary": "At Jesus' death the veil of the temple is torn in two from top to bottom, the earth quakes, and tombs are opened. Matthew adds that many saints were raised and appeared after Jesus' resurrection.",
@@ -4235,7 +4208,7 @@
     },
     {
       "id": "live-centurion-s-confession",
-      "order": 163,
+      "order": 162,
       "period": "Passion week",
       "title": "The centurion's confession",
       "summary": "The centurion and those with him, seeing the earthquake and how Jesus died, are terrified. The centurion confesses that Jesus was the Son of God, or in Luke, a righteous man.",
@@ -4258,7 +4231,7 @@
     },
     {
       "id": "live-women-watching-from-a-distance",
-      "order": 164,
+      "order": 163,
       "period": "Passion week",
       "title": "The women watching from a distance",
       "summary": "Many women who had followed Jesus from Galilee remain at a distance, including Mary Magdalene, Mary the mother of James and Joseph, and Salome, the mother of Zebedee's sons.",
@@ -4283,7 +4256,7 @@
     },
     {
       "id": "live-jesus-side-pierced-his-legs-not-broken",
-      "order": 165,
+      "order": 164,
       "period": "Passion week",
       "title": "Jesus' side pierced; His legs not broken",
       "summary": "Because it was the day of Preparation, the soldiers break the legs of the two criminals, but find Jesus already dead. One pierces His side with a spear, and blood and water flow out. John sees Scripture fulfilled.",
@@ -4310,7 +4283,7 @@
     },
     {
       "id": "live-burial-of-jesus",
-      "order": 166,
+      "order": 165,
       "period": "Passion week",
       "title": "The burial of Jesus",
       "summary": "Joseph of Arimathea, a member of the council, asks Pilate for the body. He and Nicodemus wrap it in linen with spices and lay it in a new tomb nearby, sealing it with a stone.",
@@ -4343,7 +4316,7 @@
     },
     {
       "id": "live-tomb-secured-and-sealed",
-      "order": 167,
+      "order": 166,
       "period": "Passion week",
       "title": "The tomb secured and sealed",
       "summary": "The chief priests and Pharisees ask Pilate for a guard, fearing the disciples will steal the body. Pilate grants them a guard; they seal the stone and post the guard.",
@@ -4364,7 +4337,7 @@
     },
     {
       "id": "live-resurrection-and-the-empty-tomb",
-      "order": 168,
+      "order": 167,
       "period": "Passion week",
       "title": "The resurrection and the empty tomb",
       "summary": "At dawn on the first day of the week, women come to the tomb with spices and find the stone rolled away. Angels announce that Jesus has risen. Peter and the beloved disciple also run to the tomb.",
@@ -4411,7 +4384,7 @@
     },
     {
       "id": "live-mary-magdalene-meets-the-risen-jesus",
-      "order": 169,
+      "order": 168,
       "period": "Passion week",
       "title": "Mary Magdalene meets the risen Jesus",
       "summary": "Mary remains weeping at the tomb, sees two angels, and then meets Jesus, whom she initially takes for the gardener. He calls her by name and sends her to tell the disciples.",
@@ -4430,7 +4403,7 @@
     },
     {
       "id": "live-guards-report-the-empty-tomb",
-      "order": 170,
+      "order": 169,
       "period": "Passion week",
       "title": "The guards report the empty tomb",
       "summary": "Some of the guards tell the chief priests what happened. The priests bribe them to say the disciples stole the body while they slept, and promise to protect them with the governor.",
@@ -4443,7 +4416,7 @@
     },
     {
       "id": "live-on-the-road-to-emmaus",
-      "order": 171,
+      "order": 170,
       "period": "Passion week",
       "title": "On the road to Emmaus",
       "summary": "Two disciples walk to Emmaus, discussing the events. Jesus joins them, unrecognized, and explains from Moses and the Prophets that the Christ had to suffer. He is revealed in the breaking of bread, and they return to Jerusalem.",
@@ -4468,7 +4441,7 @@
     },
     {
       "id": "live-jesus-appears-to-the-eleven",
-      "order": 172,
+      "order": 171,
       "period": "Passion week",
       "title": "Jesus appears to the Eleven",
       "summary": "On the evening of the resurrection, Jesus appears among the assembled disciples, shows them His hands and side, eats fish, and commissions them. He breathes on them and speaks of the Holy Spirit and the forgiveness of sins.",
@@ -4485,7 +4458,7 @@
     },
     {
       "id": "live-jesus-appears-to-thomas",
-      "order": 173,
+      "order": 172,
       "period": "Passion week",
       "title": "Jesus appears to Thomas",
       "summary": "Thomas, absent at the first appearance, refuses to believe unless he sees the nail marks. Eight days later Jesus appears again and invites him to touch and believe. Thomas confesses, My Lord and my God.",
@@ -4498,7 +4471,7 @@
     },
     {
       "id": "live-great-commission",
-      "order": 174,
+      "order": 173,
       "period": "Passion week",
       "title": "The Great Commission",
       "summary": "The risen Jesus sends His disciples to make disciples of all nations, baptizing and teaching, and promises His presence to the end of the age. Mark adds the charge to preach the gospel to every creature.",
@@ -4529,7 +4502,7 @@
     },
     {
       "id": "live-ascension",
-      "order": 175,
+      "order": 174,
       "period": "Passion week",
       "title": "The ascension",
       "summary": "Jesus leads His disciples out toward Bethany, blesses them, and is taken up into heaven. They return to Jerusalem with great joy, praising God in the temple.",
@@ -4566,7 +4539,7 @@
     },
     {
       "id": "gethsemane",
-      "order": 176,
+      "order": 175,
       "period": "Betrayal and trials",
       "title": "Jesus prays in Gethsemane",
       "summary": "After the Passover meal and the journey to the Mount of Olives, Jesus enters a garden and, in deep distress, prays three times that the cup might pass from Him, yet submits to the Father's will. The disciples sleep.",
@@ -4609,7 +4582,7 @@
     },
     {
       "id": "live-judas-betrays-jesus-and-he-is-arrested",
-      "order": 177,
+      "order": 176,
       "period": "Betrayal and trials",
       "title": "Judas betrays Jesus and He is arrested",
       "summary": "Judas arrives with a crowd carrying swords and clubs, sent by the chief priests and elders. He identifies Jesus with a kiss. Jesus is seized; one disciple (Peter) cuts off the ear of the high priest's servant, and Jesus heals it. The disciples flee.",
@@ -4647,7 +4620,7 @@
     },
     {
       "id": "live-jesus-is-questioned-by-annas",
-      "order": 178,
+      "order": 177,
       "period": "Betrayal and trials",
       "title": "Jesus is questioned by Annas",
       "summary": "Jesus is first brought to Annas, the father-in-law of Caiaphas, who questions Him about His disciples and teaching. Jesus answers that He has spoken openly. An officer slaps Him. Annas sends Him bound to Caiaphas.",
@@ -4664,7 +4637,7 @@
     },
     {
       "id": "before-sanhedrin",
-      "order": 179,
+      "order": 178,
       "period": "Betrayal and trials",
       "title": "Trial before Caiaphas and the Sanhedrin",
       "summary": "The chief priests, elders, and scribes seek false testimony against Jesus. Two witnesses cite His saying about destroying the temple. The high priest adjures Him to say whether He is the Christ, the Son of God. Jesus affirms it and speaks of the Son of Man at the right hand of Power and coming on the clouds. The high priest tears his robes, and the council condemns Him as deserving death. They spit on and strike Him. A formal morning session follows.",
@@ -4712,41 +4685,8 @@
       "harmonization": "The Synoptics and John can be read as two stages of one process. John narrates an initial interrogation before Annas, then the sending to Caiaphas; Matthew and Mark narrate a night session at Caiaphas' house; Luke narrates a formal dawn session of the council. Proposed harmonization: Annas questioned Him informally; Caiaphas and the Sanhedrin heard witnesses and condemned Him at night; at daybreak the Sanhedrin convened formally to ratify the decision and send Him to Pilate. The number of sessions is disputed by scholars, some of whom treat the accounts as differing official procedures rather than stages."
     },
     {
-      "id": "live-peter-denies-jesus-three-times",
-      "order": 180,
-      "period": "Betrayal and trials",
-      "title": "Peter denies Jesus three times",
-      "summary": "While Jesus is being tried, Peter sits and warms himself in the high priest's courtyard. Three times he is challenged (servant girls and bystanders) and three times denies Jesus, finally cursing and swearing. The rooster crows, and after the third denial Jesus turns and looks at Peter; Peter goes out and weeps bitterly.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "26:69-75"
-        },
-        {
-          "book": "Mark",
-          "reference": "14:66-72",
-          "note": "Mark has a first crowing after the first denial and a second at the end."
-        },
-        {
-          "book": "Luke",
-          "reference": "22:54-62",
-          "note": "Luke alone records the Lord's turning to look at Peter."
-        },
-        {
-          "book": "John",
-          "reference": "18:15-18"
-        },
-        {
-          "book": "John",
-          "reference": "18:25-27"
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "The three denials are consistent in substance: (1) to a servant girl, (2) to another person or girl, (3) to bystanders who note his Galilean accent. The discrepancy concerns the rooster. Mark records the first crow after Peter's first denial and the second crow after the third ('before the rooster crows twice'), while Matthew, Luke, and John mention only the crowing after the third. Harmonization: the rooster crowed more than once that night; the other Evangelists record only the decisive final crow. John places the denials partly inside the courtyard because the 'other disciple' brought Peter in; the Synoptics focus on the courtyard seating. These are complementary visual and auditory details."
-    },
-    {
       "id": "live-judas-remorse-and-death",
-      "order": 181,
+      "order": 179,
       "period": "Betrayal and trials",
       "title": "Judas' remorse and death",
       "summary": "When Judas sees that Jesus has been condemned, he is filled with remorse, returns the thirty pieces of silver to the chief priests, confesses that he betrayed innocent blood, throws the money into the temple, and goes away. He dies, and the chief priests use the money to buy the potter's field as a burial place for foreigners.",
@@ -4787,7 +4727,7 @@
     },
     {
       "id": "live-jesus-is-brought-before-pilate",
-      "order": 182,
+      "order": 180,
       "period": "Betrayal and trials",
       "title": "Jesus is brought before Pilate",
       "summary": "At daybreak the council leads Jesus to Pilate, accusing Him of subverting the nation, forbidding taxes to Caesar, and claiming to be Christ a King. Pilate questions Him: 'Are You the King of the Jews?' Jesus answers, 'You have said so,' and explains that His kingdom is not of this world. Pilate finds no basis for a charge and learns He is a Galilean, so sends Him to Herod.",
@@ -4823,7 +4763,7 @@
     },
     {
       "id": "live-herod-questions-jesus",
-      "order": 183,
+      "order": 181,
       "period": "Betrayal and trials",
       "title": "Herod questions Jesus",
       "summary": "Herod the tetrarch is glad to see Jesus and hopes for a miracle, but Jesus gives no answer. The chief priests and scribes accuse Him vehemently. Herod and his soldiers mock and ridicule Him, dress Him in a fine robe, and send Him back to Pilate. That day Herod and Pilate become friends.",
@@ -4836,7 +4776,7 @@
     },
     {
       "id": "live-pilate-yields-barabbas-released-jesus-condemned",
-      "order": 184,
+      "order": 182,
       "period": "Betrayal and trials",
       "title": "Pilate yields: Barabbas released, Jesus condemned",
       "summary": "Pilate again finds no guilt and seeks to release Jesus after punishment. The crowd, stirred by the chief priests and elders, demands Barabbas and shouts 'Crucify Him!' Pilate's wife warns him in a dream. He washes his hands, declares himself innocent, and the people answer, 'His blood be on us and on our children!' Pilate releases Barabbas, has Jesus flogged, and hands Him over to be crucified.",
@@ -4873,7 +4813,7 @@
     },
     {
       "id": "live-soldiers-mock-and-flog-jesus",
-      "order": 185,
+      "order": 183,
       "period": "Betrayal and trials",
       "title": "Soldiers mock and flog Jesus",
       "summary": "The governor's soldiers strip Jesus, put a scarlet or purple robe on Him, twist a crown of thorns, place a staff in His right hand, kneel before Him in mock homage, spit on Him, and strike Him on the head. Then they remove the robe, put His own clothes on Him, and lead Him away to be crucified.",
@@ -4901,7 +4841,7 @@
     },
     {
       "id": "live-jesus-is-led-out-simon-of-cyrene-is-compelled-to-carry-the-cross",
-      "order": 186,
+      "order": 184,
       "period": "Crucifixion and burial",
       "title": "Jesus is led out; Simon of Cyrene is compelled to carry the cross",
       "summary": "After the sentence, Jesus goes out toward Golgotha. The Synoptics focus on the moment Simon of Cyrene is conscripted to carry the cross; John emphasizes that Jesus Himself went out carrying it.",
@@ -4932,7 +4872,7 @@
     },
     {
       "id": "live-women-of-jerusalem-lament-jesus-warns-them",
-      "order": 187,
+      "order": 185,
       "period": "Crucifixion and burial",
       "title": "Women of Jerusalem lament; Jesus warns them",
       "summary": "As He is led away, women mourn and wail. Jesus turns to them, telling them not to weep for Him but for themselves and their children, and speaks of days to come.",
@@ -4945,7 +4885,7 @@
     },
     {
       "id": "live-arrival-at-golgotha",
-      "order": 188,
+      "order": 186,
       "period": "Crucifixion and burial",
       "title": "Arrival at Golgotha",
       "summary": "They come to the place called the Skull (Golgotha), where the crucifixion will take place.",
@@ -4970,7 +4910,7 @@
     },
     {
       "id": "live-wine-mixed-with-gall-or-myrrh-is-offered-and-refused",
-      "order": 189,
+      "order": 187,
       "period": "Crucifixion and burial",
       "title": "Wine mixed with gall or myrrh is offered and refused",
       "summary": "They offer Jesus wine mixed with gall (Matthew) or myrrh (Mark). After tasting it, He refuses to drink.",
@@ -4987,7 +4927,7 @@
     },
     {
       "id": "live-jesus-is-crucified-between-two-robbers",
-      "order": 190,
+      "order": 188,
       "period": "Crucifixion and burial",
       "title": "Jesus is crucified between two robbers",
       "summary": "Jesus is crucified at Golgotha with two criminals, one on His right and one on His left. Mark notes the third hour; John earlier noted the sixth hour at the sentencing scene.",
@@ -5022,7 +4962,7 @@
     },
     {
       "id": "live-jesus-prays-for-his-executioners",
-      "order": 191,
+      "order": 189,
       "period": "Crucifixion and burial",
       "title": "Jesus prays for His executioners",
       "summary": "Jesus asks the Father to forgive those crucifying Him, since they do not know what they are doing.",
@@ -5035,7 +4975,7 @@
     },
     {
       "id": "live-soldiers-divide-jesus-garments-and-cast-lots",
-      "order": 192,
+      "order": 190,
       "period": "Crucifixion and burial",
       "title": "Soldiers divide Jesus' garments and cast lots",
       "summary": "The soldiers divide His clothing into four parts and cast lots for the seamless tunic.",
@@ -5068,7 +5008,7 @@
     },
     {
       "id": "live-charge-above-the-cross-is-posted",
-      "order": 193,
+      "order": 191,
       "period": "Crucifixion and burial",
       "title": "The charge above the cross is posted",
       "summary": "Pilate has the charge displayed: Jesus of Nazareth, the King of the Jews, in Hebrew, Latin, and Greek. The Synoptics give shorter forms.",
@@ -5095,7 +5035,7 @@
     },
     {
       "id": "live-passersby-and-leaders-mock-jesus",
-      "order": 194,
+      "order": 192,
       "period": "Crucifixion and burial",
       "title": "Passersby and leaders mock Jesus",
       "summary": "Those passing by shake their heads and taunt Him about destroying and rebuilding the temple, challenging Him to come down. Chief priests, scribes, and elders likewise mock His claim to save others and His trust in God.",
@@ -5124,7 +5064,7 @@
     },
     {
       "id": "live-soldiers-mock-and-offer-sour-wine",
-      "order": 195,
+      "order": 193,
       "period": "Crucifixion and burial",
       "title": "Soldiers mock and offer sour wine",
       "summary": "The soldiers also mock Him, offering sour wine and challenging Him to save Himself if He is the King of the Jews.",
@@ -5137,7 +5077,7 @@
     },
     {
       "id": "live-both-robbers-initially-heap-abuse-on-jesus",
-      "order": 196,
+      "order": 194,
       "period": "Crucifixion and burial",
       "title": "Both robbers initially heap abuse on Jesus",
       "summary": "Matthew and Mark summarize that those crucified with Him also berated Him.",
@@ -5156,7 +5096,7 @@
     },
     {
       "id": "live-one-robber-rebukes-the-other-and-receives-the-promise-of-paradise",
-      "order": 197,
+      "order": 195,
       "period": "Crucifixion and burial",
       "title": "One robber rebukes the other and receives the promise of Paradise",
       "summary": "One criminal continues to mock, but the other fears God, confesses that they are justly punished while Jesus has done nothing wrong, and asks Jesus to remember him. Jesus answers, 'Today you will be with Me in Paradise.'",
@@ -5171,7 +5111,7 @@
     },
     {
       "id": "live-darkness-covers-the-land-from-the-sixth-to-the-ninth-hour",
-      "order": 198,
+      "order": 196,
       "period": "Crucifixion and burial",
       "title": "Darkness covers the land from the sixth to the ninth hour",
       "summary": "From noon until about three in the afternoon, darkness comes over all the land; Luke notes that the sun was darkened.",
@@ -5200,7 +5140,7 @@
     },
     {
       "id": "live-jesus-cries-my-god-my-god-why-have-you-forsaken-me",
-      "order": 199,
+      "order": 197,
       "period": "Crucifixion and burial",
       "title": "Jesus cries, 'My God, My God, why have You forsaken Me?'",
       "summary": "At the ninth hour Jesus cries out in a loud voice the opening words of Psalm 22. Some bystanders misunderstand and think He is calling Elijah.",
@@ -5224,21 +5164,8 @@
       ]
     },
     {
-      "id": "live-jesus-entrusts-his-mother-to-the-beloved-disciple",
-      "order": 200,
-      "period": "Crucifixion and burial",
-      "title": "Jesus entrusts His mother to the beloved disciple",
-      "summary": "Near the cross stand Jesus' mother, her sister, Mary the wife of Clopas, and Mary Magdalene. Jesus tells His mother, 'Woman, here is your son,' and to the disciple, 'Here is your mother.'",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "19:25-27"
-        }
-      ]
-    },
-    {
       "id": "live-jesus-says-i-thirst-sour-wine-is-offered",
-      "order": 201,
+      "order": 198,
       "period": "Crucifixion and burial",
       "title": "Jesus says, 'I thirst'; sour wine is offered",
       "summary": "Knowing the Scriptures must be fulfilled, Jesus says, 'I thirst.' A sponge soaked in sour wine is put on hyssop (John) or a reed (Matthew and Mark) and lifted to Him. He receives it.",
@@ -5269,7 +5196,7 @@
     },
     {
       "id": "live-jesus-cries-out-commits-his-spirit-and-dies",
-      "order": 202,
+      "order": 199,
       "period": "Crucifixion and burial",
       "title": "Jesus cries out, commits His spirit, and dies",
       "summary": "After saying 'It is finished,' Jesus cries out with a loud voice, 'Father, into Your hands I commit My spirit,' and yields up His spirit.",
@@ -5310,7 +5237,7 @@
     },
     {
       "id": "live-temple-veil-is-torn-the-earth-quakes-tombs-open",
-      "order": 203,
+      "order": 200,
       "period": "Crucifixion and burial",
       "title": "The temple veil is torn; the earth quakes; tombs open",
       "summary": "At Jesus' death the temple veil is torn in two from top to bottom. Matthew adds an earthquake, rocks splitting, and tombs opening, with many saints raised and later appearing after Jesus' resurrection.",
@@ -5341,7 +5268,7 @@
     },
     {
       "id": "live-centurion-glorifies-god-and-confesses-jesus",
-      "order": 204,
+      "order": 201,
       "period": "Crucifixion and burial",
       "title": "The centurion glorifies God and confesses Jesus",
       "summary": "Seeing how Jesus died, and in Matthew also the earthquake, the centurion is terrified and says, 'Truly this was the Son of God' (Matthew and Mark) or 'Surely this was a righteous man' (Luke), glorifying God.",
@@ -5364,7 +5291,7 @@
     },
     {
       "id": "live-women-who-followed-from-galilee-watch-from-a-distance",
-      "order": 205,
+      "order": 202,
       "period": "Crucifixion and burial",
       "title": "Women who followed from Galilee watch from a distance",
       "summary": "Mary Magdalene, Mary the mother of James and Joseph/Joses, Salome, and many other women who had ministered to Jesus in Galilee stand at a distance watching. Luke adds all His acquaintances.",
@@ -5387,7 +5314,7 @@
     },
     {
       "id": "live-jesus-legs-are-not-broken-his-side-is-pierced",
-      "order": 206,
+      "order": 203,
       "period": "Crucifixion and burial",
       "title": "Jesus' legs are not broken; His side is pierced",
       "summary": "Because it is Preparation Day and the bodies must not remain on the cross during the High Sabbath, the Jews ask Pilate to break the legs. The soldiers break the legs of the two criminals, but finding Jesus already dead, they do not break His. One soldier pierces His side with a spear, and blood and water flow out.",
@@ -5420,7 +5347,7 @@
     },
     {
       "id": "live-joseph-of-arimathea-asks-pilate-for-jesus-body",
-      "order": 207,
+      "order": 204,
       "period": "Crucifixion and burial",
       "title": "Joseph of Arimathea asks Pilate for Jesus' body",
       "summary": "Joseph, a rich disciple and Council member from Arimathea who had not consented to Jesus' condemnation, asks Pilate for the body. Pilate is surprised Jesus is already dead and confirms with the centurion before granting it.",
@@ -5445,7 +5372,7 @@
     },
     {
       "id": "live-nicodemus-brings-myrrh-and-aloes",
-      "order": 208,
+      "order": 205,
       "period": "Crucifixion and burial",
       "title": "Nicodemus brings myrrh and aloes",
       "summary": "Nicodemus, who had first come to Jesus at night, brings a mixture of myrrh and aloes, about seventy-five pounds.",
@@ -5458,7 +5385,7 @@
     },
     {
       "id": "live-jesus-is-wrapped-and-buried-in-a-new-tomb-the-stone-is-rolled",
-      "order": 209,
+      "order": 206,
       "period": "Crucifixion and burial",
       "title": "Jesus is wrapped and buried in a new tomb; the stone is rolled",
       "summary": "Joseph buys linen, takes the body down, and wraps it with spices in linen cloths. They lay Jesus in a new rock-hewn tomb in a garden, where no one had yet been buried, and roll a great stone over the entrance. Mary Magdalene and the other Mary see where He is laid.",
@@ -5491,7 +5418,7 @@
     },
     {
       "id": "live-women-prepare-spices-and-rest-on-the-sabbath",
-      "order": 210,
+      "order": 207,
       "period": "Crucifixion and burial",
       "title": "Women prepare spices and rest on the Sabbath",
       "summary": "The women who had come from Galilee return, prepare spices and perfumes, and rest on the Sabbath according to the commandment.",
@@ -5504,7 +5431,7 @@
     },
     {
       "id": "live-tomb-is-secured-with-a-guard-and-a-seal",
-      "order": 211,
+      "order": 208,
       "period": "Crucifixion and burial",
       "title": "The tomb is secured with a guard and a seal",
       "summary": "On the next day, the chief priests and Pharisees ask Pilate for a guard, fearing the disciples will steal the body and claim resurrection. Pilate grants them a guard; they seal the stone and post the guard.",
@@ -5517,7 +5444,7 @@
     },
     {
       "id": "live-women-find-the-empty-tomb-and-hear-the-angelic-announcement",
-      "order": 212,
+      "order": 209,
       "period": "Resurrection",
       "title": "Women find the empty tomb and hear the angelic announcement",
       "summary": "After the Sabbath, women come to the tomb with spices and find the stone rolled away and the body gone. Angelic messengers announce that Jesus has risen, and the women leave in fear and wonder.",
@@ -5562,7 +5489,7 @@
     },
     {
       "id": "live-peter-and-the-beloved-disciple-inspect-the-tomb",
-      "order": 213,
+      "order": 210,
       "period": "Resurrection",
       "title": "Peter and the beloved disciple inspect the tomb",
       "summary": "After Mary Magdalene reports the missing body, Peter and another disciple run to the tomb. They see the linen cloths and the head cloth, and the beloved disciple believes.",
@@ -5581,7 +5508,7 @@
     },
     {
       "id": "live-jesus-appears-to-mary-magdalene-and-to-the-women",
-      "order": 214,
+      "order": 211,
       "period": "Resurrection",
       "title": "Jesus appears to Mary Magdalene and to the women",
       "summary": "The risen Jesus meets the weeping Mary Magdalene near the tomb and also meets the women who had come from the tomb. He commissions them to tell His disciples, especially about Galilee.",
@@ -5607,7 +5534,7 @@
     },
     {
       "id": "live-guards-report-to-the-chief-priests-and-are-bribed",
-      "order": 215,
+      "order": 212,
       "period": "Resurrection",
       "title": "The guards report to the chief priests and are bribed",
       "summary": "Some of the guards go into the city and report what happened. The chief priests and elders bribe them to circulate the claim that the disciples stole the body while the guards slept.",
@@ -5621,7 +5548,7 @@
     },
     {
       "id": "live-jesus-appears-to-simon-peter",
-      "order": 216,
+      "order": 213,
       "period": "Resurrection",
       "title": "Jesus appears to Simon Peter",
       "summary": "The risen Jesus appears privately to Simon Peter, an appearance mentioned briefly in the Gospels and in Paul's summary of resurrection witnesses.",
@@ -5643,7 +5570,7 @@
     },
     {
       "id": "live-two-disciples-meet-jesus-on-the-road-to-emmaus",
-      "order": 217,
+      "order": 214,
       "period": "Resurrection",
       "title": "Two disciples meet Jesus on the road to Emmaus",
       "summary": "Two disciples walking toward Emmaus discuss the events. Jesus joins them, expounds the Scriptures, and is recognized when He breaks bread, after which He disappears.",
@@ -5663,7 +5590,7 @@
     },
     {
       "id": "live-jesus-appears-to-the-eleven-in-jerusalem",
-      "order": 218,
+      "order": 215,
       "period": "Resurrection",
       "title": "Jesus appears to the Eleven in Jerusalem",
       "summary": "That evening Jesus stands among the disciples in Jerusalem, shows His hands and side, eats fish, and opens their minds to the Scriptures. He gives them peace and sends them as witnesses.",
@@ -5688,7 +5615,7 @@
     },
     {
       "id": "live-thomas-sees-the-risen-jesus-eight-days-later",
-      "order": 219,
+      "order": 216,
       "period": "Resurrection",
       "title": "Thomas sees the risen Jesus eight days later",
       "summary": "Thomas, absent at the first Jerusalem appearance, refuses to believe without seeing. Eight days later Jesus appears again and invites him to touch His hands and side, and Thomas confesses Him as Lord and God.",
@@ -5702,7 +5629,7 @@
     },
     {
       "id": "live-jesus-appears-to-seven-disciples-by-the-sea-of-tiberias",
-      "order": 220,
+      "order": 217,
       "period": "Resurrection",
       "title": "Jesus appears to seven disciples by the Sea of Tiberias",
       "summary": "Peter and six others go fishing and catch nothing until Jesus directs them. They haul in a great catch, share breakfast with Him, and Peter is restored with a threefold commission to feed Christ's sheep.",
@@ -5717,7 +5644,7 @@
     },
     {
       "id": "live-great-commission-on-a-mountain-in-galilee",
-      "order": 221,
+      "order": 218,
       "period": "Resurrection",
       "title": "The Great Commission on a mountain in Galilee",
       "summary": "The eleven disciples meet Jesus on a designated mountain in Galilee. He declares His universal authority and commissions them to make disciples of all nations, baptizing and teaching.",
@@ -5738,7 +5665,7 @@
     },
     {
       "id": "live-ascension-from-bethany",
-      "order": 222,
+      "order": 219,
       "period": "Resurrection",
       "title": "The ascension from Bethany",
       "summary": "After final instructions, Jesus leads the disciples out toward Bethany, blesses them, and is taken up into heaven. They return to Jerusalem with joy, worshiping and praising God.",
