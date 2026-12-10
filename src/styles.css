@@ -2799,3 +2799,28 @@ button.ghost.danger {
 .lightbox-caption button {
   margin-left: auto;
 }
+
+/* --- forge beat selection --- */
+
+.beat-title {
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink-strong);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.beat-title:hover:not(:disabled) {
+  color: var(--gold);
+  box-shadow: none;
+  filter: none;
+}
+
+.outline li.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 161, 92, 0.12);
+}

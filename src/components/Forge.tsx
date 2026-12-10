@@ -71,6 +71,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
   const [year, setYear] = useState(62)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
+  const [beatId, setBeatId] = useState('')
   const [selectedCheck, setSelectedCheck] = useState<string | null>(null)
   const [running, setRunning] = useState(false)
   const [liveError, setLiveError] = useState<string | null>(null)
@@ -100,10 +101,24 @@ export default function Forge({ provider, books, onConnect }: Props) {
     if (sceneYear) setYear(sceneYear)
   }, [pass])
 
-  const draft = useMemo(
-    () => pass?.drafts.find((d) => d.id === draftId) ?? pass?.drafts[0] ?? null,
-    [pass, draftId],
+  useEffect(() => {
+    if (!pass) return
+    setBeatId(
+      (current) => current || pass.outline.find((beat) => beat.status === 'drafted')?.id || pass.outline[0]?.id || '',
+    )
+  }, [pass])
+
+  const beatDrafts = useMemo(
+    () => pass?.drafts.filter((d) => d.beatId === beatId) ?? [],
+    [pass, beatId],
   )
+
+  const draft = useMemo(
+    () => beatDrafts.find((d) => d.id === draftId) ?? beatDrafts[0] ?? null,
+    [beatDrafts, draftId],
+  )
+
+  const activeBeat = pass?.outline.find((beat) => beat.id === beatId)
 
   const anachronisms = useMemo(
     () => (timeline && draft ? checkAnachronisms(draft.checks, timeline, year) : []),
@@ -111,7 +126,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
   )
 
   if (error) return <p className="error">{error}</p>
-  if (!pass || !draft) return <p className="muted-note">Loading the forge pass…</p>
+  if (!pass) return <p className="muted-note">Loading the forge pass…</p>
 
   async function runLive() {
     if (!provider || !pass) return
@@ -120,7 +135,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
     setLiveCheck(null)
     try {
       const canon = books.length > 0 ? renderCorpus(books) : ''
-      const draftedBeat = pass.outline.find((beat) => beat.status === 'drafted')
+      const beat = pass.outline.find((b) => b.id === beatId)
       const worldBible = [pass.worldBible.summary, ...pass.worldBible.facts.map((fact) => `- ${fact}`)].join('\n')
       const outline = pass.outline
         .map((beat, i) => `${i + 1}. ${beat.title} - ${beat.summary} (${beat.status})`)
@@ -132,7 +147,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
           { role: 'system', content: FORGE_PROMPT },
           {
             role: 'user',
-            content: `${canon ? `# The canon\n\n${canon}\n\n` : ''}# World bible\n\n${worldBible}\n\n# Outline\n\n${outline}\n\nDraft this beat: ${draftedBeat?.title ?? 'the drafted beat'}.`,
+            content: `${canon ? `# The canon\n\n${canon}\n\n` : ''}# World bible\n\n${worldBible}\n\n# Outline\n\n${outline}\n\nDraft this beat: ${beat?.title ?? 'the selected beat'}.`,
           },
         ],
         jsonSchema: FORGE_SCHEMA,
@@ -166,6 +181,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
 
       const candidate: ForgeDraft = {
         id: `draft-live-${Date.now()}`,
+        beatId,
         label: 'Live draft',
         note: `Live · ${provider.model || provider.label}`,
         paragraphs,
@@ -238,10 +254,19 @@ export default function Forge({ provider, books, onConnect }: Props) {
         <h3 className="chronicle-heading">Outline</h3>
         <ol className="outline">
           {pass.outline.map((beat, i) => (
-            <li key={beat.id} className={beat.status}>
+            <li key={beat.id} className={`${beat.status}${beat.id === beatId ? ' selected' : ''}`}>
               <span className="beat-number">{i + 1}</span>
               <div className="beat-body">
-                <h4>{beat.title}</h4>
+                <button
+                  className="beat-title"
+                  onClick={() => {
+                    setBeatId(beat.id)
+                    setDraftId('')
+                    setSelectedCheck(null)
+                  }}
+                >
+                  {beat.title}
+                </button>
                 <p>{beat.summary}</p>
               </div>
               <span className="beat-status">{beat.status}</span>
@@ -252,9 +277,11 @@ export default function Forge({ provider, books, onConnect }: Props) {
 
       <section>
         <h3 className="chronicle-heading">Draft</h3>
+        {draft ? (
+          <>
         <div className="draft-bar">
           <div className="draft-toggle" role="group" aria-label="Draft">
-            {pass.drafts.map((d) => (
+            {beatDrafts.map((d) => (
               <button
                 key={d.id}
                 className={d.id === draft.id ? 'active' : ''}
@@ -280,13 +307,33 @@ export default function Forge({ provider, books, onConnect }: Props) {
         </div>
 
         <div className="forge-scene">
-          <h3>{pass.title}</h3>
+          <h3>{activeBeat?.title ?? pass.title}</h3>
           {draft.paragraphs.map((paragraph, i) => (
             <p key={i}>{annotate(paragraph, draft.checks, selectedCheck, setSelectedCheck)}</p>
           ))}
         </div>
+          </>
+        ) : (
+          <div className="empty-state">
+            <h3>No draft for this beat yet</h3>
+            <p>
+              This beat is planned. Draft it from the world bible and the whole canon, then check it before
+              it is accepted.
+            </p>
+            {provider ? (
+              <button onClick={runLive} disabled={running}>
+                {running ? 'Writing…' : `Draft "${activeBeat?.title ?? 'this beat'}"`}
+              </button>
+            ) : (
+              <button className="ghost" onClick={onConnect}>
+                Connect model
+              </button>
+            )}
+          </div>
+        )}
       </section>
 
+      {draft && (
       <section>
         <h3 className="chronicle-heading">Canon check</h3>
         <ol className="forge-checks">
@@ -318,6 +365,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
           ))}
         </ol>
       </section>
+      )}
 
       <p className="pass-meta">
         {pass.generatedBy} · world bible and whole canon in one context

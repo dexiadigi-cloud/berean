@@ -146,6 +146,7 @@ export interface ForgeBeat {
 
 export interface ForgeDraft {
   id: string
+  beatId?: string
   label: string
   note: string
   paragraphs: string[]

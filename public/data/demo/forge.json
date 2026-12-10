@@ -192,7 +192,8 @@
         "allusion": 1,
         "invented": 4,
         "contradiction": 1
-      }
+      },
+      "beatId": "beat-3"
     },
     {
       "id": "draft-2",
@@ -328,7 +329,8 @@
         "allusion": 1,
         "invented": 4,
         "contradiction": 0
-      }
+      },
+      "beatId": "beat-3"
     }
   ],
   "generatedBy": "SubQ Savant · subq-savant-1.4",
