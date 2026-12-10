@@ -1,6 +1,6 @@
 # Berean
 
-![Berean - whole-corpus Scripture workbench](public/brand/berean-lockup.svg)
+![Berean - whole-corpus Scripture workbench](public/brand/berean-logo-crop.png)
 
 **A whole-corpus Scripture workbench.** Berean reads an entire corpus in a
 single request - the full canon, a five-year diary, a world bible - and answers

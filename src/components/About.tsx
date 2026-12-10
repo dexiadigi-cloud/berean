@@ -18,7 +18,7 @@ export default function About({ onClose }: Props) {
           <span className="about-eyebrow">About</span>
           <img
             className="about-lockup"
-            src={`${BASE}brand/berean-lockup.svg`}
+            src={`${BASE}brand/berean-logo-crop.png`}
             alt="Berean - whole-corpus Scripture workbench"
           />
           <button className="ghost" onClick={onClose}>

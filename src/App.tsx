@@ -3,7 +3,6 @@ import About from './components/About'
 import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
 import Forge from './components/Forge'
-import { Mark } from './components/Logo'
 import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
 import { auditHarmony, type AuditReport } from './lib/audit'
@@ -331,13 +330,10 @@ export default function App() {
     <div className="app">
       <header className="masthead">
         <div className="brand">
-          <span className="brand-mark">
-            <Mark />
-          </span>
-          <div className="brand-text">
-            <h1>Berean</h1>
-            <p>Whole-corpus Scripture workbench</p>
-          </div>
+          <h1 className="brand-logo">
+            <img src={`${import.meta.env.BASE_URL}brand/berean-logo-crop.png`} alt="Berean" />
+          </h1>
+          <p className="brand-tagline">Whole-corpus Scripture workbench</p>
         </div>
         <div className="masthead-meta">
           <button className="linkish" onClick={() => setAboutOpen(true)}>
