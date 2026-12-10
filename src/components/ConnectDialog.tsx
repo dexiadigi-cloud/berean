@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useDialogFocus } from '../lib/useDialogFocus'
 import { chatComplete, DEFAULT_PROXY_URL, PROVIDER_PRESETS, type ProviderConfig } from '../lib/providers'
+import { useDialogFocus } from '../lib/useDialogFocus'
 
 interface Props {
   open: boolean
@@ -64,13 +64,14 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
         config: current(),
         messages: [{ role: 'user', content: 'Reply with exactly: OK' }],
       })
-      setStatus({ kind: 'ok', message: `Connected - ${reply.trim().slice(0, 80)}` })
+      setStatus({ kind: 'ok', message: `Connected — ${reply.trim().slice(0, 80)}` })
     } catch (err) {
       setStatus({ kind: 'error', message: err instanceof Error ? err.message : String(err) })
     }
   }
 
   const canSave = baseUrl.trim().length > 0 && model.trim().length > 0
+  const proxyOverridesNonSubq = presetId !== 'subq' && proxyUrl.trim().length > 0
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -85,7 +86,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
         <h2>Connect a model</h2>
         <p className="modal-sub">
           SubQ Savant is the default. Any OpenAI-compatible API works too. Your key is kept only in this
-          tab&apos;s session storage - never written to disk or to the repo.
+          tab&apos;s session storage — never written to disk or to the repo.
         </p>
 
         <label className="field">
@@ -133,8 +134,15 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
         <p className="field-note">
           Browsers block direct API calls to some providers (CORS). Run{' '}
           <code>node scripts/proxy.mjs</code> from the repo and enter its URL here. GitHub Pages cannot host
-          the proxy - it serves static files only.
+          the proxy — it serves static files only.
         </p>
+
+        {proxyOverridesNonSubq && (
+          <p className="status error">
+            Note: While Proxy URL is filled, requests route through the proxy instead of the Base URL above.
+            The hosted default proxy only forwards to SubQ Savant.
+          </p>
+        )}
 
         {status.kind !== 'idle' && (
           <p className={`status ${status.kind}`}>
@@ -143,26 +151,31 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
         )}
 
         <div className="modal-actions">
-          <button className="ghost" onClick={test} disabled={!canSave || status.kind === 'testing'}>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={test}
+            disabled={!canSave || status.kind === 'testing'}
+          >
             Test connection
           </button>
           <span className="spacer" />
           {initial && (
-            <button className="ghost danger" onClick={() => onSave(null)}>
+            <button type="button" className="btn btn-ghost btn-danger" onClick={() => onSave(null)}>
               Disconnect
             </button>
           )}
-          <button className="ghost" onClick={onClose}>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>
             Cancel
           </button>
-          <button onClick={() => onSave(current())} disabled={!canSave}>
+          <button type="button" className="btn btn-primary" onClick={() => onSave(current())} disabled={!canSave}>
             Save for this session
           </button>
         </div>
 
         <p className="modal-foot">
-          Requests go straight from this page to the provider. If a provider blocks browser requests
-          (CORS), live mode cannot reach it from a static site.
+          Requests go straight from this page to the provider (or your proxy). If a provider blocks browser
+          requests (CORS), live mode cannot reach it without a proxy.
         </p>
       </div>
     </div>

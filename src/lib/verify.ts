@@ -1,5 +1,6 @@
 import type { Book, HarmonyEvent } from '../types'
-import { parseReferenceRanges } from './reference'
+import { findBookInCorpus } from './bookNames'
+import { validateReference } from './reference'
 
 export interface VerificationIssue {
   eventId: string
@@ -14,37 +15,10 @@ export interface VerificationReport {
   ok: boolean
 }
 
-function checkReference(book: Book, reference: string): string | null {
-  const ranges = parseReferenceRanges(reference)
-  if (!ranges) return `cannot parse "${reference}"`
-
-  for (const range of ranges) {
-    const start = book.chapters.find((c) => c.chapter === range.startChapter)
-    const end = book.chapters.find((c) => c.chapter === range.endChapter)
-    if (!start) return `chapter ${range.startChapter} does not exist`
-    if (!end) return `chapter ${range.endChapter} does not exist`
-
-    const startMax = start.verses[start.verses.length - 1].verse
-    const endMax = end.verses[end.verses.length - 1].verse
-    const sameChapter = range.startChapter === range.endChapter
-    if (
-      range.startVerse < 1 ||
-      range.startVerse > startMax ||
-      range.endVerse < 1 ||
-      range.endVerse > endMax ||
-      (sameChapter && range.startVerse > range.endVerse)
-    ) {
-      return `verses ${range.startVerse}-${range.endVerse} out of range`
-    }
-  }
-
-  return null
-}
-
 export function verifyHarmony(events: HarmonyEvent[], corpus: Book[]): VerificationReport {
   const issues: VerificationIssue[] = []
-  const byName = new Map(corpus.map((b) => [b.name.toLowerCase(), b]))
   const ids = new Set<string>()
+  const fullCanonLoaded = corpus.length >= 60
   let references = 0
 
   for (const event of events) {
@@ -64,7 +38,7 @@ export function verifyHarmony(events: HarmonyEvent[], corpus: Book[]): Verificat
 
     for (const account of event.accounts) {
       references += 1
-      const book = byName.get((account.book ?? '').toLowerCase())
+      const book = findBookInCorpus(corpus, account.book ?? '')
       if (!book) {
         issues.push({
           eventId: id,
@@ -73,12 +47,36 @@ export function verifyHarmony(events: HarmonyEvent[], corpus: Book[]): Verificat
         })
         continue
       }
-      const problem = checkReference(book, account.reference ?? '')
+      const problem = validateReference(book, account.reference ?? '')
       if (problem) {
         issues.push({
           eventId: id,
           severity: 'error',
           message: `${account.book} ${account.reference}: ${problem}`,
+        })
+      }
+    }
+
+    for (const cross of event.crossRefs ?? []) {
+      const book = findBookInCorpus(corpus, cross.book ?? '')
+      if (!book) {
+        if (fullCanonLoaded) {
+          references += 1
+          issues.push({
+            eventId: id,
+            severity: 'error',
+            message: `Cross-reference ${cross.book || 'Unknown book'} is not in the loaded canon.`,
+          })
+        }
+        continue
+      }
+      references += 1
+      const problem = validateReference(book, cross.reference ?? '')
+      if (problem) {
+        issues.push({
+          eventId: id,
+          severity: 'error',
+          message: `Cross-reference ${cross.book} ${cross.reference}: ${problem}`,
         })
       }
     }

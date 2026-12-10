@@ -79,4 +79,24 @@ describe('verifyHarmony', () => {
     expect(report.ok).toBe(false)
     expect(report.issues[0].message).toMatch(/No Gospel accounts/)
   })
+
+  it('validates crossRefs when their book is in the loaded corpus', () => {
+    const bad = verifyHarmony(
+      [
+        {
+          ...event([{ book: 'Matthew', reference: '5:1' }]),
+          crossRefs: [{ book: 'John', reference: '18:99', kind: 'echo' }],
+        },
+      ],
+      corpus,
+    )
+    expect(bad.ok).toBe(false)
+    expect(bad.issues[0].message).toMatch(/Cross-reference John 18:99/)
+  })
+
+  it('rejects reversed cross-chapter ranges', () => {
+    const bad = verifyHarmony([event([{ book: 'Matthew', reference: '6:1-5:1' }])], corpus)
+    expect(bad.ok).toBe(false)
+    expect(bad.issues[0].message).toMatch(/reversed/)
+  })
 })

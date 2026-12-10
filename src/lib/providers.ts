@@ -154,7 +154,11 @@ export async function chatComplete(opts: {
     try {
       data = await send({ type: 'json_object' })
     } catch {
-      data = await send()
+      try {
+        data = await send()
+      } catch (fallbackErr) {
+        throw normalizeNetworkError(fallbackErr)
+      }
     }
   }
 

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useDialogFocus } from '../lib/useDialogFocus'
+import { Mark } from './Logo'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -12,18 +13,34 @@ export default function About({ onClose }: Props) {
   useDialogFocus(true, overlayRef)
 
   return (
-    <div className="about-overlay" ref={overlayRef}>
+    <div
+      className="about-overlay"
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="About Berean"
+    >
+      <div className="about-topbar">
+        <span className="about-topbar-brand">
+          <Mark size={20} />
+          <span>Berean</span>
+        </span>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
+          Back to workbench
+        </button>
+      </div>
+
       <article className="about">
         <header className="about-head">
           <span className="about-eyebrow">About</span>
-          <img
-            className="about-lockup"
-            src={`${BASE}brand/berean-logo-crop.png`}
-            alt="Berean - whole-corpus Scripture workbench"
-          />
-          <button className="ghost" onClick={onClose}>
-            Back to the workbench
-          </button>
+          <div className="about-logo-frame">
+            <img
+              className="about-lockup"
+              src={`${BASE}brand/berean-logo-crop.png`}
+              alt="Berean — whole-corpus Scripture workbench"
+            />
+          </div>
+          <p className="about-tagline">Whole-corpus Scripture workbench</p>
         </header>
 
         <section>
@@ -38,7 +55,7 @@ export default function About({ onClose }: Props) {
             sources, cite the text, and say plainly where the accounts differ.
           </p>
           <p className="verse">
-            “...examined the Scriptures every day to see if these teachings were true.”
+            “…examined the Scriptures every day to see if these teachings were true.”
             <cite>Acts 17:11 · BSB</cite>
           </p>
         </section>
@@ -52,17 +69,15 @@ export default function About({ onClose }: Props) {
               the descriptions, the harmonization notes, and the precomputed demo outputs.
             </li>
             <li>
-              Every pass is designed around the whole canon as its context floor - the entire Bible is
-              about a million tokens, roughly a quarter of Savant's window - and each lens adds its own
+              Every pass is designed around the whole canon as its context floor — the entire Bible is
+              about a million tokens, roughly a quarter of Savant&apos;s window — and each lens adds its own
               corpus on top: the Gospels for Harmony, a diary for Chronicle, a world bible for Forge.
             </li>
             <li>
               The demo runs those passes from shipped JSON, so the site works with no key and no cost.
               Live mode is optional: connect SubQ Savant (the default) or any OpenAI-compatible API.
             </li>
-            <li>
-              This application was itself built with SubQ Savant inside OpenCode.
-            </li>
+            <li>This application was itself built with SubQ Savant inside OpenCode.</li>
           </ul>
         </section>
 
@@ -99,7 +114,7 @@ export default function About({ onClose }: Props) {
             <li>Every harmony event lists the Gospel passages it was drawn from, chapter and verse.</li>
             <li>
               Where the accounts differ, the event is flagged and the note gives a proposed harmonization.
-              Disputed questions are marked as disputed - not smoothed over.
+              Disputed questions are marked as disputed — not smoothed over.
             </li>
             <li>
               This is a study aid. It is not a pastor, a council, or a substitute for reading the text
@@ -112,8 +127,8 @@ export default function About({ onClose }: Props) {
           <h2>Built-in checks</h2>
           <ul>
             <li>
-              Every chapter:verse citation in the pass on screen is validated against the loaded corpus -
-              book, chapter and verse range - before it is trusted.
+              Every chapter:verse citation in the pass on screen is validated against the loaded corpus —
+              book, chapter and verse range — before it is trusted.
             </li>
             <li>
               Model output is parsed and schema-checked: malformed JSON, duplicate event ids, missing
@@ -132,23 +147,21 @@ export default function About({ onClose }: Props) {
               its cited passages and returns confirmed / uncertain / mismatch verdicts. A mismatch blocks
               the pass; uncertain events are kept with a note.
             </li>
-            <li>
-              Live runs are opt-in and use your own key; the demo needs no key and costs nothing.
-            </li>
+            <li>Live runs are opt-in and use your own key; the demo needs no key and costs nothing.</li>
           </ul>
         </section>
 
         <section>
           <h2>Data</h2>
           <ul>
-            <li>Berean Standard Bible (BSB) - primary translation.</li>
-            <li>King James Version (KJV) - secondary, for comparison.</li>
+            <li>Berean Standard Bible (BSB) — primary translation.</li>
+            <li>King James Version (KJV) — secondary, for comparison.</li>
             <li>
               Both come from{' '}
               <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noreferrer">
                 scrollmapper/bible_databases
               </a>
-              , and the raw corpus is downloaded on demand - never committed.
+              , and the raw corpus is downloaded on demand — never committed.
             </li>
             <li>
               Artwork: public-domain engravings by Gustave Doré (19th century), from{' '}
@@ -164,7 +177,7 @@ export default function About({ onClose }: Props) {
           <h2>Built with</h2>
           <ul>
             <li>Made by Jeremiah Lee (Dexia Digi).</li>
-            <li>SubQ Savant in OpenCode - long-context passes and application code.</li>
+            <li>SubQ Savant in OpenCode — long-context passes and application code.</li>
             <li>React, Vite and TypeScript.</li>
             <li>GitHub Pages for the static demo.</li>
             <li>

@@ -67,7 +67,7 @@
     "file": "art/prodigal-son.jpg",
     "title": "The Return of the Prodigal Son",
     "artist": "Gustave Doré",
-    "year": "2012",
+    "year": "1866",
     "source": "https://commons.wikimedia.org/wiki/File:Le_retour_de_l%27enfant_prodigue,_par_Gustave_Dor%C3%A9.jpg",
     "license": "Public domain"
   },
@@ -114,7 +114,7 @@
   "crucifixion": {
     "file": "art/crucifixion.jpg",
     "title": "The Crucifixion",
-    "artist": "Drawn by Gustave Doré, engraved by J. Gauchard Brunier. Scanned by Michael Gäbler with Epson Perfection 4490 Photo.",
+    "artist": "Gustave Doré (engr. J. Gauchard Brunier)",
     "year": "1866",
     "source": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Crucifixion_of_Jesus.jpg",
     "license": "Public domain"

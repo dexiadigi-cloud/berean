@@ -49,4 +49,19 @@ describe('checkAnachronisms', () => {
     )
     expect(result).toHaveLength(0)
   })
+
+  it('resolves numbered book aliases against timeline entries', () => {
+    const extended: CanonTimeline = {
+      ...timeline,
+      books: { ...timeline.books, 'I Corinthians': { from: 53, to: 55 } },
+    }
+    const result = checkAnachronisms(
+      [check('c5', 'character', [{ book: '1 Corinthians', reference: '15:3' }])],
+      extended,
+      45,
+    )
+    expect(result).toHaveLength(1)
+    expect(result[0].status).toBe('not-yet')
+    expect(result[0].book).toBe('I Corinthians')
+  })
 })

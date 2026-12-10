@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#100e0a" />
     <meta
       name="description"
-      content="Berean - a whole-corpus Scripture workbench powered by SubQ Savant. Harmony, Chronicle and Forge over the entire canon in one context."
+      content="Berean — a whole-corpus Scripture workbench powered by SubQ Savant. Harmony, Chronicle and Forge over the entire canon in one context."
     />
     <meta property="og:title" content="Berean · Whole-corpus Scripture workbench" />
     <meta
@@ -27,9 +27,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var t = localStorage.getItem('berean.theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          if (t === 'light') {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f0e4');
+          }
+        }
+      } catch (e) {}
+    </script>
     <title>Berean · Whole-corpus Scripture workbench</title>
   </head>
   <body>

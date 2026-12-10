@@ -87,4 +87,17 @@ describe('verifyChronicle', () => {
     expect(bad.ok).toBe(false)
     expect(bad.issues[0].message).toMatch(/out of range/)
   })
+
+  it('resolves numbered book aliases in echoes', () => {
+    const canon: Book[] = [
+      { name: 'II Corinthians', chapters: [{ chapter: 4, verses: [{ verse: 8, text: 'a' }, { verse: 9, text: 'b' }] }] },
+    ]
+    const base = theme('1742-04-01', 'declining')
+    const ok = verifyChronicle(
+      { themes: [{ ...base, echoes: [{ book: '2 Corinthians', reference: '4:8-9' }] }], prayers: [] },
+      entries,
+      canon,
+    )
+    expect(ok.ok).toBe(true)
+  })
 })

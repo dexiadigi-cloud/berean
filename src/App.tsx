@@ -1,29 +1,44 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import About from './components/About'
 import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
 import Forge from './components/Forge'
+import Inspector, { type InspectorTarget } from './components/Inspector'
 import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
 import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
+import type { Anachronism } from './lib/canonTimeline'
 import { renderCorpus } from './lib/corpusText'
+import { extractJson } from './lib/json'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
-import { extractPassage } from './lib/reference'
 import { useDialogFocus } from './lib/useDialogFocus'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
-import type { ArtCredit, ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
+import type {
+  ArtCredit,
+  ArtIndex,
+  Book,
+  ChronicleEcho,
+  ChronicleEntry,
+  ForgeCheck,
+  HarmonyEvent,
+  HarmonyPass,
+  TranslationIndex,
+} from './types'
 
 type LensId = 'harmony' | 'chronicle' | 'forge'
+type ThemeMode = 'dark' | 'light'
+type CorpusScope = 'none' | 'gospels' | 'canon'
 
 const LENSES: { id: LensId; label: string; blurb: string }[] = [
   { id: 'harmony', label: 'Harmony', blurb: 'The four Gospels aligned event by event, every claim cited.' },
-  { id: 'chronicle', label: 'Chronicle', blurb: 'Themes traced across years of journals, sermons and letters.' },
+  { id: 'chronicle', label: 'Chronicle', blurb: 'Themes traced across five years of journals, sermons and letters.' },
   { id: 'forge', label: 'Forge', blurb: 'Scenes written from a world bible, checked against the whole canon.' },
 ]
 
 const GOSPELS = ['matthew', 'mark', 'luke', 'john']
 const GOSPEL_NAMES = ['Matthew', 'Mark', 'Luke', 'John']
+const GOSPEL_ABBR = ['Mt', 'Mk', 'Lk', 'Jn']
 
 const HARMONY_PROMPT = `You are Berean, a whole-corpus Scripture workbench.
 Build a harmony of the four Gospels: every event in the life of Jesus, in order, aligned across all four accounts.
@@ -86,14 +101,6 @@ const HARMONY_SCHEMA: Record<string, unknown> = {
   required: ['events'],
 }
 
-function extractJson(text: string): string {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
-  if (fenced) return fenced[1].trim()
-  const start = text.indexOf('{')
-  const end = text.lastIndexOf('}')
-  return start >= 0 && end > start ? text.slice(start, end + 1) : text
-}
-
 function compact(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`
@@ -104,10 +111,23 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err)
 }
 
+function initialTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem('berean.theme')
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // ignore storage errors
+  }
+  return 'dark'
+}
+
 export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme)
   const [translations, setTranslations] = useState<TranslationIndex[]>([])
   const [translationId, setTranslationId] = useState('bsb')
   const [books, setBooks] = useState<Book[]>([])
+  const [loadedScope, setLoadedScope] = useState<CorpusScope>('none')
+  const [bookFilter, setBookFilter] = useState('')
   const [lens, setLens] = useState<LensId>('harmony')
   const [busy, setBusy] = useState(false)
   const [running, setRunning] = useState(false)
@@ -130,6 +150,45 @@ export default function App() {
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false)
+
+  // Chronicle Inspector state
+  const [chronicleInspector, setChronicleInspector] = useState<
+    | {
+        kind: 'entry'
+        entry: ChronicleEntry
+        index: number
+        entries: ChronicleEntry[]
+        source: string
+        highlightQuote?: string
+      }
+    | { kind: 'echo'; echo: ChronicleEcho; themeTitle: string }
+    | null
+  >(null)
+  const [chronicleReaderIndex, setChronicleReaderIndex] = useState<number | null>(null)
+
+  // Forge Inspector state
+  const [forgeInspector, setForgeInspector] = useState<{
+    check: ForgeCheck
+    year: number
+    anachronisms: Anachronism[]
+  } | null>(null)
+
+  const searchInputRef = useRef<HTMLInputElement>(null)
+  const loadSeqRef = useRef(0)
+  const autoLoadedRef = useRef(false)
+  const harmonyAbortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('berean.theme', theme)
+    } catch {
+      // ignore storage errors
+    }
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f0e4' : '#100e0a')
+  }, [theme])
 
   useEffect(() => {
     let cancelled = false
@@ -152,7 +211,13 @@ export default function App() {
     fetch(`${import.meta.env.BASE_URL}data/demo/harmony.json`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: HarmonyPass | null) => {
-        if (!cancelled) setHarmony(data)
+        if (cancelled || !data) return
+        setHarmony(data)
+        if (window.innerWidth > 1100) {
+          const featured =
+            data.events.find((e) => e.id === 'annunciation-jesus') ?? data.events[0] ?? null
+          setSelectedEvent((cur) => cur ?? featured)
+        }
       })
       .catch(() => {})
     return () => {
@@ -172,6 +237,38 @@ export default function App() {
     }
   }, [])
 
+  useEffect(() => () => harmonyAbortRef.current?.abort(), [])
+
+  const translation = translations.find((t) => t.id === translationId)
+
+  const loadCorpusScope = useCallback(
+    async (targetTranslation: TranslationIndex, scope: Exclude<CorpusScope, 'none'>) => {
+      const seq = ++loadSeqRef.current
+      const slugs = scope === 'gospels' ? GOSPELS : targetTranslation.books.map((b) => b.slug)
+      setBusy(true)
+      setError(null)
+      try {
+        const nextBooks = await loadBooks(targetTranslation.id, slugs)
+        if (loadSeqRef.current !== seq) return
+        setBooks(nextBooks)
+        setLoadedScope(scope)
+      } catch (err) {
+        if (loadSeqRef.current !== seq) return
+        setError(errorMessage(err))
+      } finally {
+        if (loadSeqRef.current === seq) setBusy(false)
+      }
+    },
+    [],
+  )
+
+  // Auto-load the four Gospels on first visit so Scripture passages are visible immediately
+  useEffect(() => {
+    if (autoLoadedRef.current || !translation) return
+    autoLoadedRef.current = true
+    void loadCorpusScope(translation, 'gospels')
+  }, [translation, loadCorpusScope])
+
   // Every pass on screen - shipped or live - is re-checked against the
   // loaded corpus: ids, required fields and every chapter:verse citation.
   useEffect(() => {
@@ -182,119 +279,17 @@ export default function App() {
     setVerification(verifyHarmony(harmony.events, books))
   }, [harmony, books])
 
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key !== 'Escape') return
-      setConnectOpen(false)
-      setAboutOpen(false)
-      setLightbox(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  const translation = translations.find((t) => t.id === translationId)
   const stats = useMemo(() => corpusStats(books), [books])
   const loaded = useMemo(() => new Set(books.map((b) => b.name.toLowerCase())), [books])
   const gospelCount = GOSPELS.filter((g) => loaded.has(g)).length
   const active = LENSES.find((l) => l.id === lens) ?? LENSES[0]
-  const selectedArt = selectedEvent ? art[selectedEvent.id] : undefined
-  const selectedCrossRefs = selectedEvent?.crossRefs ?? []
   const selectedFinding =
     selectedEvent && audit ? audit.findings.find((f) => f.eventId === selectedEvent.id) : undefined
 
-  async function load(slugs: string[]) {
-    if (!translation) return
-    setBusy(true)
-    setError(null)
-    try {
-      setBooks(await loadBooks(translation.id, slugs))
-      setSelectedEvent(null)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  async function runHarmony() {
-    if (!provider || gospelCount < 4) return
-    setRunning(true)
-    setError(null)
-    setVerification(null)
-    setAudit(null)
-    setAuditError(null)
-    setPhase('reading')
-    try {
-      const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
-      const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
-      const corpus = [renderCorpus(gospelBooks), renderCorpus(otherBooks)].filter(Boolean).join('\n\n')
-
-      const content = await chatComplete({
-        config: provider,
-        messages: [
-          { role: 'system', content: HARMONY_PROMPT },
-          {
-            role: 'user',
-            content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
-          },
-        ],
-        jsonSchema: HARMONY_SCHEMA,
-      })
-
-      const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
-      if (!Array.isArray(parsed.events) || parsed.events.length === 0) {
-        throw new Error('The model returned no harmony events.')
-      }
-
-      const events = [...parsed.events]
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        .map((event, i) => ({ ...event, order: i + 1 }))
-
-      const report = verifyHarmony(events, books)
-      setVerification(report)
-      if (!report.ok) {
-        setError(
-          `The live pass failed verification (${report.issues.length} issue${report.issues.length === 1 ? '' : 's'}), so the previous pass was kept. See the report under New run.`,
-        )
-        return
-      }
-
-      if (auditEnabled) {
-        setPhase('auditing')
-        try {
-          const auditReport = await auditHarmony({ provider, events, corpus })
-          setAudit(auditReport)
-          if (auditReport.mismatch > 0) {
-            setError(
-              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations, so the previous pass was kept. See the audit under New run.`,
-            )
-            return
-          }
-        } catch (err) {
-          // An audit failure is not evidence against the pass: report it and
-          // keep the structurally verified result.
-          setAuditError(errorMessage(err))
-        }
-      }
-
-      setHarmony({
-        translation: translation?.name ?? '',
-        generatedBy: `live pass · ${provider.label} · ${provider.model}`,
-        generatedAt: new Date().toISOString().slice(0, 10),
-        scope: 'Full harmony pass',
-        corpusTokens: corpusStats(books).tokens,
-        events,
-      })
-      setSelectedEvent(null)
-      setPeriodFilter('all')
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setRunning(false)
-      setPhase('idle')
-    }
-  }
+  const filteredBooks = useMemo(() => {
+    const q = bookFilter.trim().toLowerCase()
+    return q ? books.filter((b) => b.name.toLowerCase().includes(q)) : books
+  }, [books, bookFilter])
 
   const periods = useMemo(() => {
     if (!harmony) return []
@@ -326,24 +321,301 @@ export default function App() {
       .filter(([, events]) => events.length > 0)
   }, [periods, periodFilter, query, onlyDifficult])
 
+  const visibleEvents = useMemo(
+    () => visiblePeriods.flatMap(([, events]) => events),
+    [visiblePeriods],
+  )
+
+  const galleryEvents = useMemo(
+    () => visibleEvents.filter((event) => Boolean(art[event.id])),
+    [visibleEvents, art],
+  )
+
+  const eventPosition = useMemo(() => {
+    if (!selectedEvent || visibleEvents.length === 0) return null
+    const idx = visibleEvents.findIndex((e) => e.id === selectedEvent.id)
+    if (idx < 0) return null
+    return { index: idx, total: visibleEvents.length }
+  }, [selectedEvent, visibleEvents])
+
+  const stepHarmonyEvent = useCallback(
+    (delta: -1 | 1) => {
+      if (visibleEvents.length === 0) return
+      const currentIdx = selectedEvent
+        ? visibleEvents.findIndex((e) => e.id === selectedEvent.id)
+        : -1
+      const nextIdx =
+        currentIdx < 0
+          ? 0
+          : Math.max(0, Math.min(visibleEvents.length - 1, currentIdx + delta))
+      setSelectedEvent(visibleEvents[nextIdx])
+    },
+    [visibleEvents, selectedEvent],
+  )
+
+  // Global keyboard shortcuts: Escape layering, '/' search, 'j'/'k' event stepping
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        if (lightbox) {
+          setLightbox(null)
+        } else if (connectOpen) {
+          setConnectOpen(false)
+        } else if (aboutOpen) {
+          setAboutOpen(false)
+        } else if (mobileInspectorOpen) {
+          setMobileInspectorOpen(false)
+        }
+        return
+      }
+
+      if (lightbox || connectOpen || aboutOpen) return
+      const target = event.target as HTMLElement | null
+      const typing =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      if (typing) return
+
+      if (lens === 'harmony' && event.key === '/') {
+        event.preventDefault()
+        searchInputRef.current?.focus()
+      } else if (lens === 'harmony' && event.key === 'j') {
+        event.preventDefault()
+        stepHarmonyEvent(1)
+      } else if (lens === 'harmony' && event.key === 'k') {
+        event.preventDefault()
+        stepHarmonyEvent(-1)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox, connectOpen, aboutOpen, mobileInspectorOpen, lens, stepHarmonyEvent])
+
+  async function runHarmony() {
+    if (!provider || gospelCount < 4) return
+    harmonyAbortRef.current?.abort()
+    const controller = new AbortController()
+    harmonyAbortRef.current = controller
+
+    setRunning(true)
+    setError(null)
+    setAudit(null)
+    setAuditError(null)
+    setPhase('reading')
+    try {
+      const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
+      const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
+      const corpus = [renderCorpus(gospelBooks), renderCorpus(otherBooks)].filter(Boolean).join('\n\n')
+
+      const content = await chatComplete({
+        config: provider,
+        messages: [
+          { role: 'system', content: HARMONY_PROMPT },
+          {
+            role: 'user',
+            content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
+          },
+        ],
+        jsonSchema: HARMONY_SCHEMA,
+        signal: controller.signal,
+      })
+
+      const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
+      if (!Array.isArray(parsed.events) || parsed.events.length === 0) {
+        throw new Error('The model returned no harmony events.')
+      }
+
+      const events = [...parsed.events]
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        .map((event, i) => ({ ...event, order: i + 1 }))
+
+      const report = verifyHarmony(events, books)
+      setVerification(report)
+      if (!report.ok) {
+        setError(
+          `The live pass failed verification (${report.issues.length} issue${report.issues.length === 1 ? '' : 's'}), so the previous pass was kept. See the report under Live workbench.`,
+        )
+        return
+      }
+
+      if (auditEnabled) {
+        setPhase('auditing')
+        try {
+          const auditReport = await auditHarmony({ provider, events, corpus })
+          setAudit(auditReport)
+          if (auditReport.mismatch > 0) {
+            setError(
+              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations, so the previous pass was kept. See the audit under Live workbench.`,
+            )
+            return
+          }
+        } catch (err) {
+          setAuditError(errorMessage(err))
+        }
+      }
+
+      setHarmony({
+        translation: translation?.name ?? '',
+        generatedBy: `live pass · ${provider.label} · ${provider.model}`,
+        generatedAt: new Date().toISOString().slice(0, 10),
+        scope: 'Full harmony pass',
+        corpusTokens: corpusStats(books).tokens,
+        events,
+      })
+      setSelectedEvent(events[0] ?? null)
+      setPeriodFilter('all')
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
+      setError(errorMessage(err))
+    } finally {
+      setRunning(false)
+      setPhase('idle')
+    }
+  }
+
+  function selectHarmonyEvent(event: HarmonyEvent) {
+    setSelectedEvent(event)
+    if (window.innerWidth <= 1100) setMobileInspectorOpen(true)
+  }
+
+  const handleInspectChronicleEntry = useCallback(
+    (
+      entry: ChronicleEntry,
+      index: number,
+      entries: ChronicleEntry[],
+      source: string,
+      highlightQuote?: string,
+    ) => {
+      setChronicleInspector({ kind: 'entry', entry, index, entries, source, highlightQuote })
+      if (window.innerWidth <= 1100) setMobileInspectorOpen(true)
+    },
+    [],
+  )
+
+  const handleInspectChronicleEcho = useCallback((echo: ChronicleEcho, themeTitle: string) => {
+    setChronicleInspector({ kind: 'echo', echo, themeTitle })
+    if (window.innerWidth <= 1100) setMobileInspectorOpen(true)
+  }, [])
+
+  const handleSelectForgeCheck = useCallback(
+    (check: ForgeCheck | null, meta: { year: number; anachronisms: Anachronism[] }) => {
+      setForgeInspector(check ? { check, ...meta } : null)
+      if (check && window.innerWidth <= 1100) setMobileInspectorOpen(true)
+    },
+    [],
+  )
+
+  function stepChronicleEntry(delta: -1 | 1) {
+    if (chronicleInspector?.kind !== 'entry') return
+    const nextIdx = Math.max(
+      0,
+      Math.min(chronicleInspector.entries.length - 1, chronicleInspector.index + delta),
+    )
+    setChronicleInspector({
+      ...chronicleInspector,
+      index: nextIdx,
+      entry: chronicleInspector.entries[nextIdx],
+      highlightQuote: undefined,
+    })
+  }
+
+  const inspectorTarget: InspectorTarget = useMemo(() => {
+    if (lens === 'harmony') {
+      return selectedEvent ? { kind: 'harmony', event: selectedEvent } : null
+    }
+    if (lens === 'chronicle') {
+      if (!chronicleInspector) return null
+      if (chronicleInspector.kind === 'entry') {
+        return {
+          kind: 'chronicle-entry',
+          entry: chronicleInspector.entry,
+          index: chronicleInspector.index,
+          total: chronicleInspector.entries.length,
+          source: chronicleInspector.source,
+          highlightQuote: chronicleInspector.highlightQuote,
+        }
+      }
+      return {
+        kind: 'chronicle-echo',
+        echo: chronicleInspector.echo,
+        themeTitle: chronicleInspector.themeTitle,
+      }
+    }
+    return forgeInspector
+      ? {
+          kind: 'forge-check',
+          check: forgeInspector.check,
+          year: forgeInspector.year,
+          anachronisms: forgeInspector.anachronisms,
+        }
+      : null
+  }, [lens, selectedEvent, chronicleInspector, forgeInspector])
+
+  function clearHarmonyFilters() {
+    setQuery('')
+    setPeriodFilter('all')
+    setOnlyDifficult(false)
+  }
+
   return (
     <div className="app">
       <header className="masthead">
         <div className="brand">
           <h1 className="brand-logo">
-            <img src={`${import.meta.env.BASE_URL}brand/berean-logo-crop.png`} alt="Berean" />
+            <span className="brand-logo-frame">
+              <img src={`${import.meta.env.BASE_URL}brand/berean-logo.png`} alt="Berean" />
+            </span>
           </h1>
           <p className="brand-tagline">Whole-corpus Scripture workbench</p>
         </div>
+
+        <nav className="lenses masthead-lenses" aria-label="Workbench lenses">
+          {LENSES.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              className={l.id === lens ? 'active' : ''}
+              onClick={() => {
+                setLens(l.id)
+                setMobileInspectorOpen(false)
+              }}
+            >
+              {l.label}
+            </button>
+          ))}
+        </nav>
+
         <div className="masthead-meta">
-          <button className="linkish" onClick={() => setAboutOpen(true)}>
-            About
+          <button
+            type="button"
+            className="btn btn-icon"
+            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            aria-label={theme === 'dark' ? 'Switch to Parchment light mode' : 'Switch to Candlelight dark mode'}
+            title={theme === 'dark' ? 'Parchment (light)' : 'Candlelight (dark)'}
+          >
+            {theme === 'dark' ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
           </button>
-          <button className="ghost connect" onClick={() => setConnectOpen(true)}>
+          <button type="button" className="btn btn-ghost btn-sm connect" onClick={() => setConnectOpen(true)}>
             {provider ? `Live · ${provider.label}` : 'Connect model'}
           </button>
-          <span className="pill">SubQ Savant · subq-savant-1.4</span>
-          <span className="masthead-note">one request · whole corpus · no chunking, no RAG</span>
+          <span className="pill">
+            {provider ? `${provider.model || provider.label}` : 'Demo · SubQ Savant 1.4'}
+          </span>
+          <button type="button" className="linkish" onClick={() => setAboutOpen(true)}>
+            About
+          </button>
         </div>
       </header>
 
@@ -356,9 +628,12 @@ export default function App() {
             <select
               value={translationId}
               onChange={(e) => {
-                setTranslationId(e.target.value)
-                setBooks([])
-                setSelectedEvent(null)
+                const nextId = e.target.value
+                setTranslationId(nextId)
+                const nextTrans = translations.find((t) => t.id === nextId)
+                if (nextTrans && loadedScope !== 'none') {
+                  void loadCorpusScope(nextTrans, loadedScope)
+                }
               }}
             >
               {translations.map((t) => (
@@ -370,15 +645,21 @@ export default function App() {
           </label>
 
           <div className="load-actions">
-            <button onClick={() => load(GOSPELS)} disabled={!translation || busy}>
-              {busy ? 'Loading…' : 'Load the Gospels'}
-            </button>
             <button
-              className="ghost"
-              onClick={() => translation && load(translation.books.map((b) => b.slug))}
+              type="button"
+              className={`btn ${loadedScope === 'gospels' ? 'btn-subtle active' : 'btn-primary'}`}
+              onClick={() => translation && loadCorpusScope(translation, 'gospels')}
               disabled={!translation || busy}
             >
-              Load the whole canon
+              {busy && loadedScope !== 'canon' ? 'Loading…' : 'Load the Gospels (4)'}
+            </button>
+            <button
+              type="button"
+              className={`btn ${loadedScope === 'canon' ? 'btn-subtle active' : 'btn-ghost'}`}
+              onClick={() => translation && loadCorpusScope(translation, 'canon')}
+              disabled={!translation || busy}
+            >
+              {busy && loadedScope === 'canon' ? 'Loading…' : 'Load the whole canon (66)'}
             </button>
           </div>
 
@@ -404,18 +685,32 @@ export default function App() {
               <div className="context-meter">
                 <div className="context-meter-head">
                   <span>Context in use</span>
-                  <span>{compact(stats.tokens)} / 4M</span>
+                  <span>
+                    {compact(stats.tokens)} / 4M ({((stats.tokens / 4_000_000) * 100).toFixed(1)}%)
+                  </span>
                 </div>
                 <div className="context-meter-track">
                   <div
                     className="context-meter-fill"
-                    style={{ width: `${Math.max(1, Math.min(100, (stats.tokens / 4_000_000) * 100))}%` }}
+                    style={{ width: `${Math.max(1.5, Math.min(100, (stats.tokens / 4_000_000) * 100))}%` }}
                   />
                 </div>
-                <p>SubQ Savant sees the whole corpus in one request.</p>
+                <p>SubQ Savant reads the entire loaded corpus in one request.</p>
               </div>
+
+              {books.length > 6 && (
+                <input
+                  type="search"
+                  className="library-filter"
+                  value={bookFilter}
+                  onChange={(e) => setBookFilter(e.target.value)}
+                  placeholder="Filter loaded books…"
+                  aria-label="Filter loaded books"
+                />
+              )}
+
               <ul className="book-list">
-                {books.map((book) => (
+                {filteredBooks.map((book) => (
                   <li key={book.name}>
                     <span>{book.name}</span>
                     <em>{book.chapters.length} ch</em>
@@ -427,17 +722,22 @@ export default function App() {
         </aside>
 
         <section className="panel stage">
-          <nav className="lenses">
-            {LENSES.map((l) => (
-              <button key={l.id} className={l.id === lens ? 'active' : ''} onClick={() => setLens(l.id)}>
-                {l.label}
-              </button>
-            ))}
-          </nav>
-
           <div className="stage-head">
-            <h2>{active.label}</h2>
-            <p>{active.blurb}</p>
+            <div className="stage-head-row">
+              <div>
+                <h2>{active.label}</h2>
+                <p>{active.blurb}</p>
+              </div>
+              {inspectorTarget && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm mobile-inspector-trigger"
+                  onClick={() => setMobileInspectorOpen(true)}
+                >
+                  View citations
+                </button>
+              )}
+            </div>
           </div>
 
           {lens === 'harmony' && (
@@ -445,14 +745,9 @@ export default function App() {
               {harmony && (
                 <p className="harmony-meta">
                   {harmony.events.length} events · {periods.length} periods ·{' '}
-                  {harmony.events.filter((event) => art[event.id]).length} engravings
+                  {harmony.events.filter((event) => art[event.id]).length} Doré engravings
                 </p>
               )}
-              <div className="readiness">
-                <span className={gospelCount === 4 ? 'dot ready' : 'dot'} />
-                {gospelCount === 4 ? 'All four Gospels in context' : `${gospelCount} of 4 Gospels loaded`}
-                {books.length > 0 && <span className="readiness-tokens">· ~{compact(stats.tokens)} tokens</span>}
-              </div>
 
               <RunPanel
                 gospelCount={gospelCount}
@@ -463,9 +758,10 @@ export default function App() {
                 auditEnabled={auditEnabled}
                 audit={audit}
                 auditError={auditError}
-                onLoadCorpus={() => load(GOSPELS)}
+                onLoadCorpus={() => translation && loadCorpusScope(translation, 'gospels')}
                 onConnect={() => setConnectOpen(true)}
                 onRun={runHarmony}
+                onCancel={() => harmonyAbortRef.current?.abort()}
                 onToggleAudit={setAuditEnabled}
               />
 
@@ -474,9 +770,14 @@ export default function App() {
                   <h3>Load the four Gospels</h3>
                   <p>
                     Pick a translation in the library and load the Gospels. The harmony pass reads all four
-                    accounts together - never a chunk at a time.
+                    accounts together — never a chunk at a time.
                   </p>
-                  <button className="ghost" onClick={() => load(GOSPELS)} disabled={!translation || busy}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => translation && loadCorpusScope(translation, 'gospels')}
+                    disabled={!translation || busy}
+                  >
                     Load the Gospels
                   </button>
                 </div>
@@ -489,28 +790,44 @@ export default function App() {
                     {harmony.corpusTokens ? ` · ~${compact(harmony.corpusTokens)} tokens in context` : ''}
                   </p>
                   <div className="harmony-tools">
-                    <input
-                      className="harmony-search"
-                      type="search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Search events, summaries, references…"
-                      aria-label="Search harmony events"
-                    />
+                    <div className="search-wrap">
+                      <input
+                        ref={searchInputRef}
+                        className="harmony-search"
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search events, summaries, references… (press /)"
+                        aria-label="Search harmony events"
+                      />
+                      {query && (
+                        <button
+                          type="button"
+                          className="search-clear"
+                          onClick={() => setQuery('')}
+                          aria-label="Clear search"
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
                     <div className="view-toggle" role="group" aria-label="Harmony view">
                       <button
+                        type="button"
                         className={harmonyView === 'list' ? 'active' : ''}
                         onClick={() => setHarmonyView('list')}
                       >
                         List
                       </button>
                       <button
+                        type="button"
                         className={harmonyView === 'synopsis' ? 'active' : ''}
                         onClick={() => setHarmonyView('synopsis')}
                       >
                         Synopsis
                       </button>
                       <button
+                        type="button"
                         className={harmonyView === 'gallery' ? 'active' : ''}
                         onClick={() => setHarmonyView('gallery')}
                       >
@@ -522,53 +839,78 @@ export default function App() {
                   {periods.length > 1 && (
                     <div className="period-chips">
                       <button
-                        className={periodFilter === 'all' ? 'chip active' : 'chip'}
-                        onClick={() => setPeriodFilter('all')}
+                        type="button"
+                        className={periodFilter === 'all' && !onlyDifficult ? 'chip active' : 'chip'}
+                        onClick={() => {
+                          setPeriodFilter('all')
+                          setOnlyDifficult(false)
+                        }}
                       >
                         All <em>{harmony.events.length}</em>
                       </button>
                       <button
+                        type="button"
                         className={onlyDifficult ? 'chip active' : 'chip'}
                         onClick={() => setOnlyDifficult((value) => !value)}
                       >
                         Harmonization notes <em>{harmony.events.filter((event) => event.difficulty).length}</em>
                       </button>
-                      {periods.map(([period, events]) => (
+                      {periods.map(([period, evs]) => (
                         <button
                           key={period}
+                          type="button"
                           className={periodFilter === period ? 'chip active' : 'chip'}
                           onClick={() => setPeriodFilter(period)}
                         >
-                          {period} <em>{events.length}</em>
+                          {period} <em>{evs.length}</em>
                         </button>
                       ))}
                     </div>
                   )}
 
-                  {visiblePeriods.length === 0 && (
-                    <p className="muted-note">No events match that filter.</p>
+                  {(query || periodFilter !== 'all' || onlyDifficult) && (
+                    <div className="filter-status">
+                      <span>
+                        Showing {visibleEvents.length} of {harmony.events.length} events
+                      </span>
+                      <button type="button" className="btn-inline" onClick={clearHarmonyFilters}>
+                        Reset filters
+                      </button>
+                    </div>
                   )}
 
-                  {harmonyView === 'synopsis' && (
+                  {visiblePeriods.length === 0 && (
+                    <div className="empty-state compact-empty">
+                      <p>No events match the active search or filter.</p>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={clearHarmonyFilters}>
+                        Clear filters
+                      </button>
+                    </div>
+                  )}
+
+                  {harmonyView === 'synopsis' && visiblePeriods.length > 0 && (
                     <div className="synopsis">
                       <div className="synopsis-head" aria-hidden="true">
-                        <span />
+                        <span>Event</span>
                         {GOSPEL_NAMES.map((name) => (
                           <span key={name}>{name}</span>
                         ))}
                       </div>
-                      {visiblePeriods.map(([period, events]) => (
+                      {visiblePeriods.map(([period, evs]) => (
                         <section key={period}>
                           <h3 className="period">{period}</h3>
-                          {events.map((event) => (
+                          {evs.map((event) => (
                             <button
                               key={event.id}
+                              type="button"
                               className={`synopsis-row${selectedEvent?.id === event.id ? ' selected' : ''}`}
-                              onClick={() => setSelectedEvent(event)}
+                              onClick={() => selectHarmonyEvent(event)}
                             >
                               <span className="synopsis-title">{event.title}</span>
                               {GOSPEL_NAMES.map((name) => {
-                                const refs = event.accounts.filter((a) => a.book === name)
+                                const refs = event.accounts.filter(
+                                  (a) => a.book.toLowerCase() === name.toLowerCase(),
+                                )
                                 return (
                                   <span
                                     key={name}
@@ -586,17 +928,16 @@ export default function App() {
                   )}
 
                   {harmonyView === 'gallery' && (
-                    <div className="gallery">
-                      {visiblePeriods
-                        .flatMap(([, events]) => events)
-                        .map((event) => {
+                    galleryEvents.length > 0 ? (
+                      <div className="gallery">
+                        {galleryEvents.map((event) => {
                           const credit = art[event.id]
-                          if (!credit) return null
                           return (
                             <button
                               key={event.id}
+                              type="button"
                               className={`gallery-card${selectedEvent?.id === event.id ? ' selected' : ''}`}
-                              onClick={() => setSelectedEvent(event)}
+                              onClick={() => selectHarmonyEvent(event)}
                             >
                               <img src={artUrl(credit)} alt={credit.title} loading="lazy" />
                               <span className="gallery-title">{event.title}</span>
@@ -604,54 +945,73 @@ export default function App() {
                             </button>
                           )
                         })}
-                    </div>
+                      </div>
+                    ) : (
+                      visiblePeriods.length > 0 && (
+                        <div className="empty-state compact-empty">
+                          <p>None of the filtered events have an engraving plate.</p>
+                          <button type="button" className="btn btn-ghost btn-sm" onClick={clearHarmonyFilters}>
+                            Show all engravings
+                          </button>
+                        </div>
+                      )
+                    )
                   )}
 
-                  {harmonyView === 'list' && visiblePeriods.map(([period, events]) => (
-                    <section key={period}>
-                      <h3 className="period">{period}</h3>
-                      {events.map((event) => {
-                        const credit = art[event.id]
-                        return (
-                          <button
-                            key={event.id}
-                            className={`event${selectedEvent?.id === event.id ? ' selected' : ''}`}
-                            onClick={() => setSelectedEvent(event)}
-                          >
-                            <span className="event-order">{event.order}</span>
-                            <span className="event-body">
-                              <span className="event-title">
-                                {event.title}
-                                {event.difficulty && <span className="flag">harmonization</span>}
-                              </span>
-                              <span className="event-summary">{event.summary}</span>
-                              <span className="refs">
-                                {event.accounts.map((a) => (
-                                  <span key={`${a.book}-${a.reference}`} className="ref">
-                                    {a.book} {a.reference}
-                                  </span>
-                                ))}
-                                <span className="agreement" aria-hidden="true">
-                                  {GOSPEL_NAMES.map((name) => (
-                                    <span
-                                      key={name}
-                                      className={event.accounts.some((a) => a.book === name) ? 'agree on' : 'agree'}
-                                      title={name}
-                                    />
+                  {harmonyView === 'list' &&
+                    visiblePeriods.map(([period, evs]) => (
+                      <section key={period}>
+                        <h3 className="period">{period}</h3>
+                        {evs.map((event) => {
+                          const credit = art[event.id]
+                          return (
+                            <button
+                              key={event.id}
+                              type="button"
+                              className={`event${selectedEvent?.id === event.id ? ' selected' : ''}`}
+                              onClick={() => selectHarmonyEvent(event)}
+                            >
+                              <span className="event-order">{event.order}</span>
+                              <span className="event-body">
+                                <span className="event-title">
+                                  {event.title}
+                                  {event.difficulty && <span className="flag">harmonization</span>}
+                                </span>
+                                <span className="event-summary">{event.summary}</span>
+                                <span className="refs">
+                                  {event.accounts.map((a) => (
+                                    <span key={`${a.book}-${a.reference}`} className="ref">
+                                      {a.book} {a.reference}
+                                    </span>
                                   ))}
+                                  <span className="agreement" aria-label="Attesting Gospels">
+                                    {GOSPEL_NAMES.map((name, idx) => {
+                                      const on = event.accounts.some(
+                                        (a) => a.book.toLowerCase() === name.toLowerCase(),
+                                      )
+                                      return (
+                                        <span
+                                          key={name}
+                                          className={on ? 'agree-badge on' : 'agree-badge'}
+                                          title={`${name}: ${on ? 'attested' : 'not recorded'}`}
+                                        >
+                                          {GOSPEL_ABBR[idx]}
+                                        </span>
+                                      )
+                                    })}
+                                  </span>
                                 </span>
                               </span>
-                            </span>
-                            {credit ? (
-                              <img className="event-thumb" src={artUrl(credit)} alt="" loading="lazy" />
-                            ) : (
-                              <span />
-                            )}
-                          </button>
-                        )
-                      })}
-                    </section>
-                  ))}
+                              {credit ? (
+                                <img className="event-thumb" src={artUrl(credit)} alt="" loading="lazy" />
+                              ) : (
+                                <span />
+                              )}
+                            </button>
+                          )
+                        })}
+                      </section>
+                    ))}
                 </div>
               ) : (
                 <p className="muted-note">The precomputed harmony pass will appear here.</p>
@@ -660,121 +1020,64 @@ export default function App() {
           )}
 
           {lens === 'chronicle' && (
-            <Chronicle provider={provider} books={books} onConnect={() => setConnectOpen(true)} />
+            <Chronicle
+              provider={provider}
+              books={books}
+              selectedEntryDate={
+                chronicleInspector?.kind === 'entry' ? chronicleInspector.entry.date : undefined
+              }
+              selectedEchoKey={
+                chronicleInspector?.kind === 'echo'
+                  ? `${chronicleInspector.echo.book} ${chronicleInspector.echo.reference}`
+                  : undefined
+              }
+              externalReaderIndex={chronicleReaderIndex}
+              onCloseExternalReader={() => setChronicleReaderIndex(null)}
+              onConnect={() => setConnectOpen(true)}
+              onInspectEntry={handleInspectChronicleEntry}
+              onInspectEcho={handleInspectChronicleEcho}
+            />
           )}
 
           {lens === 'forge' && (
-            <Forge provider={provider} books={books} onConnect={() => setConnectOpen(true)} />
+            <Forge
+              provider={provider}
+              books={books}
+              selectedCheck={forgeInspector?.check.id ?? null}
+              onConnect={() => setConnectOpen(true)}
+              onSelectCheck={handleSelectForgeCheck}
+            />
           )}
         </section>
 
-        <aside className="panel citations">
-          <h2>Sources &amp; citations</h2>
-          {selectedEvent ? (
-            <div className="citation-detail">
-              <h3>{selectedEvent.title}</h3>
-              {selectedArt && (
-                <figure className="art-figure">
-                  <button
-                    className="art-open"
-                    onClick={() => setLightbox(selectedArt)}
-                    aria-label={`Enlarge ${selectedArt.title}`}
-                  >
-                    <img src={artUrl(selectedArt)} alt={selectedArt.title} />
-                  </button>
-                  <figcaption>
-                    <strong>{selectedArt.title}</strong>
-                    {selectedArt.artist} · {selectedArt.year} · Public domain
-                  </figcaption>
-                </figure>
-              )}
-              <ul className="account-list">
-                {selectedEvent.accounts.map((account) => {
-                  const book = books.find((b) => b.name.toLowerCase() === account.book.toLowerCase())
-                  const passage = book ? extractPassage(book, account.reference) : []
-                  return (
-                    <li key={`${account.book}-${account.reference}`}>
-                      <strong>
-                        {account.book} {account.reference}
-                      </strong>
-                      {account.note && <span className="account-note">{account.note}</span>}
-                      {passage.length > 0 ? (
-                        <p className="passage">
-                          {passage.map((verse) => (
-                            <span key={`${verse.chapter}:${verse.verse}`}>
-                              <sup>
-                                {verse.chapter}:{verse.verse}
-                              </sup>{' '}
-                              {verse.text}{' '}
-                            </span>
-                          ))}
-                        </p>
-                      ) : (
-                        <span className="passage-missing">Load the Gospels to read this passage.</span>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-              {selectedCrossRefs.length > 0 && (
-                <div className="cross-refs">
-                  <h4>The wider canon</h4>
-                  {(['quotation', 'prophecy', 'commentary', 'echo'] as const).map((kind) => {
-                    const refs = selectedCrossRefs.filter((ref) => ref.kind === kind)
-                    if (refs.length === 0) return null
-                    return (
-                      <div key={kind} className="cross-ref-group">
-                        <span className={`cross-ref-kind ${kind}`}>{kind}</span>
-                        <ul>
-                          {refs.map((ref) => (
-                            <li key={`${ref.book}-${ref.reference}`}>
-                              <strong>
-                                {ref.book} {ref.reference}
-                              </strong>
-                              {ref.note && <span>{ref.note}</span>}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-              {selectedEvent.harmonization && (
-                <div className="harmonization">
-                  <h4>Harmonization</h4>
-                  <p>{selectedEvent.harmonization}</p>
-                </div>
-              )}
-              {selectedFinding && (
-                <div className={`audit-note ${selectedFinding.verdict}`}>
-                  <h4>Second-pass audit · {selectedFinding.verdict}</h4>
-                  {selectedFinding.note && <p>{selectedFinding.note}</p>}
-                  {selectedFinding.correction && <p>Suggested reference: {selectedFinding.correction}</p>}
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="citation-empty">
-              <span className="ornament">✦</span>
-              <p className="empty-note">
-                Select an event to see its Gospel accounts, and where the accounts differ, the proposed
-                harmonization.
-              </p>
-              <p className="epigraph">
-                “Your word is a lamp to my feet and a light to my path.”
-                <cite>Psalm 119:105 · BSB</cite>
-              </p>
-            </div>
-          )}
+        <aside className={`panel citations${mobileInspectorOpen ? ' mobile-open' : ''}`}>
+          <Inspector
+            lens={lens}
+            target={inspectorTarget}
+            books={books}
+            translation={translation}
+            art={art}
+            auditFinding={selectedFinding}
+            eventPosition={lens === 'harmony' ? eventPosition : null}
+            onStepEvent={stepHarmonyEvent}
+            onStepChronicle={stepChronicleEntry}
+            onOpenFullReader={(index) => setChronicleReaderIndex(index)}
+            onOpenLightbox={setLightbox}
+            onCloseMobile={() => setMobileInspectorOpen(false)}
+          />
         </aside>
+        {mobileInspectorOpen && (
+          <div
+            className="mobile-inspector-backdrop"
+            onClick={() => setMobileInspectorOpen(false)}
+            aria-hidden="true"
+          />
+        )}
       </main>
 
       <footer className="colophon">
-        <span>
-          Berean · Jeremiah Lee (Dexia Digi) · built for the Subquadratic Contextmaxxing Competition
-        </span>
-        <span>Scripture: public-domain translations (BSB, KJV)</span>
+        <span>Berean · Jeremiah Lee (Dexia Digi) · Subquadratic Contextmaxxing Competition</span>
+        <span>Scripture: public-domain translations (BSB, KJV) · Engravings: Gustave Doré</span>
       </footer>
 
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
@@ -795,7 +1098,7 @@ export default function App() {
               <span>
                 {lightbox.artist} · {lightbox.year} · Public domain
               </span>
-              <button className="ghost small" onClick={() => setLightbox(null)}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLightbox(null)}>
                 Close
               </button>
             </div>

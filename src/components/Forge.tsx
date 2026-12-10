@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { checkAnachronisms, type Anachronism } from '../lib/canonTimeline'
 import { renderCorpus } from '../lib/corpusText'
 import { verifyForgeDraft } from '../lib/forgeCheck'
+import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
 import type { Book, CanonTimeline, ForgeCheck, ForgeDraft, ForgePass, ForgeVerdict } from '../types'
 
@@ -17,11 +18,12 @@ Write the drafted beat as 3-5 paragraphs of literary prose in third person. Then
 Each check:
 - text: an EXACT substring of your prose (copy it character for character)
 - verdict: aligned | allusion | invented | contradiction
+- voice: narrator | character
 - note: one sentence
 - references: chapter:verse citations, only from the canon; never invent one
 
 Do not leave a contradiction uncorrected: fix the prose instead.
-Return ONLY JSON: {"paragraphs":[string],"checks":[{"text","verdict","note","references":[{"book","reference"}]}]}`
+Return ONLY JSON: {"paragraphs":[string],"checks":[{"text","verdict","voice","note","references":[{"book","reference"}]}]}`
 
 const FORGE_SCHEMA: Record<string, unknown> = {
   type: 'object',
@@ -34,6 +36,7 @@ const FORGE_SCHEMA: Record<string, unknown> = {
         properties: {
           text: { type: 'string' },
           verdict: { type: 'string', enum: ['aligned', 'allusion', 'invented', 'contradiction'] },
+          voice: { type: 'string', enum: ['narrator', 'character'] },
           note: { type: 'string' },
           references: {
             type: 'array',
@@ -51,31 +54,31 @@ const FORGE_SCHEMA: Record<string, unknown> = {
   required: ['paragraphs', 'checks'],
 }
 
-function extractJson(text: string): string {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
-  if (fenced) return fenced[1].trim()
-  const start = text.indexOf('{')
-  const end = text.lastIndexOf('}')
-  return start >= 0 && end > start ? text.slice(start, end + 1) : text
-}
-
 interface Props {
   provider: ProviderConfig | null
   books: Book[]
+  selectedCheck: string | null
   onConnect: () => void
+  onSelectCheck: (
+    check: ForgeCheck | null,
+    meta: { year: number; anachronisms: Anachronism[] },
+  ) => void
 }
 
-export default function Forge({ provider, books, onConnect }: Props) {
+export default function Forge({ provider, books, selectedCheck, onConnect, onSelectCheck }: Props) {
   const [pass, setPass] = useState<ForgePass | null>(null)
   const [timeline, setTimeline] = useState<CanonTimeline | null>(null)
   const [year, setYear] = useState(62)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
   const [beatId, setBeatId] = useState('')
-  const [selectedCheck, setSelectedCheck] = useState<string | null>(null)
+  const [verdictFilter, setVerdictFilter] = useState<ForgeVerdict | 'all'>('all')
   const [running, setRunning] = useState(false)
   const [liveError, setLiveError] = useState<string | null>(null)
   const [liveCheck, setLiveCheck] = useState<{ checks: number; refs: number; ok: boolean } | null>(null)
+  const sceneRef = useRef<HTMLDivElement>(null)
+  const checksRef = useRef<HTMLOListElement>(null)
+  const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -108,6 +111,8 @@ export default function Forge({ provider, books, onConnect }: Props) {
     )
   }, [pass])
 
+  useEffect(() => () => abortRef.current?.abort(), [])
+
   const beatDrafts = useMemo(
     () => pass?.drafts.filter((d) => d.beatId === beatId) ?? [],
     [pass, beatId],
@@ -125,11 +130,41 @@ export default function Forge({ provider, books, onConnect }: Props) {
     [timeline, draft, year],
   )
 
+  const filteredChecks = useMemo(() => {
+    if (!draft) return []
+    return verdictFilter === 'all'
+      ? draft.checks
+      : draft.checks.filter((check) => check.verdict === verdictFilter)
+  }, [draft, verdictFilter])
+
+  const prevTimelineSyncRef = useRef<{ year: number; draftId?: string } | null>(null)
+
+  // Keep inspector year & anachronism alerts synced only when the timeline year or draft changes
+  useEffect(() => {
+    const prev = prevTimelineSyncRef.current
+    prevTimelineSyncRef.current = { year, draftId: draft?.id }
+    if (!prev || (prev.year === year && prev.draftId === draft?.id)) return
+    if (!selectedCheck || !draft) return
+    const current = draft.checks.find((c) => c.id === selectedCheck)
+    if (current) onSelectCheck(current, { year, anachronisms })
+  }, [year, anachronisms, selectedCheck, draft, onSelectCheck])
+
+  function chooseCheck(check: ForgeCheck, scrollTarget: 'scene' | 'list') {
+    onSelectCheck(check, { year, anachronisms })
+    const container = scrollTarget === 'scene' ? sceneRef.current : checksRef.current
+    const el = container?.querySelector<HTMLElement>(`[data-check-id="${CSS.escape(check.id)}"]`)
+    el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
+
   if (error) return <p className="error">{error}</p>
   if (!pass) return <p className="muted-note">Loading the forge pass…</p>
 
   async function runLive() {
     if (!provider || !pass) return
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+
     setRunning(true)
     setLiveError(null)
     setLiveCheck(null)
@@ -138,7 +173,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
       const beat = pass.outline.find((b) => b.id === beatId)
       const worldBible = [pass.worldBible.summary, ...pass.worldBible.facts.map((fact) => `- ${fact}`)].join('\n')
       const outline = pass.outline
-        .map((beat, i) => `${i + 1}. ${beat.title} - ${beat.summary} (${beat.status})`)
+        .map((b, i) => `${i + 1}. ${b.title} - ${b.summary} (${b.status})`)
         .join('\n')
 
       const content = await chatComplete({
@@ -151,6 +186,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
           },
         ],
         jsonSchema: FORGE_SCHEMA,
+        signal: controller.signal,
       })
 
       const parsed = JSON.parse(extractJson(content)) as { paragraphs?: unknown; checks?: unknown }
@@ -161,14 +197,22 @@ export default function Forge({ provider, books, onConnect }: Props) {
       const paragraphs = parsed.paragraphs.filter(
         (paragraph): paragraph is string => typeof paragraph === 'string' && paragraph.trim().length > 0,
       )
-      const checks = (parsed.checks as ForgeCheck[])
+      const stamp = Date.now()
+      const checks: ForgeCheck[] = (parsed.checks as Partial<ForgeCheck>[])
         .filter(
-          (check) =>
-            check &&
+          (check): check is Partial<ForgeCheck> & { text: string; verdict: ForgeVerdict } =>
+            Boolean(check) &&
             typeof check.text === 'string' &&
-            ['aligned', 'allusion', 'invented', 'contradiction'].includes(check.verdict),
+            ['aligned', 'allusion', 'invented', 'contradiction'].includes(check.verdict ?? ''),
         )
-        .map((check) => ({ ...check, references: Array.isArray(check.references) ? check.references : [] }))
+        .map((check, i) => ({
+          id: check.id && check.id.trim() ? check.id : `live-check-${stamp}-${i}`,
+          text: check.text,
+          verdict: check.verdict,
+          voice: check.voice === 'character' || check.voice === 'narrator' ? check.voice : undefined,
+          note: check.note,
+          references: Array.isArray(check.references) ? check.references : [],
+        }))
 
       const report = verifyForgeDraft({ paragraphs, checks }, books)
       setLiveCheck({ checks: report.checkedChecks, refs: report.checkedRefs, ok: report.ok })
@@ -180,7 +224,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
       }
 
       const candidate: ForgeDraft = {
-        id: `draft-live-${Date.now()}`,
+        id: `draft-live-${stamp}`,
         beatId,
         label: 'Live draft',
         note: `Live · ${provider.model || provider.label}`,
@@ -190,12 +234,21 @@ export default function Forge({ provider, books, onConnect }: Props) {
       }
       setPass((current) => (current ? { ...current, drafts: [...current.drafts, candidate] } : current))
       setDraftId(candidate.id)
+      onSelectCheck(null, { year, anachronisms })
     } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
       setLiveError(err instanceof Error ? err.message : String(err))
     } finally {
       setRunning(false)
     }
   }
+
+  const prevDraft = beatDrafts.length >= 2 ? beatDrafts[0] : null
+  const resolvedContradictions =
+    prevDraft &&
+    draft &&
+    draft.id !== prevDraft.id &&
+    (prevDraft.summary.contradiction ?? 0) > (draft.summary.contradiction ?? 0)
 
   return (
     <div className="forge">
@@ -220,22 +273,33 @@ export default function Forge({ provider, books, onConnect }: Props) {
           {provider ? `Live · ${provider.model || provider.label}` : 'Demo pass · precomputed'}
           {books.length > 0 && <span className="live-run-canon">· {books.length} books in context</span>}
         </span>
-        {provider ? (
-          <button className="ghost small" onClick={runLive} disabled={running}>
-            {running ? 'Writing…' : 'Run forge pass'}
-          </button>
-        ) : (
-          <button className="ghost small" onClick={onConnect}>
-            Connect model
-          </button>
-        )}
+        <div className="live-run-actions">
+          {running && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm btn-danger"
+              onClick={() => abortRef.current?.abort()}
+            >
+              Cancel
+            </button>
+          )}
+          {provider ? (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={runLive} disabled={running}>
+              {running ? 'Writing…' : 'Run forge pass'}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onConnect}>
+              Connect model
+            </button>
+          )}
+        </div>
       </div>
 
       {liveCheck && (
         <p className={`live-check ${liveCheck.ok ? 'ok' : 'bad'}`}>
           {liveCheck.ok
             ? `Verified: ${liveCheck.checks} annotations anchored in the prose, ${liveCheck.refs} references checked.`
-            : 'Verification failed - the previous draft was kept.'}
+            : 'Verification failed — the previous draft was kept.'}
         </p>
       )}
       {liveError && <p className="error">{liveError}</p>}
@@ -244,7 +308,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
         <TimelinePanel
           timeline={timeline}
           year={year}
-          sceneYear={pass.worldBible.timeline?.year ?? 30}
+          sceneYear={pass.worldBible.timeline?.year ?? 62}
           onYear={setYear}
           anachronisms={anachronisms}
         />
@@ -258,11 +322,13 @@ export default function Forge({ provider, books, onConnect }: Props) {
               <span className="beat-number">{i + 1}</span>
               <div className="beat-body">
                 <button
+                  type="button"
                   className="beat-title"
                   onClick={() => {
                     setBeatId(beat.id)
                     setDraftId('')
-                    setSelectedCheck(null)
+                    setVerdictFilter('all')
+                    onSelectCheck(null, { year, anachronisms })
                   }}
                 >
                   {beat.title}
@@ -279,39 +345,61 @@ export default function Forge({ provider, books, onConnect }: Props) {
         <h3 className="chronicle-heading">Draft</h3>
         {draft ? (
           <>
-        <div className="draft-bar">
-          <div className="draft-toggle" role="group" aria-label="Draft">
-            {beatDrafts.map((d) => (
+            <div className="draft-bar">
+              <div className="draft-toggle" role="group" aria-label="Draft">
+                {beatDrafts.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className={d.id === draft.id ? 'active' : ''}
+                    onClick={() => {
+                      setDraftId(d.id)
+                      setVerdictFilter('all')
+                      onSelectCheck(null, { year, anachronisms })
+                    }}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+              <span className="draft-note">{draft.note}</span>
+              {resolvedContradictions && (
+                <span className="resolved-badge">
+                  Contradiction resolved ({prevDraft.summary.contradiction} → {draft.summary.contradiction})
+                </span>
+              )}
+            </div>
+
+            <div className="forge-summary" role="group" aria-label="Filter canon checks by verdict">
               <button
-                key={d.id}
-                className={d.id === draft.id ? 'active' : ''}
-                onClick={() => {
-                  setDraftId(d.id)
-                  setSelectedCheck(null)
-                }}
+                type="button"
+                className={`forge-count all${verdictFilter === 'all' ? ' active' : ''}`}
+                onClick={() => setVerdictFilter('all')}
               >
-                {d.label}
+                <strong>{draft.checks.length}</strong>
+                all
               </button>
-            ))}
-          </div>
-          <span className="draft-note">{draft.note}</span>
-        </div>
+              {VERDICTS.map((verdict) => (
+                <button
+                  key={verdict}
+                  type="button"
+                  className={`forge-count ${verdict}${verdictFilter === verdict ? ' active' : ''}`}
+                  onClick={() => setVerdictFilter((cur) => (cur === verdict ? 'all' : verdict))}
+                >
+                  <strong>{draft.summary[verdict] ?? 0}</strong>
+                  {verdict}
+                </button>
+              ))}
+            </div>
 
-        <div className="forge-summary">
-          {VERDICTS.map((verdict) => (
-            <span key={verdict} className={`forge-count ${verdict}`}>
-              <strong>{draft.summary[verdict] ?? 0}</strong>
-              {verdict}
-            </span>
-          ))}
-        </div>
-
-        <div className="forge-scene">
-          <h3>{activeBeat?.title ?? pass.title}</h3>
-          {draft.paragraphs.map((paragraph, i) => (
-            <p key={i}>{annotate(paragraph, draft.checks, selectedCheck, setSelectedCheck)}</p>
-          ))}
-        </div>
+            <div className="forge-scene" ref={sceneRef}>
+              <h3>{activeBeat?.title ?? pass.title}</h3>
+              {draft.paragraphs.map((paragraph, i) => (
+                <p key={i}>
+                  {annotate(paragraph, draft.checks, selectedCheck, (check) => chooseCheck(check, 'list'))}
+                </p>
+              ))}
+            </div>
           </>
         ) : (
           <div className="empty-state">
@@ -321,11 +409,11 @@ export default function Forge({ provider, books, onConnect }: Props) {
               it is accepted.
             </p>
             {provider ? (
-              <button onClick={runLive} disabled={running}>
+              <button type="button" className="btn btn-primary" onClick={runLive} disabled={running}>
                 {running ? 'Writing…' : `Draft "${activeBeat?.title ?? 'this beat'}"`}
               </button>
             ) : (
-              <button className="ghost" onClick={onConnect}>
+              <button type="button" className="btn btn-ghost" onClick={onConnect}>
                 Connect model
               </button>
             )}
@@ -334,37 +422,44 @@ export default function Forge({ provider, books, onConnect }: Props) {
       </section>
 
       {draft && (
-      <section>
-        <h3 className="chronicle-heading">Canon check</h3>
-        <ol className="forge-checks">
-          {draft.checks.map((check) => (
-            <li
-              key={check.id}
-              className={`forge-check ${check.verdict}${selectedCheck === check.id ? ' selected' : ''}`}
-            >
-              <span className={`forge-verdict ${check.verdict}`}>{check.verdict}</span>
-              {anachronisms
-                .filter((item) => item.checkId === check.id && item.status === 'not-yet')
-                .map((item) => (
-                  <span key={`${item.book}-${item.reference}`} className="anachronism-badge">
-                    not yet written · {item.book}
-                  </span>
-                ))}
-              <blockquote>{check.text}</blockquote>
-              {check.note && <p>{check.note}</p>}
-              {check.references.length > 0 && (
-                <div className="refs">
-                  {check.references.map((reference) => (
-                    <span key={`${reference.book}-${reference.reference}`} className="ref">
-                      {reference.book} {reference.reference}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
+        <section>
+          <h3 className="chronicle-heading">
+            Canon check {verdictFilter !== 'all' ? `· ${verdictFilter}` : ''}
+          </h3>
+          <ol className="forge-checks" ref={checksRef}>
+            {filteredChecks.map((check) => (
+              <li key={check.id} data-check-id={check.id}>
+                <button
+                  type="button"
+                  className={`forge-check ${check.verdict}${selectedCheck === check.id ? ' selected' : ''}`}
+                  onClick={() => chooseCheck(check, 'scene')}
+                >
+                  <div className="forge-check-head">
+                    <span className={`forge-verdict ${check.verdict}`}>{check.verdict}</span>
+                    {anachronisms
+                      .filter((item) => item.checkId === check.id && item.status === 'not-yet')
+                      .map((item) => (
+                        <span key={`${item.book}-${item.reference}`} className="anachronism-badge">
+                          not yet written · {item.book}
+                        </span>
+                      ))}
+                  </div>
+                  <blockquote>{check.text}</blockquote>
+                  {check.note && <p>{check.note}</p>}
+                  {check.references.length > 0 && (
+                    <div className="refs">
+                      {check.references.map((reference) => (
+                        <span key={`${reference.book}-${reference.reference}`} className="ref">
+                          {reference.book} {reference.reference}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
 
       <p className="pass-meta">
@@ -379,7 +474,7 @@ function annotate(
   paragraph: string,
   checks: ForgeCheck[],
   selectedId: string | null,
-  onSelect: (id: string) => void,
+  onSelect: (check: ForgeCheck) => void,
 ): ReactNode[] {
   const matches = checks
     .map((check) => ({ check, index: paragraph.indexOf(check.text) }))
@@ -394,9 +489,19 @@ function annotate(
     nodes.push(
       <mark
         key={check.id}
+        data-check-id={check.id}
+        role="button"
+        tabIndex={0}
+        aria-pressed={selectedId === check.id}
         className={`${check.verdict}${selectedId === check.id ? ' selected' : ''}`}
         title={check.note}
-        onClick={() => onSelect(check.id)}
+        onClick={() => onSelect(check)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onSelect(check)
+          }
+        }}
       >
         {check.text}
       </mark>,
@@ -435,8 +540,17 @@ function TimelinePanel({
   return (
     <section className="timeline-panel">
       <div className="timeline-head">
-        <h3>Timeline</h3>
-        <span className="timeline-year">{yearLabel}</span>
+        <div>
+          <h3>Canon timeline</h3>
+        </div>
+        <div className="timeline-head-right">
+          {year !== sceneYear && (
+            <button type="button" className="btn-inline" onClick={() => onYear(sceneYear)}>
+              Reset to {formatYear(sceneYear)}
+            </button>
+          )}
+          <span className="timeline-year">{yearLabel}</span>
+        </div>
       </div>
       <input
         className="timeline-slider"
@@ -449,7 +563,7 @@ function TimelinePanel({
       />
       <p className="timeline-summary">
         {available} of {books.length} New Testament books exist by {yearLabel}
-        {future > 0 ? ` - ${future} not yet written` : ''}. Characters may quote the Hebrew Scriptures;
+        {future > 0 ? ` — ${future} not yet written` : ''}. Characters may quote the Hebrew Scriptures;
         the narrator may echo anything.
       </p>
       {anachronisms.length > 0 && (
@@ -460,9 +574,15 @@ function TimelinePanel({
       )}
       <div className="timeline-events">
         {timeline.events.map((event) => (
-          <span key={event.id} className={`timeline-event${year >= event.from ? ' past' : ''}`}>
+          <button
+            key={event.id}
+            type="button"
+            className={`timeline-event${year >= event.from ? ' past' : ''}`}
+            onClick={() => onYear(Math.max(minYear, Math.min(maxYear, event.from)))}
+            title={`Jump to ${formatYear(event.from)}`}
+          >
             {event.label} · {event.from}
-          </span>
+          </button>
         ))}
       </div>
       <div className="timeline-books">
@@ -472,7 +592,7 @@ function TimelinePanel({
             <span
               key={name}
               className={`timeline-book${exists ? ' available' : ' future'}`}
-              title={`${name} · ${window.from}-${window.to}${exists ? '' : ' (not yet written)'}`}
+              title={`${name} · AD ${window.from}–${window.to}${exists ? '' : ' (not yet written)'}`}
             >
               {name}
             </span>

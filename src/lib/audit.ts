@@ -1,7 +1,8 @@
 // Second-pass audit: Savant re-reads each harmony event against the passages
 // it cites. Advisory on "uncertain", blocking on "mismatch".
-import { chatComplete, type ChatMessage, type ProviderConfig } from './providers'
 import type { HarmonyEvent } from '../types'
+import { extractJson } from './json'
+import { chatComplete, type ChatMessage, type ProviderConfig } from './providers'
 
 export type AuditVerdict = 'confirmed' | 'uncertain' | 'mismatch'
 
@@ -53,14 +54,6 @@ For every event:
 Do not reward or punish wording differences: the summary is a paraphrase. Judge the event, not the phrasing. Be strict about references and charitable about paraphrase. Never invent a reference. For anything not confirmed, give a one-sentence note, and if you are confident of the right reference, a correction such as "Matthew 8:5-13".
 
 Return ONLY JSON: {"audits":[{"eventId":string,"verdict":"confirmed"|"uncertain"|"mismatch","note"?:string,"correction"?:string}]}`
-
-function extractJson(text: string): string {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
-  if (fenced) return fenced[1].trim()
-  const start = text.indexOf('{')
-  const end = text.lastIndexOf('}')
-  return start >= 0 && end > start ? text.slice(start, end + 1) : text
-}
 
 export function buildAuditMessages(events: HarmonyEvent[], corpus: string): ChatMessage[] {
   const harmony = events

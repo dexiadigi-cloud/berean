@@ -1,21 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { verifyChronicle } from '../lib/chronicleCheck'
+import { normalizeQuote, verifyChronicle } from '../lib/chronicleCheck'
 import { renderCorpus } from '../lib/corpusText'
+import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
 import { useDialogFocus } from '../lib/useDialogFocus'
-import type { Book, ChronicleCorpus, ChroniclePass, ChroniclePrayer, ChronicleTheme } from '../types'
+import type {
+  Book,
+  ChronicleCorpus,
+  ChronicleEcho,
+  ChronicleEntry,
+  ChroniclePass,
+  ChroniclePrayer,
+  ChronicleTheme,
+} from '../types'
 
 const BASE = import.meta.env.BASE_URL
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function formatDate(iso: string): string {
-  const [year, month, day] = iso.split('-').map(Number)
-  return `${MONTHS[month - 1]} ${day}, ${year}`
+  const parts = iso.split('-').map(Number)
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return iso
+  const [year, month, day] = parts
+  const label = MONTHS[month - 1]
+  return label ? `${label} ${day}, ${year}` : iso
 }
 
 function dayValue(iso: string): number {
-  const [year, month, day] = iso.split('-').map(Number)
-  return Date.UTC(year, month - 1, day)
+  const parts = iso.split('-').map(Number)
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return 0
+  return Date.UTC(parts[0], parts[1] - 1, parts[2])
 }
 
 const CHRONICLE_PROMPT = `You are Berean's Chronicle pass, reading a personal journal as one archive.
@@ -95,30 +108,52 @@ const CHRONICLE_SCHEMA: Record<string, unknown> = {
   required: ['themes', 'prayers'],
 }
 
-function extractJson(text: string): string {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
-  if (fenced) return fenced[1].trim()
-  const start = text.indexOf('{')
-  const end = text.lastIndexOf('}')
-  return start >= 0 && end > start ? text.slice(start, end + 1) : text
-}
-
 interface Props {
   provider: ProviderConfig | null
   books: Book[]
+  selectedEntryDate?: string
+  selectedEchoKey?: string
+  externalReaderIndex?: number | null
+  onCloseExternalReader?: () => void
   onConnect: () => void
+  onInspectEntry?: (
+    entry: ChronicleEntry,
+    index: number,
+    entries: ChronicleEntry[],
+    source: string,
+    highlightQuote?: string,
+  ) => void
+  onInspectEcho?: (echo: ChronicleEcho, themeTitle: string) => void
 }
 
-export default function Chronicle({ provider, books, onConnect }: Props) {
+export default function Chronicle({
+  provider,
+  books,
+  selectedEntryDate,
+  selectedEchoKey,
+  externalReaderIndex,
+  onCloseExternalReader,
+  onConnect,
+  onInspectEntry,
+  onInspectEcho,
+}: Props) {
   const [corpus, setCorpus] = useState<ChronicleCorpus | null>(null)
   const [pass, setPass] = useState<ChroniclePass | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [readerIndex, setReaderIndex] = useState<number | null>(null)
   const readerRef = useRef<HTMLDivElement>(null)
   useDialogFocus(readerIndex !== null, readerRef)
+  const [selectedYear, setSelectedYear] = useState<string | null>(null)
   const [running, setRunning] = useState(false)
   const [liveError, setLiveError] = useState<string | null>(null)
   const [liveCheck, setLiveCheck] = useState<{ checked: number; ok: boolean } | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    if (externalReaderIndex !== undefined && externalReaderIndex !== null) {
+      setReaderIndex(externalReaderIndex)
+    }
+  }, [externalReaderIndex])
 
   useEffect(() => {
     let cancelled = false
@@ -142,14 +177,21 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
   useEffect(() => {
     if (readerIndex === null || !corpus) return
     function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setReaderIndex(null)
-      else if (event.key === 'ArrowRight')
+      if (event.key === 'Escape') {
+        event.stopPropagation()
+        setReaderIndex(null)
+        onCloseExternalReader?.()
+      } else if (event.key === 'ArrowRight') {
         setReaderIndex((i) => (i === null ? null : Math.min(corpus!.entries.length - 1, i + 1)))
-      else if (event.key === 'ArrowLeft') setReaderIndex((i) => (i === null ? null : Math.max(0, i - 1)))
+      } else if (event.key === 'ArrowLeft') {
+        setReaderIndex((i) => (i === null ? null : Math.max(0, i - 1)))
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [readerIndex, corpus])
+  }, [readerIndex, corpus, onCloseExternalReader])
+
+  useEffect(() => () => abortRef.current?.abort(), [])
 
   const years = useMemo(() => {
     if (!corpus) return []
@@ -175,14 +217,40 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
   const maxYear = Math.max(1, ...years.map(([, count]) => count))
   const readerEntry = readerIndex !== null && corpus ? corpus.entries[readerIndex] : null
 
-  function openReader(date: string) {
+  function findEntryIndex(date: string, quote?: string): number {
+    if (!corpus) return -1
+    if (quote) {
+      const norm = normalizeQuote(quote).replace(/^["']+|["']+$/g, '')
+      const exactMatch = corpus.entries.findIndex(
+        (entry) => entry.date === date && normalizeQuote(entry.text).includes(norm),
+      )
+      if (exactMatch >= 0) return exactMatch
+    }
+    return corpus.entries.findIndex((entry) => entry.date === date)
+  }
+
+  function inspectOrOpen(date: string, quote?: string) {
     if (!corpus) return
-    const index = corpus.entries.findIndex((entry) => entry.date === date)
-    if (index >= 0) setReaderIndex(index)
+    const index = findEntryIndex(date, quote)
+    if (index < 0) return
+    if (onInspectEntry) {
+      onInspectEntry(corpus.entries[index], index, corpus.entries, corpus.source, quote)
+    } else {
+      setReaderIndex(index)
+    }
+  }
+
+  function closeReader() {
+    setReaderIndex(null)
+    onCloseExternalReader?.()
   }
 
   async function runLive() {
-    if (!provider || !corpus) return
+    if (!provider || !corpus || corpus.entries.length === 0) return
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+
     setRunning(true)
     setLiveError(null)
     setLiveCheck(null)
@@ -199,6 +267,7 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
           },
         ],
         jsonSchema: CHRONICLE_SCHEMA,
+        signal: controller.signal,
       })
 
       const parsed = JSON.parse(extractJson(content)) as {
@@ -233,6 +302,7 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
       }
       setPass(candidate)
     } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
       setLiveError(err instanceof Error ? err.message : String(err))
     } finally {
       setRunning(false)
@@ -241,6 +311,9 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
 
   if (error) return <p className="error">{error}</p>
   if (!corpus) return <p className="muted-note">Loading the journal corpus…</p>
+
+  const firstYear = corpus.entries[0]?.date.slice(0, 4) ?? '—'
+  const lastYear = corpus.entries.at(-1)?.date.slice(0, 4) ?? '—'
 
   return (
     <div className="chronicle">
@@ -257,7 +330,7 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
           </span>
           <span>
             <strong>
-              {corpus.entries[0].date.slice(0, 4)}–{corpus.entries.at(-1)!.date.slice(0, 4)}
+              {firstYear}–{lastYear}
             </strong>{' '}
             span
           </span>
@@ -270,56 +343,109 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
           {provider ? `Live · ${provider.model || provider.label}` : 'Demo pass · precomputed'}
           {books.length > 0 && <span className="live-run-canon">· {books.length} books in context</span>}
         </span>
-        {provider ? (
-          <button className="ghost small" onClick={runLive} disabled={running}>
-            {running ? 'Reading the archive…' : 'Run chronicle pass'}
-          </button>
-        ) : (
-          <button className="ghost small" onClick={onConnect}>
-            Connect model
-          </button>
-        )}
+        <div className="live-run-actions">
+          {running && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm btn-danger"
+              onClick={() => abortRef.current?.abort()}
+            >
+              Cancel
+            </button>
+          )}
+          {provider ? (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={runLive} disabled={running}>
+              {running ? 'Reading the archive…' : 'Run chronicle pass'}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onConnect}>
+              Connect model
+            </button>
+          )}
+        </div>
       </div>
 
       {liveCheck && (
         <p className={`live-check ${liveCheck.ok ? 'ok' : 'bad'}`}>
           {liveCheck.ok
             ? `Verified: every quoted line was found in the diary (${liveCheck.checked} checked).`
-            : `Verification failed (${liveCheck.checked} checked) - the previous pass was kept.`}
+            : `Verification failed (${liveCheck.checked} checked) — the previous pass was kept.`}
         </p>
       )}
       {liveError && <p className="error">{liveError}</p>}
 
-      <div className="year-strip" aria-label="Entries per year">
-        {years.map(([year, count]) => (
-          <div key={year} className="year-bar">
-            <span className="year-count">{count}</span>
-            <span className="year-track">
-              <span className="year-fill" style={{ height: `${(count / maxYear) * 100}%` }} />
-            </span>
-            <span className="year-label">{year}</span>
-          </div>
-        ))}
+      <div className="year-strip" role="group" aria-label="Filter by year">
+        {years.map(([year, count]) => {
+          const active = selectedYear === year
+          return (
+            <button
+              key={year}
+              type="button"
+              className={`year-bar${active ? ' active' : ''}`}
+              onClick={() => setSelectedYear((cur) => (cur === year ? null : year))}
+              aria-pressed={active}
+              title={`${year}: ${count} entries (click to highlight)`}
+            >
+              <span className="year-count">{count}</span>
+              <span className="year-track">
+                <span className="year-fill" style={{ height: `${(count / maxYear) * 100}%` }} />
+              </span>
+              <span className="year-label">{year}</span>
+            </button>
+          )
+        })}
       </div>
 
       {pass ? (
         <>
           <p className="pass-meta">
-            {pass.generatedBy} · one long-context pass ·{' '}
-            {pass.corpusTokens ? `~${Math.round(pass.corpusTokens / 1000)}k tokens in context` : ''}
+            {pass.generatedBy} · one long-context pass
+            {pass.corpusTokens ? ` · ~${Math.round(pass.corpusTokens / 1000)}k tokens in context` : ''}
           </p>
 
           <section>
-            <h3 className="chronicle-heading">Theme threads</h3>
-            <ThemeThreads themes={pass.themes} from={pass.range.from} to={pass.range.to} />
+            <div className="chronicle-heading-row">
+              <h3 className="chronicle-heading">Theme threads</h3>
+              {selectedYear && (
+                <button
+                  type="button"
+                  className="btn-inline"
+                  onClick={() => setSelectedYear(null)}
+                >
+                  Showing {selectedYear} · Clear
+                </button>
+              )}
+            </div>
+            <ThemeThreads
+              themes={pass.themes}
+              from={pass.range.from}
+              to={pass.range.to}
+              selectedDate={selectedEntryDate}
+              selectedYear={selectedYear}
+              onSelectPoint={inspectOrOpen}
+            />
           </section>
 
           <section>
             <h3 className="chronicle-heading">Theme arcs</h3>
             <div className="theme-list">
-              {pass.themes.map((theme) => (
-                <ThemeCard key={theme.id} theme={theme} onOpen={openReader} />
-              ))}
+              {pass.themes.map((theme) => {
+                const dimmed =
+                  selectedYear !== null &&
+                  (Number(theme.from.slice(0, 4)) > Number(selectedYear) ||
+                    Number(theme.to.slice(0, 4)) < Number(selectedYear))
+                return (
+                  <ThemeCard
+                    key={theme.id}
+                    theme={theme}
+                    dimmed={dimmed}
+                    selectedEntryDate={selectedEntryDate}
+                    selectedEchoKey={selectedEchoKey}
+                    onOpen={inspectOrOpen}
+                    onInspectEcho={onInspectEcho}
+                  />
+                )
+              })}
             </div>
           </section>
 
@@ -327,7 +453,12 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
             <h3 className="chronicle-heading">Answered-prayer ledger</h3>
             <div className="prayer-list">
               {pass.prayers.map((prayer) => (
-                <PrayerRow key={prayer.id} prayer={prayer} onOpen={openReader} />
+                <PrayerRow
+                  key={prayer.id}
+                  prayer={prayer}
+                  selectedEntryDate={selectedEntryDate}
+                  onOpen={inspectOrOpen}
+                />
               ))}
             </div>
           </section>
@@ -336,13 +467,18 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
             <h3 className="chronicle-heading">Year by year</h3>
             <div className="year-cards">
               {yearCards.map((card) => (
-                <article key={card.year} className="year-card">
+                <button
+                  key={card.year}
+                  type="button"
+                  className={`year-card${selectedYear === card.year ? ' selected' : ''}`}
+                  onClick={() => setSelectedYear((cur) => (cur === card.year ? null : card.year))}
+                >
                   <header>
                     <strong>{card.year}</strong>
                     <span>{card.count} entries</span>
                   </header>
                   {card.themes.length > 0 && <p>{card.themes.join(' · ')}</p>}
-                </article>
+                </button>
               ))}
             </div>
           </section>
@@ -352,7 +488,7 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
       )}
 
       {readerEntry && corpus && (
-        <div className="reader-backdrop" onClick={() => setReaderIndex(null)}>
+        <div className="reader-backdrop" onClick={closeReader}>
           <div
             className="reader"
             role="dialog"
@@ -366,14 +502,15 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
                 <span className="reader-date">{formatDate(readerEntry.date)}</span>
                 <span className="reader-source">{corpus.source}</span>
               </div>
-              <button className="ghost small" onClick={() => setReaderIndex(null)}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={closeReader}>
                 Close
               </button>
             </header>
             <div className="reader-text">{readerEntry.text}</div>
             <footer className="reader-nav">
               <button
-                className="ghost small"
+                type="button"
+                className="btn btn-ghost btn-sm"
                 onClick={() => setReaderIndex((i) => Math.max(0, (i ?? 0) - 1))}
                 disabled={readerIndex === 0}
               >
@@ -383,7 +520,8 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
                 {(readerIndex ?? 0) + 1} / {corpus.entries.length}
               </span>
               <button
-                className="ghost small"
+                type="button"
+                className="btn btn-ghost btn-sm"
                 onClick={() => setReaderIndex((i) => Math.min(corpus.entries.length - 1, (i ?? 0) + 1))}
                 disabled={readerIndex === corpus.entries.length - 1}
               >
@@ -397,9 +535,23 @@ export default function Chronicle({ provider, books, onConnect }: Props) {
   )
 }
 
-function ThemeCard({ theme, onOpen }: { theme: ChronicleTheme; onOpen: (date: string) => void }) {
+function ThemeCard({
+  theme,
+  dimmed,
+  selectedEntryDate,
+  selectedEchoKey,
+  onOpen,
+  onInspectEcho,
+}: {
+  theme: ChronicleTheme
+  dimmed: boolean
+  selectedEntryDate?: string
+  selectedEchoKey?: string
+  onOpen: (date: string, quote?: string) => void
+  onInspectEcho?: (echo: ChronicleEcho, themeTitle: string) => void
+}) {
   return (
-    <article className="theme-card">
+    <article className={`theme-card${dimmed ? ' dimmed' : ''}`}>
       <header>
         <h4>{theme.title}</h4>
         <span className="theme-span">
@@ -409,9 +561,12 @@ function ThemeCard({ theme, onOpen }: { theme: ChronicleTheme; onOpen: (date: st
       <p className="theme-summary">{theme.summary}</p>
       <ol className="theme-points">
         {theme.points.map((point) => (
-          <li key={`${point.date}-${point.quote}`}>
+          <li
+            key={`${point.date}-${point.quote}`}
+            className={selectedEntryDate === point.date ? 'selected-point' : undefined}
+          >
             <span className="point-date">{formatDate(point.date)}</span>
-            <button className="point-quote" onClick={() => onOpen(point.date)}>
+            <button type="button" className="point-quote" onClick={() => onOpen(point.date, point.quote)}>
               <q>{point.quote}</q>
             </button>
           </li>
@@ -421,11 +576,21 @@ function ThemeCard({ theme, onOpen }: { theme: ChronicleTheme; onOpen: (date: st
         <div className="theme-echoes">
           <span className="echo-label">Scripture echoes</span>
           <div className="echo-list">
-            {theme.echoes.map((echo) => (
-              <span key={`${echo.book}-${echo.reference}`} className="echo" title={echo.note ?? ''}>
-                {echo.book} {echo.reference}
-              </span>
-            ))}
+            {theme.echoes.map((echo) => {
+              const echoKey = `${echo.book} ${echo.reference}`
+              const active = selectedEchoKey === echoKey
+              return (
+                <button
+                  key={`${echo.book}-${echo.reference}`}
+                  type="button"
+                  className={`echo${active ? ' active' : ''}`}
+                  title={echo.note ? `${echo.note} — click to read passage` : 'Click to read passage'}
+                  onClick={() => onInspectEcho?.(echo, theme.title)}
+                >
+                  {echo.book} {echo.reference}
+                </button>
+              )
+            })}
           </div>
         </div>
       )}
@@ -433,7 +598,15 @@ function ThemeCard({ theme, onOpen }: { theme: ChronicleTheme; onOpen: (date: st
   )
 }
 
-function PrayerRow({ prayer, onOpen }: { prayer: ChroniclePrayer; onOpen: (date: string) => void }) {
+function PrayerRow({
+  prayer,
+  selectedEntryDate,
+  onOpen,
+}: {
+  prayer: ChroniclePrayer
+  selectedEntryDate?: string
+  onOpen: (date: string, quote?: string) => void
+}) {
   return (
     <article className="prayer-row">
       <div className="prayer-head">
@@ -445,9 +618,10 @@ function PrayerRow({ prayer, onOpen }: { prayer: ChroniclePrayer; onOpen: (date:
         {prayer.entries.map((entry) => (
           <button
             key={`${entry.date}-${entry.quote}`}
-            className="prayer-entry"
+            type="button"
+            className={`prayer-entry${selectedEntryDate === entry.date ? ' active' : ''}`}
             title={entry.quote}
-            onClick={() => onOpen(entry.date)}
+            onClick={() => onOpen(entry.date, entry.quote)}
           >
             {formatDate(entry.date)}
           </button>
@@ -457,57 +631,113 @@ function PrayerRow({ prayer, onOpen }: { prayer: ChroniclePrayer; onOpen: (date:
   )
 }
 
-function ThemeThreads({ themes, from, to }: { themes: ChronicleTheme[]; from: string; to: string }) {
+function ThemeThreads({
+  themes,
+  from,
+  to,
+  selectedDate,
+  selectedYear,
+  onSelectPoint,
+}: {
+  themes: ChronicleTheme[]
+  from: string
+  to: string
+  selectedDate?: string
+  selectedYear: string | null
+  onSelectPoint: (date: string, quote?: string) => void
+}) {
+  const [hovered, setHovered] = useState<{ title: string; date: string; quote: string } | null>(null)
   const min = dayValue(from)
   const max = dayValue(to)
   const span = max - min || 1
-  const left = 168
-  const right = 624
-  const x = (iso: string) => left + ((dayValue(iso) - min) / span) * (right - left)
-  const height = 18 + themes.length * 32
+  const pct = (iso: string) => Math.max(0, Math.min(100, ((dayValue(iso) - min) / span) * 100))
+
   const years: string[] = []
-  for (let year = Number(from.slice(0, 4)); year <= Number(to.slice(0, 4)); year++) years.push(String(year))
+  const startY = Number(from.slice(0, 4))
+  const endY = Number(to.slice(0, 4))
+  if (Number.isFinite(startY) && Number.isFinite(endY)) {
+    for (let y = startY; y <= endY; y++) years.push(String(y))
+  }
 
   return (
-    <svg
-      className="threads"
-      viewBox={`0 0 640 ${height + 22}`}
-      role="img"
-      aria-label="Theme threads across the diary's years"
-    >
-      {years.map((year) => {
-        const tick = Math.min(right, Math.max(left, x(`${year}-01-01`)))
-        return (
-          <g key={year}>
-            <line x1={tick} x2={tick} y1={10} y2={height} stroke="#2c2519" strokeWidth="1" />
-            <text x={tick} y={height + 16} fontSize="9" fill="#8f8471" textAnchor="middle">
-              {year}
-            </text>
-          </g>
-        )
-      })}
-      {themes.map((theme, i) => {
-        const y = 20 + i * 32
-        return (
-          <g key={theme.id}>
-            <text x="0" y={y + 4} fontSize="10" fill="#a2947c">
-              {theme.title}
-            </text>
-            <line
-              x1={x(theme.from)}
-              x2={x(theme.to)}
-              y1={y}
-              y2={y}
-              stroke="#c9a15c"
-              strokeOpacity="0.32"
-              strokeWidth="1.5"
-            />
-            {theme.points.map((point) => (
-              <circle key={`${point.date}-${point.quote}`} cx={x(point.date)} cy={y} r="3" fill="#c9a15c" />
+    <div className="threads-box">
+      <div className="threads-rows">
+        {themes.map((theme) => {
+          const leftPct = pct(theme.from)
+          const rightPct = pct(theme.to)
+          const widthPct = Math.max(2, rightPct - leftPct)
+          const dimmed =
+            selectedYear !== null &&
+            (Number(theme.from.slice(0, 4)) > Number(selectedYear) ||
+              Number(theme.to.slice(0, 4)) < Number(selectedYear))
+
+          return (
+            <div key={theme.id} className={`thread-row${dimmed ? ' dimmed' : ''}`}>
+              <span className="thread-label" title={theme.title}>
+                {theme.title}
+              </span>
+              <div className="thread-track">
+                {years.map((year) => (
+                  <span
+                    key={year}
+                    className={`thread-gridline${selectedYear === year ? ' active' : ''}`}
+                    style={{ left: `${pct(`${year}-01-01`)}%` }}
+                  />
+                ))}
+                <span
+                  className="thread-span"
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                />
+                {theme.points.map((point) => {
+                  const isActive = selectedDate === point.date
+                  return (
+                    <button
+                      key={`${point.date}-${point.quote}`}
+                      type="button"
+                      className={`thread-node${isActive ? ' active' : ''}`}
+                      style={{ left: `${pct(point.date)}%` }}
+                      aria-label={`${theme.title} on ${formatDate(point.date)}: ${point.quote}`}
+                      onMouseEnter={() =>
+                        setHovered({ title: theme.title, date: point.date, quote: point.quote })
+                      }
+                      onMouseLeave={() => setHovered(null)}
+                      onFocus={() =>
+                        setHovered({ title: theme.title, date: point.date, quote: point.quote })
+                      }
+                      onBlur={() => setHovered(null)}
+                      onClick={() => onSelectPoint(point.date, point.quote)}
+                    />
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
+        <div className="thread-axis" aria-hidden="true">
+          <span className="thread-label" />
+          <div className="thread-track axis-labels">
+            {years.map((year) => (
+              <span
+                key={year}
+                className={`thread-year${selectedYear === year ? ' active' : ''}`}
+                style={{ left: `${pct(`${year}-01-01`)}%` }}
+              >
+                {year}
+              </span>
             ))}
-          </g>
-        )
-      })}
-    </svg>
+          </div>
+        </div>
+      </div>
+
+      <div className="threads-caption" aria-live="polite">
+        {hovered ? (
+          <>
+            <strong>{formatDate(hovered.date)}</strong> · {hovered.title} — “{hovered.quote}”
+          </>
+        ) : (
+          <span>Hover or click any illuminated node to inspect the journal entry.</span>
+        )}
+      </div>
+    </div>
   )
 }

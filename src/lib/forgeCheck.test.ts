@@ -58,4 +58,15 @@ describe('verifyForgeDraft', () => {
     const report = verifyForgeDraft({ paragraphs: ['By grace.'], checks: [check('By grace.', [{ book: 'Anything', reference: '1:1' }])] }, [])
     expect(report.ok).toBe(true)
   })
+
+  it('resolves book name aliases such as Psalm -> Psalms', () => {
+    const psalmsCorpus: Book[] = [
+      { name: 'Psalms', chapters: [{ chapter: 130, verses: [{ verse: 6, text: 'watchmen' }] }] },
+    ]
+    const report = verifyForgeDraft(
+      { paragraphs: ['Watchmen wait.'], checks: [check('Watchmen wait.', [{ book: 'Psalm', reference: '130:6' }])] },
+      psalmsCorpus,
+    )
+    expect(report.ok).toBe(true)
+  })
 })

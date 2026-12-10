@@ -13,7 +13,7 @@ const UPSTREAM = 'https://api.subq.ai/v1'
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, content-type',
-  'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
 export default {
@@ -22,28 +22,45 @@ export default {
       return new Response(null, { status: 204, headers: CORS })
     }
 
+    if (request.method !== 'POST') {
+      return new Response(JSON.stringify({ error: { message: 'Method not allowed' } }), {
+        status: 405,
+        headers: { ...CORS, 'content-type': 'application/json' },
+      })
+    }
+
     const url = new URL(request.url)
+    if (url.pathname !== '/chat/completions') {
+      return new Response(JSON.stringify({ error: { message: 'Not found' } }), {
+        status: 404,
+        headers: { ...CORS, 'content-type': 'application/json' },
+      })
+    }
+
     const target = `${UPSTREAM}${url.pathname}${url.search}`
 
     try {
       const upstream = await fetch(target, {
-        method: request.method,
+        method: 'POST',
         headers: {
           'content-type': request.headers.get('content-type') ?? 'application/json',
           ...(request.headers.get('authorization')
             ? { authorization: request.headers.get('authorization') }
             : {}),
         },
-        body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+        body: request.body,
         // ignored by the Workers runtime; Node's fetch requires it for streams
         duplex: 'half',
       })
 
-      // Stream the upstream body back so long generations keep the
-      // connection alive instead of buffering the whole answer.
-      const response = new Response(upstream.body, upstream)
-      for (const [key, value] of Object.entries(CORS)) response.headers.set(key, value)
-      return response
+      // Clone headers before mutating CORS headers so immutable header bags never throw.
+      const headers = new Headers(upstream.headers)
+      for (const [key, value] of Object.entries(CORS)) headers.set(key, value)
+      return new Response(upstream.body, {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        headers,
+      })
     } catch (err) {
       return new Response(JSON.stringify({ error: { message: `Upstream request failed: ${String(err)}` } }), {
         status: 502,

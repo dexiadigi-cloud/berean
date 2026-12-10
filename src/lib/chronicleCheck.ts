@@ -1,5 +1,6 @@
 import type { Book, ChronicleEntry, ChroniclePrayer, ChronicleTheme } from '../types'
-import { parseReferenceRanges } from './reference'
+import { findBookInCorpus } from './bookNames'
+import { validateReference } from './reference'
 
 export interface ChronicleIssue {
   where: string
@@ -25,22 +26,10 @@ export function normalizeQuote(text: string): string {
 }
 
 function checkCanonReference(corpus: Book[], bookName: string, reference: string): string | null {
-  const book = corpus.find((b) => b.name.toLowerCase() === bookName.toLowerCase())
+  const book = findBookInCorpus(corpus, bookName)
   if (!book) return `book not in canon: ${bookName}`
-  const ranges = parseReferenceRanges(reference)
-  if (!ranges) return `cannot parse "${reference}"`
-
-  for (const range of ranges) {
-    const start = book.chapters.find((c) => c.chapter === range.startChapter)
-    const end = book.chapters.find((c) => c.chapter === range.endChapter)
-    if (!start || !end) return `chapter does not exist in ${bookName} ${reference}`
-    const startMax = start.verses[start.verses.length - 1].verse
-    const endMax = end.verses[end.verses.length - 1].verse
-    if (range.startVerse > startMax || range.endVerse > endMax) {
-      return `verse out of range in ${bookName} ${reference}`
-    }
-  }
-  return null
+  const problem = validateReference(book, reference)
+  return problem ? `${problem} in ${bookName} ${reference}` : null
 }
 
 export function verifyChronicle(
@@ -63,7 +52,8 @@ export function verifyChronicle(
       issues.push({ where, message: `no entry dated ${citation.date}` })
       return
     }
-    if (!text.includes(normalizeQuote(citation.quote).replace(/^["']+|["']+$/g, ''))) {
+    const normalized = normalizeQuote(citation.quote).replace(/^["']+|["']+$/g, '')
+    if (!normalized || !text.includes(normalized)) {
       issues.push({
         where,
         message: `quote not found in ${citation.date}: "${citation.quote.slice(0, 60)}"`,
