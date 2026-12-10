@@ -52,8 +52,9 @@ export default function About({ onClose }: Props) {
               the descriptions, the harmonization notes, and the precomputed demo outputs.
             </li>
             <li>
-              Savant works over up to 4M tokens of context. The entire Bible fits with room to spare,
-              which is why Berean never has to decide what to leave out.
+              Every pass is designed around the whole canon as its context floor - the entire Bible is
+              about a million tokens, roughly a quarter of Savant's window - and each lens adds its own
+              corpus on top: the Gospels for Harmony, a diary for Chronicle, a world bible for Forge.
             </li>
             <li>
               The demo runs those passes from shipped JSON, so the site works with no key and no cost.

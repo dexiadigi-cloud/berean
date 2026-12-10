@@ -207,21 +207,30 @@ export default function App() {
     setPhase('reading')
     try {
       const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
-      const corpus = gospelBooks
-        .map(
-          (b) =>
-            `# ${b.name}\n` +
-            b.chapters
-              .map((c) => c.verses.map((v) => `${c.chapter}:${v.verse} ${v.text}`).join('\n'))
-              .join('\n'),
-        )
+      const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
+      const renderBooks = (list: Book[]) =>
+        list
+          .map(
+            (b) =>
+              `# ${b.name}\n` +
+              b.chapters
+                .map((c) => c.verses.map((v) => `${c.chapter}:${v.verse} ${v.text}`).join('\n'))
+                .join('\n'),
+          )
+          .join('\n\n')
+
+      const corpus = [renderBooks(gospelBooks), otherBooks.length > 0 ? renderBooks(otherBooks) : '']
+        .filter(Boolean)
         .join('\n\n')
 
       const content = await chatComplete({
         config: provider,
         messages: [
           { role: 'system', content: HARMONY_PROMPT },
-          { role: 'user', content: `Here is the complete text of the four Gospels.\n\n${corpus}` },
+          {
+            role: 'user',
+            content: `Here is the complete text in context. The four Gospels are the primary text for the harmony; the rest of the canon is included for cross-reference and for checking quotations.\n\n${corpus}`,
+          },
         ],
         jsonSchema: HARMONY_SCHEMA,
       })
@@ -267,7 +276,7 @@ export default function App() {
         generatedBy: `live pass · ${provider.label} · ${provider.model}`,
         generatedAt: new Date().toISOString().slice(0, 10),
         scope: 'Full harmony pass',
-        corpusTokens: corpusStats(gospelBooks).tokens,
+        corpusTokens: corpusStats(books).tokens,
         events,
       })
       setSelectedEvent(null)
