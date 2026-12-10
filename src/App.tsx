@@ -10,6 +10,12 @@ import { artUrl, loadArtIndex } from './lib/art'
 import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import type { Anachronism } from './lib/canonTimeline'
+import {
+  clearHarmonyCheckpoint,
+  loadHarmonyCheckpoint,
+  saveHarmonyCheckpoint,
+  type HarmonyCheckpoint,
+} from './lib/checkpoints'
 import { renderCorpus } from './lib/corpusText'
 import { download, exportJson, harmonyMarkdown } from './lib/export'
 import { extractJson } from './lib/json'
@@ -134,6 +140,7 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [running, setRunning] = useState(false)
   const [streamPreview, setStreamPreview] = useState('')
+  const [checkpoint, setCheckpoint] = useState<HarmonyCheckpoint | null>(() => loadHarmonyCheckpoint())
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
@@ -463,16 +470,25 @@ export default function App() {
         }
       }
 
-      setHarmony({
+      const nextPass: HarmonyPass = {
         translation: translation?.name ?? '',
         generatedBy: `live pass · ${provider.label} · ${provider.model}`,
         generatedAt: new Date().toISOString().slice(0, 10),
         scope: 'Full harmony pass',
         corpusTokens: corpusStats(books).tokens,
         events,
-      })
+      }
+      setHarmony(nextPass)
       setSelectedEvent(events[0] ?? null)
       setPeriodFilter('all')
+
+      const saved: HarmonyCheckpoint = {
+        pass: nextPass,
+        savedAt: new Date().toISOString(),
+        label: `live · ${provider.model || provider.label}`,
+      }
+      saveHarmonyCheckpoint(saved)
+      setCheckpoint(saved)
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return
       setError(errorMessage(err))
@@ -480,6 +496,18 @@ export default function App() {
       setRunning(false)
       setPhase('idle')
     }
+  }
+
+  function resumeCheckpoint() {
+    if (!checkpoint) return
+    setHarmony(checkpoint.pass)
+    setSelectedEvent(checkpoint.pass.events[0] ?? null)
+    setPeriodFilter('all')
+  }
+
+  function discardCheckpoint() {
+    clearHarmonyCheckpoint()
+    setCheckpoint(null)
   }
 
   function selectHarmonyEvent(event: HarmonyEvent) {
@@ -805,6 +833,10 @@ export default function App() {
                 onRun={runHarmony}
                 onCancel={() => harmonyAbortRef.current?.abort()}
                 onToggleAudit={setAuditEnabled}
+                errorText={error}
+                checkpoint={checkpoint}
+                onResume={resumeCheckpoint}
+                onDiscardCheckpoint={discardCheckpoint}
               />
 
               {gospelCount < 4 && !harmony && (

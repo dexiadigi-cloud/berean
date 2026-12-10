@@ -46,7 +46,13 @@ const renderBook = (book) =>
     .map((chapter) => chapter.verses.map((verse) => `${chapter.chapter}:${verse.verse} ${verse.text}`).join('\n'))
     .join('\n')
 
-const canonText = bsb.books.map((ref) => renderBook(loadBook(ref.slug))).join('\n\n')
+const corpusScope = getArg('scope', 'canon')
+const selectedBooks =
+  corpusScope === 'gospels'
+    ? bsb.books.filter((ref) => ['matthew', 'mark', 'luke', 'john'].includes(ref.slug))
+    : bsb.books
+
+const canonText = selectedBooks.map((ref) => renderBook(loadBook(ref.slug))).join('\n\n')
 const canonTokens = Math.round(canonText.length / 4)
 
 // --- prompt -------------------------------------------------------------
@@ -79,7 +85,7 @@ const body = {
   stream: true,
 }
 
-console.log(`canon: ${bsb.books.length} books, ~${canonTokens} tokens`)
+console.log(`canon: ${selectedBooks.length} books, ~${canonTokens} tokens (scope: ${corpusScope})`)
 console.log(`task: harmony${period ? ` · ${period}` : ''}`)
 
 if (dryRun) {
@@ -108,6 +114,7 @@ const raw = await res.text()
 
 let content = ''
 let usage = null
+const anomalies = []
 if (raw.includes('data:')) {
   for (const line of raw.split('\n')) {
     const trimmed = line.trim()
@@ -116,11 +123,12 @@ if (raw.includes('data:')) {
     if (!payload || payload === '[DONE]') continue
     try {
       const event = JSON.parse(payload)
+      if (event.error) anomalies.push(payload.slice(0, 300))
       const delta = event.choices?.[0]?.delta?.content
       if (delta) content += delta
       if (event.usage) usage = event.usage
     } catch {
-      // keep-alive or non-JSON event
+      anomalies.push(payload.slice(0, 200))
     }
   }
 } else {
@@ -131,6 +139,8 @@ if (raw.includes('data:')) {
 
 if (typeof content !== 'string' || content.length === 0) {
   console.error('No content returned.')
+  if (anomalies.length > 0) console.error('Stream diagnostics:', JSON.stringify(anomalies.slice(-3)))
+  else console.error('Stream tail:', JSON.stringify(raw.slice(-400)))
   process.exit(1)
 }
 
@@ -140,7 +150,7 @@ const parsed = JSON.parse(jsonText)
 
 mkdirSync(outDir, { recursive: true })
 const slug = (period ?? 'all').toLowerCase().replace(/[^a-z0-9]+/g, '-')
-const outPath = join(outDir, `harmony-${slug}.json`)
+const outPath = join(outDir, `harmony-${slug}${scope === 'gospels' ? '-gospels' : ''}.json`)
 writeFileSync(
   outPath,
   JSON.stringify(

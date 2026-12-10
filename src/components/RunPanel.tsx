@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { AuditReport } from '../lib/audit'
+import type { HarmonyCheckpoint } from '../lib/checkpoints'
 import type { VerificationReport } from '../lib/verify'
 
 interface Props {
@@ -17,6 +18,10 @@ interface Props {
   onRun: () => void
   onCancel?: () => void
   onToggleAudit: (enabled: boolean) => void
+  errorText?: string | null
+  checkpoint: HarmonyCheckpoint | null
+  onResume: () => void
+  onDiscardCheckpoint: () => void
 }
 
 export default function RunPanel({
@@ -34,15 +39,19 @@ export default function RunPanel({
   onRun,
   onCancel,
   onToggleAudit,
+  errorText,
+  checkpoint,
+  onResume,
+  onDiscardCheckpoint,
 }: Props) {
   const [open, setOpen] = useState(false)
 
   // Automatically expand if a live run is active or verification/audit reported issues
   useEffect(() => {
-    if (running || (verification && !verification.ok) || auditError || (audit && audit.mismatch > 0)) {
+    if (running || errorText || (verification && !verification.ok) || auditError || (audit && audit.mismatch > 0)) {
       setOpen(true)
     }
-  }, [running, verification, auditError, audit])
+  }, [running, errorText, verification, auditError, audit])
 
   const corpusReady = gospelCount === 4
   const canRun = corpusReady && !!providerLabel && !running
@@ -84,6 +93,34 @@ export default function RunPanel({
           </button>
         </div>
       </div>
+
+      {errorText && (
+        <div className="run-error" role="alert">
+          <p>{errorText}</p>
+          {checkpoint && (
+            <div className="run-error-actions">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onResume}>
+                Resume saved pass
+              </button>
+              <button type="button" className="btn-inline" onClick={onDiscardCheckpoint}>
+                Discard
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {!errorText && checkpoint && !running && (
+        <p className="checkpoint-line">
+          Saved pass · {checkpoint.label} · {new Date(checkpoint.savedAt).toLocaleString()}
+          <button type="button" className="btn-inline" onClick={onResume}>
+            Resume
+          </button>
+          <button type="button" className="btn-inline" onClick={onDiscardCheckpoint}>
+            Discard
+          </button>
+        </p>
+      )}
 
       {open && (
         <div className="run-body">
