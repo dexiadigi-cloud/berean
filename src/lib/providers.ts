@@ -58,6 +58,8 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   },
 ]
 
+export const DEFAULT_PROXY_URL = 'https://berean-proxy.dexiadigi.workers.dev'
+
 export interface ProviderConfig {
   presetId: string
   label: string

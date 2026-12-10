@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDialogFocus } from '../lib/useDialogFocus'
-import { chatComplete, PROVIDER_PRESETS, type ProviderConfig } from '../lib/providers'
+import { chatComplete, DEFAULT_PROXY_URL, PROVIDER_PRESETS, type ProviderConfig } from '../lib/providers'
 
 interface Props {
   open: boolean
@@ -16,7 +16,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
   const [baseUrl, setBaseUrl] = useState(initial?.baseUrl ?? PROVIDER_PRESETS[0].baseUrl)
   const [model, setModel] = useState(initial?.model ?? PROVIDER_PRESETS[0].model)
   const [apiKey, setApiKey] = useState(initial?.apiKey ?? '')
-  const [proxyUrl, setProxyUrl] = useState(initial?.proxyUrl ?? '')
+  const [proxyUrl, setProxyUrl] = useState(initial?.proxyUrl ?? DEFAULT_PROXY_URL)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const modalRef = useRef<HTMLDivElement>(null)
   useDialogFocus(open, modalRef)
@@ -27,7 +27,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
     setBaseUrl(initial?.baseUrl ?? PROVIDER_PRESETS[0].baseUrl)
     setModel(initial?.model ?? PROVIDER_PRESETS[0].model)
     setApiKey(initial?.apiKey ?? '')
-    setProxyUrl(initial?.proxyUrl ?? '')
+    setProxyUrl(initial?.proxyUrl ?? DEFAULT_PROXY_URL)
     setStatus({ kind: 'idle' })
   }, [open, initial])
 
@@ -42,6 +42,7 @@ export default function ConnectDialog({ open, initial, onClose, onSave }: Props)
       setBaseUrl(next.baseUrl)
       setModel(next.model)
     }
+    setProxyUrl(id === 'subq' ? DEFAULT_PROXY_URL : '')
     setStatus({ kind: 'idle' })
   }
 
