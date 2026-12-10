@@ -154,10 +154,32 @@ export interface ForgeDraft {
 
 export interface ForgePass {
   title: string
-  worldBible: { title: string; summary: string; facts: string[] }
+  worldBible: {
+    title: string
+    summary: string
+    facts: string[]
+    timeline?: { year: number; label: string }
+  }
   outline: ForgeBeat[]
   drafts: ForgeDraft[]
   generatedBy: string
   generatedAt: string
   corpusTokens?: number
+}
+
+export interface TimelineEvent {
+  id: string
+  label: string
+  from: number
+}
+
+export interface TimelineBook {
+  from: number
+  to: number
+}
+
+export interface CanonTimeline {
+  note: string
+  events: TimelineEvent[]
+  books: Record<string, TimelineBook>
 }

@@ -2553,3 +2553,91 @@ button.ghost.danger {
   color: var(--muted);
   background: rgba(201, 161, 92, 0.03);
 }
+
+/* --- forge timeline --- */
+
+.timeline-panel {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(201, 161, 92, 0.025);
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.timeline-head h3 {
+  font-size: 20px;
+}
+
+.timeline-year {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.timeline-slider {
+  width: 100%;
+  margin: 12px 0 6px;
+  accent-color: var(--gold);
+}
+
+.timeline-summary {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.timeline-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.timeline-event {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--faint);
+}
+
+.timeline-event.past {
+  border-style: solid;
+  color: var(--gold);
+  border-color: rgba(201, 161, 92, 0.5);
+}
+
+.timeline-books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.timeline-book {
+  font-size: 10.5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--muted);
+}
+
+.timeline-book.future {
+  opacity: 0.38;
+  text-decoration: line-through;
+  text-decoration-color: rgba(143, 58, 48, 0.7);
+}
+
+.timeline-note {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--faint);
+}

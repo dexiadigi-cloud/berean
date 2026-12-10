@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { renderCorpus } from '../lib/corpusText'
 import { verifyForgeDraft } from '../lib/forgeCheck'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
-import type { Book, ForgeCheck, ForgeDraft, ForgePass, ForgeVerdict } from '../types'
+import type { Book, CanonTimeline, ForgeCheck, ForgeDraft, ForgePass, ForgeVerdict } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 const VERDICTS: ForgeVerdict[] = ['aligned', 'allusion', 'invented', 'contradiction']
@@ -66,6 +66,7 @@ interface Props {
 
 export default function Forge({ provider, books, onConnect }: Props) {
   const [pass, setPass] = useState<ForgePass | null>(null)
+  const [timeline, setTimeline] = useState<CanonTimeline | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
   const [selectedCheck, setSelectedCheck] = useState<string | null>(null)
@@ -75,10 +76,14 @@ export default function Forge({ provider, books, onConnect }: Props) {
 
   useEffect(() => {
     let cancelled = false
-    fetch(`${BASE}data/demo/forge.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: ForgePass | null) => {
-        if (!cancelled) setPass(data)
+    Promise.all([
+      fetch(`${BASE}data/demo/forge.json`).then((res) => (res.ok ? res.json() : null)),
+      fetch(`${BASE}data/canon-timeline.json`).then((res) => (res.ok ? res.json() : null)),
+    ])
+      .then(([data, timelineData]: [ForgePass | null, CanonTimeline | null]) => {
+        if (cancelled) return
+        setPass(data)
+        setTimeline(timelineData)
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err))
@@ -207,6 +212,10 @@ export default function Forge({ provider, books, onConnect }: Props) {
       )}
       {liveError && <p className="error">{liveError}</p>}
 
+      {timeline && (
+        <TimelinePanel timeline={timeline} defaultYear={pass.worldBible.timeline?.year ?? 30} />
+      )}
+
       <section>
         <h3 className="chronicle-heading">Outline</h3>
         <ol className="outline">
@@ -323,4 +332,59 @@ function annotate(
   }
   if (cursor < paragraph.length) nodes.push(paragraph.slice(cursor))
   return nodes
+}
+
+function TimelinePanel({ timeline, defaultYear }: { timeline: CanonTimeline; defaultYear: number }) {
+  const [year, setYear] = useState(defaultYear)
+  const books = Object.entries(timeline.books).sort(
+    (a, b) => a[1].from - b[1].from || a[0].localeCompare(b[0]),
+  )
+  const available = books.filter(([, window]) => window.from <= year).length
+  const future = books.length - available
+  const yearLabel = `AD ${year}`
+
+  return (
+    <section className="timeline-panel">
+      <div className="timeline-head">
+        <h3>Timeline</h3>
+        <span className="timeline-year">{yearLabel}</span>
+      </div>
+      <input
+        className="timeline-slider"
+        type="range"
+        min={30}
+        max={100}
+        value={year}
+        onChange={(e) => setYear(Number(e.target.value))}
+        aria-label="Scene year"
+      />
+      <p className="timeline-summary">
+        {available} of {books.length} New Testament books exist by {yearLabel}
+        {future > 0 ? ` - ${future} not yet written` : ''}. Characters may quote the Hebrew Scriptures;
+        the narrator may echo anything.
+      </p>
+      <div className="timeline-events">
+        {timeline.events.map((event) => (
+          <span key={event.id} className={`timeline-event${year >= event.from ? ' past' : ''}`}>
+            {event.label} · {event.from}
+          </span>
+        ))}
+      </div>
+      <div className="timeline-books">
+        {books.map(([name, window]) => {
+          const exists = window.from <= year
+          return (
+            <span
+              key={name}
+              className={`timeline-book${exists ? ' available' : ' future'}`}
+              title={`${name} · ${window.from}-${window.to}${exists ? '' : ' (not yet written)'}`}
+            >
+              {name}
+            </span>
+          )
+        })}
+      </div>
+      <p className="timeline-note">{timeline.note}</p>
+    </section>
+  )
 }

@@ -1,0 +1,40 @@
+{
+  "note": "Approximate composition windows (AD years) for in-world availability checks. Many are debated, so the windows are deliberately wide. Anything not listed here (the Hebrew Scriptures) is available in the scene's world; the narrator may always echo anything.",
+  "events": [
+    { "id": "ministry", "label": "Jesus' ministry", "from": 29 },
+    { "id": "resurrection", "label": "Resurrection", "from": 30 },
+    { "id": "pentecost", "label": "Pentecost", "from": 30 },
+    { "id": "paul-conversion", "label": "Paul's conversion", "from": 35 },
+    { "id": "council", "label": "Jerusalem Council", "from": 49 },
+    { "id": "temple", "label": "Jerusalem destroyed", "from": 70 }
+  ],
+  "books": {
+    "James": { "from": 45, "to": 60 },
+    "Galatians": { "from": 48, "to": 55 },
+    "I Thessalonians": { "from": 50, "to": 51 },
+    "II Thessalonians": { "from": 51, "to": 52 },
+    "I Corinthians": { "from": 53, "to": 55 },
+    "II Corinthians": { "from": 55, "to": 57 },
+    "Romans": { "from": 56, "to": 58 },
+    "Mark": { "from": 60, "to": 70 },
+    "Ephesians": { "from": 60, "to": 62 },
+    "Philippians": { "from": 60, "to": 62 },
+    "Colossians": { "from": 60, "to": 62 },
+    "Philemon": { "from": 60, "to": 62 },
+    "I Peter": { "from": 60, "to": 65 },
+    "Matthew": { "from": 65, "to": 85 },
+    "Luke": { "from": 60, "to": 85 },
+    "Acts": { "from": 62, "to": 90 },
+    "Hebrews": { "from": 60, "to": 70 },
+    "I Timothy": { "from": 62, "to": 65 },
+    "II Timothy": { "from": 62, "to": 67 },
+    "Titus": { "from": 62, "to": 65 },
+    "II Peter": { "from": 65, "to": 80 },
+    "Jude": { "from": 65, "to": 80 },
+    "John": { "from": 85, "to": 100 },
+    "I John": { "from": 85, "to": 95 },
+    "II John": { "from": 85, "to": 95 },
+    "III John": { "from": 85, "to": 95 },
+    "Revelation of John": { "from": 90, "to": 96 }
+  }
+}

@@ -3,6 +3,7 @@
   "worldBible": {
     "title": "The Way in Ephesus, AD 62",
     "summary": "A house church gathers near the harbor while Paul's letter circulates. The story follows Damaris, a young scribe, and Cleopas, an elder, across one night of copying, teaching, and fear of the city's silver trade.",
+    "timeline": { "year": 62, "label": "Ephesus, AD 62" },
     "facts": [
       "Setting: Ephesus, AD 62. The temple of Artemis dominates the city; the church meets in a house near the harbor.",
       "Damaris: fictional, 19, a scribe; daughter of a silversmith who made shrines.",
