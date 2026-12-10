@@ -19,6 +19,7 @@ import {
 import { renderCorpus } from './lib/corpusText'
 import { download, exportJson, harmonyMarkdown } from './lib/export'
 import { extractJson } from './lib/json'
+import { matchEventId } from './lib/matchEvents'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { useDialogFocus } from './lib/useDialogFocus'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
@@ -440,6 +441,7 @@ export default function App() {
       events: [],
     }
     let merged: HarmonyEvent[] = [...startingPass.events]
+    const matchUsed = new Set(merged.map((event) => event.id))
 
     try {
       let corpusBooks = books
@@ -478,9 +480,21 @@ export default function App() {
           throw new Error(`The model returned no events for "${period}".`)
         }
 
+        const pool = [...(harmony?.events ?? []), ...merged]
         const periodEvents = [...parsed.events]
           .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-          .map((event, i) => ({ ...event, period, order: i + 1 }))
+          .map((event, i) => {
+            const matched = matchEventId(event, period, pool, matchUsed)
+            const id = matched?.id ?? `live-${period.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${i + 1}`
+            matchUsed.add(id)
+            return {
+              ...event,
+              id,
+              crossRefs: event.crossRefs ?? matched?.crossRefs,
+              period,
+              order: i + 1,
+            }
+          })
 
         const report = verifyHarmony(periodEvents, books)
         if (!report.ok) {
