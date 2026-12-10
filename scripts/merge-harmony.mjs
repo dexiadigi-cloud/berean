@@ -39,7 +39,7 @@ function gospelTokens() {
 }
 
 const files = readdirSync(PARTS)
-  .filter((f) => f.endsWith('.json'))
+  .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
   .sort()
 
 const events = []
@@ -49,9 +49,12 @@ for (const file of files) {
 }
 
 events.sort((a, b) => rank(a.period) - rank(b.period) || a.order - b.order)
+
+const crossRefs = JSON.parse(readFileSync(join(PARTS, '_crossrefs.json'), 'utf8'))
 events.forEach((event, i) => {
   event.order = i + 1
   delete event._file
+  if (crossRefs[event.id]) event.crossRefs = crossRefs[event.id]
 })
 
 const pass = {

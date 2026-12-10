@@ -2445,3 +2445,79 @@ button.ghost.danger {
 .live-check.bad {
   color: #e2a19a;
 }
+
+/* --- canon cross-references --- */
+
+.cross-refs {
+  margin-top: 18px;
+}
+
+.cross-refs h4 {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.cross-ref-group {
+  margin-bottom: 10px;
+}
+
+.cross-ref-kind {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.cross-ref-kind.quotation {
+  color: #a8c9a0;
+  border-color: rgba(120, 160, 110, 0.5);
+}
+
+.cross-ref-kind.prophecy {
+  color: var(--gold);
+  border-color: rgba(201, 161, 92, 0.5);
+}
+
+.cross-ref-kind.commentary {
+  color: #b9c9d9;
+  border-color: rgba(120, 140, 160, 0.5);
+}
+
+.cross-ref-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cross-ref-group li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.cross-ref-group li:last-child {
+  border-bottom: 0;
+}
+
+.cross-ref-group li strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.cross-ref-group li span {
+  color: var(--muted);
+  font-size: 12px;
+}

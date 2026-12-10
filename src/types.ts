@@ -30,6 +30,13 @@ export interface HarmonyAccount {
   note?: string
 }
 
+export interface CrossRef {
+  book: string
+  reference: string
+  kind: 'prophecy' | 'quotation' | 'commentary' | 'echo'
+  note?: string
+}
+
 export interface HarmonyEvent {
   id: string
   order: number
@@ -37,6 +44,7 @@ export interface HarmonyEvent {
   title: string
   summary: string
   accounts: HarmonyAccount[]
+  crossRefs?: CrossRef[]
   difficulty?: boolean
   harmonization?: string
 }

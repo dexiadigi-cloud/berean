@@ -1,0 +1,98 @@
+{
+  "annunciation-jesus": [
+    { "book": "Isaiah", "reference": "7:14", "kind": "prophecy", "note": "The sign of Immanuel." },
+    { "book": "II Samuel", "reference": "7:12-16", "kind": "quotation", "note": "Gabriel's promise of David's throne echoes the covenant." },
+    { "book": "Galatians", "reference": "4:4", "kind": "commentary", "note": "Born of woman, born under the law." }
+  ],
+  "birth-jesus": [
+    { "book": "Micah", "reference": "5:2", "kind": "prophecy", "note": "Bethlehem, the city of David." },
+    { "book": "Isaiah", "reference": "7:14", "kind": "prophecy", "note": "The virgin shall conceive." },
+    { "book": "Philippians", "reference": "2:6-8", "kind": "commentary", "note": "He emptied himself, taking the form of a servant." }
+  ],
+  "baptism-jesus": [
+    { "book": "Psalms", "reference": "2:7", "kind": "quotation", "note": "The voice echoes the royal decree." },
+    { "book": "Isaiah", "reference": "42:1", "kind": "quotation", "note": "The Servant in whom God delights." },
+    { "book": "Romans", "reference": "6:3-4", "kind": "commentary", "note": "Baptism into his death and resurrection." }
+  ],
+  "temptation": [
+    { "book": "Deuteronomy", "reference": "8:3", "kind": "quotation", "note": "Man does not live by bread alone." },
+    { "book": "Psalms", "reference": "91:11-12", "kind": "quotation", "note": "The devil quotes it, and misapplies it." },
+    { "book": "Deuteronomy", "reference": "6:16", "kind": "quotation", "note": "Do not test the Lord." },
+    { "book": "Hebrews", "reference": "4:15", "kind": "commentary", "note": "Tempted in every way, yet without sin." }
+  ],
+  "sermon-mount": [
+    { "book": "Isaiah", "reference": "61:1-2", "kind": "prophecy", "note": "Good news to the poor - Luke quotes it at Nazareth." },
+    { "book": "Romans", "reference": "8:3-4", "kind": "commentary", "note": "The righteous requirement fulfilled in us." },
+    { "book": "James", "reference": "2:8", "kind": "commentary", "note": "The royal law: love your neighbor." }
+  ],
+  "stilling-storm": [
+    { "book": "Psalms", "reference": "107:29", "kind": "quotation", "note": "He makes the storm calm." },
+    { "book": "Psalms", "reference": "89:9", "kind": "quotation", "note": "You rule the raging of the sea." }
+  ],
+  "feeding-five-thousand": [
+    { "book": "Exodus", "reference": "16:4-5", "kind": "echo", "note": "Manna in the wilderness." },
+    { "book": "II Kings", "reference": "4:42-44", "kind": "echo", "note": "Elisha feeds a hundred with loaves and has leftovers." },
+    { "book": "John", "reference": "6:35", "kind": "commentary", "note": "Jesus is the bread of life." }
+  ],
+  "transfiguration": [
+    { "book": "Exodus", "reference": "34:29-30", "kind": "echo", "note": "Moses' shining face." },
+    { "book": "Deuteronomy", "reference": "18:15", "kind": "quotation", "note": "'Listen to him' echoes the prophet like Moses." },
+    { "book": "II Peter", "reference": "1:16-18", "kind": "commentary", "note": "An eyewitness of his majesty." }
+  ],
+  "triumphal-entry": [
+    { "book": "Zechariah", "reference": "9:9", "kind": "quotation", "note": "Matthew and John both cite it." },
+    { "book": "Isaiah", "reference": "62:11", "kind": "quotation", "note": "Matthew splices it with Zechariah 9:9." },
+    { "book": "Psalms", "reference": "118:25-26", "kind": "quotation", "note": "Hosanna - 'save us, we pray.'" }
+  ],
+  "temple-cleansing": [
+    { "book": "Isaiah", "reference": "56:7", "kind": "quotation", "note": "My house shall be called a house of prayer." },
+    { "book": "Jeremiah", "reference": "7:11", "kind": "quotation", "note": "A den of robbers." },
+    { "book": "Malachi", "reference": "3:1-3", "kind": "prophecy", "note": "The Lord will come to his temple." }
+  ],
+  "last-supper": [
+    { "book": "Exodus", "reference": "24:8", "kind": "quotation", "note": "The blood of the covenant." },
+    { "book": "Jeremiah", "reference": "31:31-34", "kind": "prophecy", "note": "The new covenant." },
+    { "book": "I Corinthians", "reference": "11:23-26", "kind": "commentary", "note": "Paul passes on the words of institution." }
+  ],
+  "gethsemane": [
+    { "book": "Psalms", "reference": "42:5-6", "kind": "quotation", "note": "Why are you cast down, O my soul?" },
+    { "book": "Hebrews", "reference": "5:7", "kind": "commentary", "note": "Prayers with loud cries to the one who could save him." }
+  ],
+  "crucifixion": [
+    { "book": "Psalms", "reference": "22:1", "kind": "quotation", "note": "My God, my God, why have you forsaken me?" },
+    { "book": "Psalms", "reference": "22:18", "kind": "quotation", "note": "They divided my garments." },
+    { "book": "Isaiah", "reference": "53:5-12", "kind": "prophecy", "note": "The suffering servant." },
+    { "book": "I Peter", "reference": "2:24", "kind": "commentary", "note": "He bore our sins in his body." }
+  ],
+  "empty-tomb": [
+    { "book": "Psalms", "reference": "16:10", "kind": "prophecy", "note": "You will not abandon my soul to Sheol - applied by Peter in Acts 2." },
+    { "book": "I Corinthians", "reference": "15:3-8", "kind": "commentary", "note": "He appeared to many after the tomb." }
+  ],
+  "great-commission": [
+    { "book": "Daniel", "reference": "7:14", "kind": "prophecy", "note": "All peoples and nations serve him." },
+    { "book": "Acts", "reference": "1:6-8", "kind": "commentary", "note": "Witnesses to the ends of the earth." }
+  ],
+  "peters-confession": [
+    { "book": "II Samuel", "reference": "7:14", "kind": "quotation", "note": "'Son of the living God' echoes the Davidic promise." },
+    { "book": "I Corinthians", "reference": "3:11", "kind": "commentary", "note": "The foundation is Christ." }
+  ],
+  "raising-lazarus": [
+    { "book": "Ezekiel", "reference": "37:1-14", "kind": "echo", "note": "Dry bones made alive." },
+    { "book": "Daniel", "reference": "12:2", "kind": "prophecy", "note": "Those who sleep in the dust shall awake." },
+    { "book": "Hebrews", "reference": "2:14-15", "kind": "commentary", "note": "He destroys the one who has the power of death." }
+  ],
+  "prodigal-son": [
+    { "book": "Isaiah", "reference": "55:7", "kind": "echo", "note": "Return to the Lord, who pardons abundantly." },
+    { "book": "Exodus", "reference": "34:6", "kind": "echo", "note": "The father's character is the Lord's." },
+    { "book": "I John", "reference": "1:9", "kind": "commentary", "note": "Confession and forgiveness." }
+  ],
+  "rich-young-ruler": [
+    { "book": "Exodus", "reference": "20:12-16", "kind": "quotation", "note": "He cites the commandments." },
+    { "book": "I Timothy", "reference": "6:17-19", "kind": "commentary", "note": "The rich are to trust God, not riches." }
+  ],
+  "samaritan-woman": [
+    { "book": "Jeremiah", "reference": "2:13", "kind": "prophecy", "note": "Forsaken the fountain of living waters." },
+    { "book": "Isaiah", "reference": "55:1", "kind": "quotation", "note": "Come to the waters." },
+    { "book": "Revelation of John", "reference": "7:17", "kind": "commentary", "note": "The Lamb leads them to springs of living water." }
+  ]
+}

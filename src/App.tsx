@@ -33,9 +33,10 @@ Rules:
 - Group events into periods such as "Birth and infancy", "Baptism and temptation", "Galilean ministry", "Passion week", "Resurrection".
 - Where the accounts appear to differ, set difficulty true and give a proposed harmonization using historical-grammatical interpretation. Be fair: say when a question is disputed.
 - Order events chronologically.
+- When the whole canon is provided, add crossRefs: Old Testament prophecy, exact Gospel quotations of the Old Testament, New Testament commentary, and clear echoes. Only cite passages you are confident exist; never invent one.
 
 Return ONLY JSON of this shape:
-{"events":[{"id":string,"order":number,"period":string,"title":string,"summary":string,"accounts":[{"book":string,"reference":string,"note"?:string}],"difficulty"?:boolean,"harmonization"?:string}]}`
+{"events":[{"id":string,"order":number,"period":string,"title":string,"summary":string,"accounts":[{"book":string,"reference":string,"note"?:string}],"crossRefs"?:[{"book":string,"reference":string,"kind":"prophecy"|"quotation"|"commentary"|"echo","note"?:string}],"difficulty"?:boolean,"harmonization"?:string}]}`
 
 const HARMONY_SCHEMA: Record<string, unknown> = {
   type: 'object',
@@ -60,6 +61,19 @@ const HARMONY_SCHEMA: Record<string, unknown> = {
                 note: { type: 'string' },
               },
               required: ['book', 'reference'],
+            },
+          },
+          crossRefs: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                book: { type: 'string' },
+                reference: { type: 'string' },
+                kind: { type: 'string', enum: ['prophecy', 'quotation', 'commentary', 'echo'] },
+                note: { type: 'string' },
+              },
+              required: ['book', 'reference', 'kind'],
             },
           },
           difficulty: { type: 'boolean' },
@@ -181,6 +195,7 @@ export default function App() {
   const gospelCount = GOSPELS.filter((g) => loaded.has(g)).length
   const active = LENSES.find((l) => l.id === lens) ?? LENSES[0]
   const selectedArt = selectedEvent ? art[selectedEvent.id] : undefined
+  const selectedCrossRefs = selectedEvent?.crossRefs ?? []
   const selectedFinding =
     selectedEvent && audit ? audit.findings.find((f) => f.eventId === selectedEvent.id) : undefined
 
@@ -666,6 +681,30 @@ export default function App() {
                   )
                 })}
               </ul>
+              {selectedCrossRefs.length > 0 && (
+                <div className="cross-refs">
+                  <h4>The wider canon</h4>
+                  {(['quotation', 'prophecy', 'commentary', 'echo'] as const).map((kind) => {
+                    const refs = selectedCrossRefs.filter((ref) => ref.kind === kind)
+                    if (refs.length === 0) return null
+                    return (
+                      <div key={kind} className="cross-ref-group">
+                        <span className={`cross-ref-kind ${kind}`}>{kind}</span>
+                        <ul>
+                          {refs.map((ref) => (
+                            <li key={`${ref.book}-${ref.reference}`}>
+                              <strong>
+                                {ref.book} {ref.reference}
+                              </strong>
+                              {ref.note && <span>{ref.note}</span>}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
               {selectedEvent.harmonization && (
                 <div className="harmonization">
                   <h4>Harmonization</h4>
