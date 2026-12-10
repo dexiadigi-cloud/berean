@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { normalizeQuote, verifyChronicle } from '../lib/chronicleCheck'
 import { renderCorpus } from '../lib/corpusText'
+import { chronicleMarkdown, download } from '../lib/export'
 import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
 import { useDialogFocus } from '../lib/useDialogFocus'
@@ -402,6 +403,19 @@ export default function Chronicle({
             {pass.generatedBy} · one long-context pass
             {pass.corpusTokens ? ` · ~${Math.round(pass.corpusTokens / 1000)}k tokens in context` : ''}
           </p>
+          <div className="export-row">
+            <button className="ghost small" onClick={() => download('berean-chronicle.md', chronicleMarkdown(pass))}>
+              Export .md
+            </button>
+            <button
+              className="ghost small"
+              onClick={() =>
+                download('berean-chronicle.json', JSON.stringify(pass, null, 2), 'application/json')
+              }
+            >
+              JSON
+            </button>
+          </div>
 
           <section>
             <div className="chronicle-heading-row">

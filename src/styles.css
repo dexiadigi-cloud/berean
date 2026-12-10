@@ -2710,6 +2710,12 @@ button:disabled {
   padding-top: 14px;
 }
 
+.export-row {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
 .beat-number {
   width: 22px;
   height: 22px;

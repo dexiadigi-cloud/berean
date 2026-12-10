@@ -10,6 +10,7 @@ import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import type { Anachronism } from './lib/canonTimeline'
 import { renderCorpus } from './lib/corpusText'
+import { download, harmonyMarkdown } from './lib/export'
 import { extractJson } from './lib/json'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { useDialogFocus } from './lib/useDialogFocus'
@@ -853,6 +854,23 @@ export default function App() {
                         Gallery
                       </button>
                     </div>
+                    <button
+                      className="ghost small"
+                      onClick={() => harmony && download('berean-harmony.md', harmonyMarkdown(harmony))}
+                      title="Export the harmony as Markdown"
+                    >
+                      Export .md
+                    </button>
+                    <button
+                      className="ghost small"
+                      onClick={() =>
+                        harmony &&
+                        download('berean-harmony.json', JSON.stringify(harmony, null, 2), 'application/json')
+                      }
+                      title="Export the harmony as JSON"
+                    >
+                      JSON
+                    </button>
                   </div>
 
                   {periods.length > 1 && (

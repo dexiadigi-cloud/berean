@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { checkAnachronisms, type Anachronism } from '../lib/canonTimeline'
 import { renderCorpus } from '../lib/corpusText'
+import { download, forgeMarkdown } from '../lib/export'
 import { verifyForgeDraft } from '../lib/forgeCheck'
 import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
@@ -368,6 +369,21 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
                   Contradiction resolved ({prevDraft.summary.contradiction} → {draft.summary.contradiction})
                 </span>
               )}
+              <button className="ghost small" onClick={() => download('berean-forge.md', forgeMarkdown(pass, draft))}>
+                Export .md
+              </button>
+              <button
+                className="ghost small"
+                onClick={() =>
+                  download(
+                    'berean-forge.json',
+                    JSON.stringify({ worldBible: pass.worldBible, outline: pass.outline, draft }, null, 2),
+                    'application/json',
+                  )
+                }
+              >
+                JSON
+              </button>
             </div>
 
             <div className="forge-summary" role="group" aria-label="Filter canon checks by verdict">
