@@ -736,7 +736,9 @@ export default function App() {
       </main>
 
       <footer className="colophon">
-        <span>Berean · built for the Subquadratic Contextmaxxing Competition</span>
+        <span>
+          Berean · Jeremiah Lee (Dexia Digi) · built for the Subquadratic Contextmaxxing Competition
+        </span>
         <span>Scripture: public-domain translations (BSB, KJV)</span>
       </footer>
 

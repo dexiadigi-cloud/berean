@@ -163,6 +163,7 @@ export default function About({ onClose }: Props) {
         <section>
           <h2>Built with</h2>
           <ul>
+            <li>Made by Jeremiah Lee (Dexia Digi).</li>
             <li>SubQ Savant in OpenCode - long-context passes and application code.</li>
             <li>React, Vite and TypeScript.</li>
             <li>GitHub Pages for the static demo.</li>
