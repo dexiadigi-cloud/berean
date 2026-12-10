@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import About from './components/About'
 import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
+import ExportBar from './components/ExportBar'
 import Forge from './components/Forge'
 import Inspector, { type InspectorTarget } from './components/Inspector'
 import RunPanel from './components/RunPanel'
@@ -854,23 +855,6 @@ export default function App() {
                         Gallery
                       </button>
                     </div>
-                    <button
-                      className="ghost small"
-                      onClick={() => harmony && download('berean-harmony.md', harmonyMarkdown(harmony))}
-                      title="Export the harmony as Markdown"
-                    >
-                      Export .md
-                    </button>
-                    <button
-                      className="ghost small"
-                      onClick={() =>
-                        harmony &&
-                        download('berean-harmony.json', JSON.stringify(harmony, null, 2), 'application/json')
-                      }
-                      title="Export the harmony as JSON"
-                    >
-                      JSON
-                    </button>
                   </div>
 
                   {periods.length > 1 && (
@@ -1052,6 +1036,14 @@ export default function App() {
                 </div>
               ) : (
                 <p className="muted-note">The precomputed harmony pass will appear here.</p>
+              )}
+              {harmony && (
+                <ExportBar
+                  onMarkdown={() => download('berean-harmony.md', harmonyMarkdown(harmony))}
+                  onJson={() =>
+                    download('berean-harmony.json', JSON.stringify(harmony, null, 2), 'application/json')
+                  }
+                />
               )}
             </div>
           )}

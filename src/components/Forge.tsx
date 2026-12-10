@@ -5,6 +5,7 @@ import { download, forgeMarkdown } from '../lib/export'
 import { verifyForgeDraft } from '../lib/forgeCheck'
 import { extractJson } from '../lib/json'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
+import ExportBar from './ExportBar'
 import type { Book, CanonTimeline, ForgeCheck, ForgeDraft, ForgePass, ForgeVerdict } from '../types'
 
 const BASE = import.meta.env.BASE_URL
@@ -369,21 +370,6 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
                   Contradiction resolved ({prevDraft.summary.contradiction} → {draft.summary.contradiction})
                 </span>
               )}
-              <button className="ghost small" onClick={() => download('berean-forge.md', forgeMarkdown(pass, draft))}>
-                Export .md
-              </button>
-              <button
-                className="ghost small"
-                onClick={() =>
-                  download(
-                    'berean-forge.json',
-                    JSON.stringify({ worldBible: pass.worldBible, outline: pass.outline, draft }, null, 2),
-                    'application/json',
-                  )
-                }
-              >
-                JSON
-              </button>
             </div>
 
             <div className="forge-summary" role="group" aria-label="Filter canon checks by verdict">
@@ -476,6 +462,19 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
             ))}
           </ol>
         </section>
+      )}
+
+      {draft && (
+        <ExportBar
+          onMarkdown={() => download('berean-forge.md', forgeMarkdown(pass, draft))}
+          onJson={() =>
+            download(
+              'berean-forge.json',
+              JSON.stringify({ worldBible: pass.worldBible, outline: pass.outline, draft }, null, 2),
+              'application/json',
+            )
+          }
+        />
       )}
 
       <p className="pass-meta">

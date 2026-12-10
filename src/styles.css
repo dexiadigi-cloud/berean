@@ -2716,6 +2716,29 @@ button:disabled {
   margin: 8px 0 0;
 }
 
+.export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.export-label {
+  margin-right: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.export-sep {
+  color: var(--line-strong);
+  font-size: 11px;
+}
+
 .beat-number {
   width: 22px;
   height: 22px;
