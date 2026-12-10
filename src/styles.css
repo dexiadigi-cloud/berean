@@ -2681,3 +2681,121 @@ button.ghost.danger {
   padding-left: 18px;
   line-height: 1.5;
 }
+
+/* --- art gallery & lightbox --- */
+
+.art-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.art-open:hover:not(:disabled) {
+  box-shadow: none;
+  filter: none;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gallery-card {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(201, 161, 92, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.gallery-card:hover:not(:disabled) {
+  border-color: rgba(201, 161, 92, 0.5);
+  box-shadow: none;
+  filter: none;
+}
+
+.gallery-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 161, 92, 0.15);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: sepia(0.1);
+}
+
+.gallery-title {
+  display: block;
+  padding: 8px 10px 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink-strong);
+}
+
+.gallery-meta {
+  display: block;
+  padding: 2px 10px 9px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 7, 5, 0.86);
+  backdrop-filter: blur(3px);
+}
+
+.lightbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(900px, 94vw);
+  max-height: 92vh;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #0b0907;
+}
+
+.lightbox-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lightbox-caption strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.lightbox-caption button {
+  margin-left: auto;
+}

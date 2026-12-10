@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import About from './components/About'
 import Chronicle from './components/Chronicle'
 import ConnectDialog from './components/ConnectDialog'
@@ -11,8 +11,9 @@ import { corpusStats, listTranslations, loadBooks } from './lib/bible'
 import { renderCorpus } from './lib/corpusText'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { extractPassage } from './lib/reference'
+import { useDialogFocus } from './lib/useDialogFocus'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
-import type { ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
+import type { ArtCredit, ArtIndex, Book, HarmonyEvent, HarmonyPass, TranslationIndex } from './types'
 
 type LensId = 'harmony' | 'chronicle' | 'forge'
 
@@ -116,8 +117,11 @@ export default function App() {
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
   const [periodFilter, setPeriodFilter] = useState('all')
   const [query, setQuery] = useState('')
-  const [harmonyView, setHarmonyView] = useState<'list' | 'synopsis'>('list')
+  const [harmonyView, setHarmonyView] = useState<'list' | 'synopsis' | 'gallery'>('list')
   const [onlyDifficult, setOnlyDifficult] = useState(false)
+  const [lightbox, setLightbox] = useState<ArtCredit | null>(null)
+  const lightboxRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(lightbox !== null, lightboxRef)
   const [art, setArt] = useState<ArtIndex>({})
   const [verification, setVerification] = useState<VerificationReport | null>(null)
   const [phase, setPhase] = useState<'idle' | 'reading' | 'auditing'>('idle')
@@ -184,6 +188,7 @@ export default function App() {
       if (event.key !== 'Escape') return
       setConnectOpen(false)
       setAboutOpen(false)
+      setLightbox(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -509,6 +514,12 @@ export default function App() {
                       >
                         Synopsis
                       </button>
+                      <button
+                        className={harmonyView === 'gallery' ? 'active' : ''}
+                        onClick={() => setHarmonyView('gallery')}
+                      >
+                        Gallery
+                      </button>
                     </div>
                   </div>
 
@@ -575,6 +586,28 @@ export default function App() {
                           ))}
                         </section>
                       ))}
+                    </div>
+                  )}
+
+                  {harmonyView === 'gallery' && (
+                    <div className="gallery">
+                      {visiblePeriods
+                        .flatMap(([, events]) => events)
+                        .map((event) => {
+                          const credit = art[event.id]
+                          if (!credit) return null
+                          return (
+                            <button
+                              key={event.id}
+                              className={`gallery-card${selectedEvent?.id === event.id ? ' selected' : ''}`}
+                              onClick={() => setSelectedEvent(event)}
+                            >
+                              <img src={artUrl(credit)} alt={credit.title} loading="lazy" />
+                              <span className="gallery-title">{event.title}</span>
+                              <span className="gallery-meta">{event.period}</span>
+                            </button>
+                          )
+                        })}
                     </div>
                   )}
 
@@ -646,7 +679,13 @@ export default function App() {
               <h3>{selectedEvent.title}</h3>
               {selectedArt && (
                 <figure className="art-figure">
-                  <img src={artUrl(selectedArt)} alt={selectedArt.title} />
+                  <button
+                    className="art-open"
+                    onClick={() => setLightbox(selectedArt)}
+                    aria-label={`Enlarge ${selectedArt.title}`}
+                  >
+                    <img src={artUrl(selectedArt)} alt={selectedArt.title} />
+                  </button>
                   <figcaption>
                     <strong>{selectedArt.title}</strong>
                     {selectedArt.artist} · {selectedArt.year} · Public domain
@@ -743,6 +782,30 @@ export default function App() {
       </footer>
 
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
+
+      {lightbox && (
+        <div className="lightbox-backdrop" onClick={() => setLightbox(null)}>
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.title}
+            ref={lightboxRef}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img src={artUrl(lightbox)} alt={lightbox.title} />
+            <div className="lightbox-caption">
+              <strong>{lightbox.title}</strong>
+              <span>
+                {lightbox.artist} · {lightbox.year} · Public domain
+              </span>
+              <button className="ghost small" onClick={() => setLightbox(null)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <ConnectDialog
         open={connectOpen}
