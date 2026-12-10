@@ -7,6 +7,7 @@ interface Props {
   providerLabel: string | null
   running: boolean
   phase: 'idle' | 'reading' | 'auditing'
+  streamText?: string
   verification: VerificationReport | null
   auditEnabled: boolean
   audit: AuditReport | null
@@ -23,6 +24,7 @@ export default function RunPanel({
   providerLabel,
   running,
   phase,
+  streamText,
   verification,
   auditEnabled,
   audit,
@@ -124,6 +126,12 @@ export default function RunPanel({
               </button>
             </li>
           </ol>
+
+          {running && streamText && (
+            <pre className="stream-preview" aria-hidden>
+              …{streamText.slice(-280)}
+            </pre>
+          )}
 
           <label className="audit-toggle">
             <input

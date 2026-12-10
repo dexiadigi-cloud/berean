@@ -1,6 +1,8 @@
 // Provider layer. SubQ Savant is the primary/default target; every other
 // provider is reached through the same OpenAI-compatible Chat Completions shape.
 
+import { readSse } from './sse'
+
 export interface ProviderPreset {
   id: string
   label: string
@@ -109,8 +111,9 @@ export async function chatComplete(opts: {
   messages: ChatMessage[]
   jsonSchema?: Record<string, unknown>
   signal?: AbortSignal
+  onToken?: (delta: string) => void
 }): Promise<string> {
-  const { config, messages, jsonSchema, signal } = opts
+  const { config, messages, jsonSchema, signal, onToken } = opts
   // A proxy (see scripts/proxy.mjs) forwards to the provider from a server,
   // which avoids browser CORS restrictions.
   const base = (config.proxyUrl?.trim() || config.baseUrl).replace(/\/+$/, '')
@@ -120,6 +123,7 @@ export async function chatComplete(opts: {
     if (config.apiKey) headers.Authorization = `Bearer ${config.apiKey}`
 
     const body: Record<string, unknown> = { model: config.model, messages }
+    if (onToken) body.stream = true
     if (responseFormat) body.response_format = responseFormat
 
     const res = await fetch(`${base}/chat/completions`, {
@@ -133,6 +137,24 @@ export async function chatComplete(opts: {
       const text = await res.text().catch(() => '')
       throw new Error(`${res.status} ${res.statusText}${text ? ` - ${text.slice(0, 400)}` : ''}`)
     }
+
+    if (onToken && res.headers.get('content-type')?.includes('text/event-stream') && res.body) {
+      let full = ''
+      for await (const payload of readSse(res.body)) {
+        try {
+          const chunk = JSON.parse(payload) as { choices?: { delta?: { content?: string } }[] }
+          const delta = chunk.choices?.[0]?.delta?.content
+          if (delta) {
+            full += delta
+            onToken(delta)
+          }
+        } catch {
+          // keep-alive or non-JSON event
+        }
+      }
+      return { choices: [{ message: { content: full } }] }
+    }
+
     return (await res.json()) as ChatCompletionResponse
   }
 

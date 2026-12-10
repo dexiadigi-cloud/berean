@@ -36,11 +36,18 @@ const server = createServer(async (req, res) => {
       },
       body: req.method === 'GET' || req.method === 'HEAD' ? undefined : body,
     })
-    const text = await upstream.text()
     res.writeHead(upstream.status, {
       'Content-Type': upstream.headers.get('content-type') ?? 'application/json',
     })
-    res.end(text)
+    if (upstream.body) {
+      const reader = upstream.body.getReader()
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        res.write(Buffer.from(value))
+      }
+    }
+    res.end()
   } catch (err) {
     res.writeHead(502, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ error: `Upstream request failed: ${String(err)}` }))

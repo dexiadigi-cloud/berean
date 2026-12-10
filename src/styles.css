@@ -2936,6 +2936,22 @@ button:disabled {
   outline-offset: 1px;
 }
 
+.stream-preview {
+  max-height: 90px;
+  overflow: hidden;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(16, 14, 10, 0.5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .beat-number {
   width: 22px;
   height: 22px;

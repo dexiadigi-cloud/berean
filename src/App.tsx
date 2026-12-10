@@ -133,6 +133,7 @@ export default function App() {
   const [lens, setLens] = useState<LensId>('harmony')
   const [busy, setBusy] = useState(false)
   const [running, setRunning] = useState(false)
+  const [streamPreview, setStreamPreview] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [harmony, setHarmony] = useState<HarmonyPass | null>(null)
   const [selectedEvent, setSelectedEvent] = useState<HarmonyEvent | null>(null)
@@ -408,6 +409,7 @@ export default function App() {
     setAudit(null)
     setAuditError(null)
     setPhase('reading')
+    setStreamPreview('')
     try {
       const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
       const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
@@ -424,6 +426,7 @@ export default function App() {
         ],
         jsonSchema: HARMONY_SCHEMA,
         signal: controller.signal,
+        onToken: (delta) => setStreamPreview((prev) => (prev + delta).slice(-400)),
       })
 
       const parsed = JSON.parse(extractJson(content)) as { events?: HarmonyEvent[] }
@@ -775,6 +778,7 @@ export default function App() {
                 providerLabel={provider ? provider.model || provider.label : null}
                 running={running}
                 phase={phase}
+                streamText={streamPreview}
                 verification={verification}
                 auditEnabled={auditEnabled}
                 audit={audit}
