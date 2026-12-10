@@ -3,7 +3,10 @@
   "worldBible": {
     "title": "The Way in Ephesus, AD 62",
     "summary": "A house church gathers near the harbor while Paul's letter circulates. The story follows Damaris, a young scribe, and Cleopas, an elder, across one night of copying, teaching, and fear of the city's silver trade.",
-    "timeline": { "year": 62, "label": "Ephesus, AD 62" },
+    "timeline": {
+      "year": 62,
+      "label": "Ephesus, AD 62"
+    },
     "facts": [
       "Setting: Ephesus, AD 62. The temple of Artemis dominates the city; the church meets in a house near the harbor.",
       "Damaris: fictional, 19, a scribe; daughter of a silversmith who made shrines.",
@@ -65,7 +68,13 @@
           "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
           "verdict": "aligned",
           "note": "Direct quotation from the letter the scene is copying.",
-          "references": [{ "book": "Ephesians", "reference": "1:3" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "1:3"
+            }
+          ],
+          "voice": "character"
         },
         {
           "id": "check-damaris",
@@ -79,14 +88,25 @@
           "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
           "verdict": "aligned",
           "note": "Direct quotation.",
-          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            }
+          ],
+          "voice": "character"
         },
         {
           "id": "check-rufus-artemis",
           "text": "The goddess pays those who bring her silver.",
           "verdict": "invented",
           "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
-          "references": [{ "book": "Acts", "reference": "19:24-27" }]
+          "references": [
+            {
+              "book": "Acts",
+              "reference": "19:24-27"
+            }
+          ]
         },
         {
           "id": "check-worthy",
@@ -94,9 +114,18 @@
           "verdict": "aligned",
           "note": "Echoes the canon's account of undeserved election.",
           "references": [
-            { "book": "Deuteronomy", "reference": "7:7-8" },
-            { "book": "Titus", "reference": "3:5" },
-            { "book": "Ephesians", "reference": "2:8-9" }
+            {
+              "book": "Deuteronomy",
+              "reference": "7:7-8"
+            },
+            {
+              "book": "Titus",
+              "reference": "3:5"
+            },
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            }
           ]
         },
         {
@@ -105,9 +134,18 @@
           "verdict": "contradiction",
           "note": "A common proverb, not in the canon. Left uncorrected in the margin, it reads as an endorsement and cuts against grace.",
           "references": [
-            { "book": "John", "reference": "15:5" },
-            { "book": "Ephesians", "reference": "2:8-9" },
-            { "book": "Psalm", "reference": "127:1" }
+            {
+              "book": "John",
+              "reference": "15:5"
+            },
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            },
+            {
+              "book": "Psalm",
+              "reference": "127:1"
+            }
           ]
         },
         {
@@ -129,17 +167,32 @@
           "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
           "verdict": "aligned",
           "note": "Direct quotation.",
-          "references": [{ "book": "Ephesians", "reference": "3:21" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "3:21"
+            }
+          ]
         },
         {
           "id": "check-morning",
           "text": "On the roof, a bird began the morning.",
           "verdict": "allusion",
           "note": "An echo of the watchman motif, not a claim. Allowed.",
-          "references": [{ "book": "Psalm", "reference": "130:6" }]
+          "references": [
+            {
+              "book": "Psalm",
+              "reference": "130:6"
+            }
+          ]
         }
       ],
-      "summary": { "aligned": 4, "allusion": 1, "invented": 4, "contradiction": 1 }
+      "summary": {
+        "aligned": 4,
+        "allusion": 1,
+        "invented": 4,
+        "contradiction": 1
+      }
     },
     {
       "id": "draft-2",
@@ -158,7 +211,13 @@
           "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing.",
           "verdict": "aligned",
           "note": "Direct quotation from the letter the scene is copying.",
-          "references": [{ "book": "Ephesians", "reference": "1:3" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "1:3"
+            }
+          ],
+          "voice": "character"
         },
         {
           "id": "check-damaris",
@@ -172,14 +231,25 @@
           "text": "By grace you have been saved through faith. And this is not from yourselves; it is the gift of God, not by works, so that no one can boast.",
           "verdict": "aligned",
           "note": "Direct quotation.",
-          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            }
+          ],
+          "voice": "character"
         },
         {
           "id": "check-rufus-artemis",
           "text": "The goddess pays those who bring her silver.",
           "verdict": "invented",
           "note": "False claim in the mouth of an opponent, not the narrator's. The silver trade is historical.",
-          "references": [{ "book": "Acts", "reference": "19:24-27" }]
+          "references": [
+            {
+              "book": "Acts",
+              "reference": "19:24-27"
+            }
+          ]
         },
         {
           "id": "check-worthy",
@@ -187,9 +257,18 @@
           "verdict": "aligned",
           "note": "Echoes the canon's account of undeserved election.",
           "references": [
-            { "book": "Deuteronomy", "reference": "7:7-8" },
-            { "book": "Titus", "reference": "3:5" },
-            { "book": "Ephesians", "reference": "2:8-9" }
+            {
+              "book": "Deuteronomy",
+              "reference": "7:7-8"
+            },
+            {
+              "book": "Titus",
+              "reference": "3:5"
+            },
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            }
           ]
         },
         {
@@ -197,7 +276,13 @@
           "text": "not by works.",
           "verdict": "aligned",
           "note": "The proverb is crossed out and answered with the letter's own words.",
-          "references": [{ "book": "Ephesians", "reference": "2:8-9" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "2:8-9"
+            }
+          ],
+          "voice": "character"
         },
         {
           "id": "check-rufus",
@@ -218,17 +303,32 @@
           "text": "to him be glory in the church and in Christ Jesus throughout all generations.",
           "verdict": "aligned",
           "note": "Direct quotation.",
-          "references": [{ "book": "Ephesians", "reference": "3:21" }]
+          "references": [
+            {
+              "book": "Ephesians",
+              "reference": "3:21"
+            }
+          ]
         },
         {
           "id": "check-morning",
           "text": "On the roof, a bird began the morning.",
           "verdict": "allusion",
           "note": "An echo of the watchman motif, not a claim. Allowed.",
-          "references": [{ "book": "Psalm", "reference": "130:6" }]
+          "references": [
+            {
+              "book": "Psalm",
+              "reference": "130:6"
+            }
+          ]
         }
       ],
-      "summary": { "aligned": 5, "allusion": 1, "invented": 4, "contradiction": 0 }
+      "summary": {
+        "aligned": 5,
+        "allusion": 1,
+        "invented": 4,
+        "contradiction": 0
+      }
     }
   ],
   "generatedBy": "SubQ Savant · subq-savant-1.4",

@@ -2641,3 +2641,26 @@ button.ghost.danger {
   line-height: 1.45;
   color: var(--faint);
 }
+
+.timeline-conflicts {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.timeline-conflicts.bad {
+  color: #e2a19a;
+}
+
+.anachronism-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e2a19a;
+  border: 1px solid rgba(143, 58, 48, 0.6);
+  border-radius: 999px;
+  padding: 1px 7px;
+  vertical-align: 1px;
+}

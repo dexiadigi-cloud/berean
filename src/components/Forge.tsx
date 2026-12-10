@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { checkAnachronisms, type Anachronism } from '../lib/canonTimeline'
 import { renderCorpus } from '../lib/corpusText'
 import { verifyForgeDraft } from '../lib/forgeCheck'
 import { chatComplete, type ProviderConfig } from '../lib/providers'
@@ -67,6 +68,7 @@ interface Props {
 export default function Forge({ provider, books, onConnect }: Props) {
   const [pass, setPass] = useState<ForgePass | null>(null)
   const [timeline, setTimeline] = useState<CanonTimeline | null>(null)
+  const [year, setYear] = useState(62)
   const [error, setError] = useState<string | null>(null)
   const [draftId, setDraftId] = useState('draft-1')
   const [selectedCheck, setSelectedCheck] = useState<string | null>(null)
@@ -93,9 +95,19 @@ export default function Forge({ provider, books, onConnect }: Props) {
     }
   }, [])
 
+  useEffect(() => {
+    const sceneYear = pass?.worldBible.timeline?.year
+    if (sceneYear) setYear(sceneYear)
+  }, [pass])
+
   const draft = useMemo(
     () => pass?.drafts.find((d) => d.id === draftId) ?? pass?.drafts[0] ?? null,
     [pass, draftId],
+  )
+
+  const anachronisms = useMemo(
+    () => (timeline && draft ? checkAnachronisms(draft.checks, timeline, year) : []),
+    [timeline, draft, year],
   )
 
   if (error) return <p className="error">{error}</p>
@@ -213,7 +225,7 @@ export default function Forge({ provider, books, onConnect }: Props) {
       {liveError && <p className="error">{liveError}</p>}
 
       {timeline && (
-        <TimelinePanel timeline={timeline} defaultYear={pass.worldBible.timeline?.year ?? 30} />
+        <TimelinePanel timeline={timeline} year={year} onYear={setYear} anachronisms={anachronisms} />
       )}
 
       <section>
@@ -278,6 +290,13 @@ export default function Forge({ provider, books, onConnect }: Props) {
               className={`forge-check ${check.verdict}${selectedCheck === check.id ? ' selected' : ''}`}
             >
               <span className={`forge-verdict ${check.verdict}`}>{check.verdict}</span>
+              {anachronisms
+                .filter((item) => item.checkId === check.id && item.status === 'not-yet')
+                .map((item) => (
+                  <span key={`${item.book}-${item.reference}`} className="anachronism-badge">
+                    not yet written · {item.book}
+                  </span>
+                ))}
               <blockquote>{check.text}</blockquote>
               {check.note && <p>{check.note}</p>}
               {check.references.length > 0 && (
@@ -334,14 +353,25 @@ function annotate(
   return nodes
 }
 
-function TimelinePanel({ timeline, defaultYear }: { timeline: CanonTimeline; defaultYear: number }) {
-  const [year, setYear] = useState(defaultYear)
+function TimelinePanel({
+  timeline,
+  year,
+  onYear,
+  anachronisms,
+}: {
+  timeline: CanonTimeline
+  year: number
+  onYear: (year: number) => void
+  anachronisms: Anachronism[]
+}) {
   const books = Object.entries(timeline.books).sort(
     (a, b) => a[1].from - b[1].from || a[0].localeCompare(b[0]),
   )
   const available = books.filter(([, window]) => window.from <= year).length
   const future = books.length - available
   const yearLabel = `AD ${year}`
+  const notYet = anachronisms.filter((item) => item.status === 'not-yet')
+  const notYetBooks = notYet.map((item) => item.book).filter((book, i, all) => all.indexOf(book) === i)
 
   return (
     <section className="timeline-panel">
@@ -355,7 +385,7 @@ function TimelinePanel({ timeline, defaultYear }: { timeline: CanonTimeline; def
         min={30}
         max={100}
         value={year}
-        onChange={(e) => setYear(Number(e.target.value))}
+        onChange={(e) => onYear(Number(e.target.value))}
         aria-label="Scene year"
       />
       <p className="timeline-summary">
@@ -363,6 +393,12 @@ function TimelinePanel({ timeline, defaultYear }: { timeline: CanonTimeline; def
         {future > 0 ? ` - ${future} not yet written` : ''}. Characters may quote the Hebrew Scriptures;
         the narrator may echo anything.
       </p>
+      {anachronisms.length > 0 && (
+        <p className={`timeline-conflicts${notYet.length > 0 ? ' bad' : ''}`}>
+          Character citations: {anachronisms.length - notYet.length} available · {notYet.length} not yet
+          written{notYetBooks.length > 0 ? ` (${notYetBooks.join(', ')})` : ''}
+        </p>
+      )}
       <div className="timeline-events">
         {timeline.events.map((event) => (
           <span key={event.id} className={`timeline-event${year >= event.from ? ' past' : ''}`}>

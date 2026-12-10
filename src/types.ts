@@ -134,6 +134,7 @@ export interface ForgeCheck {
   verdict: ForgeVerdict
   note?: string
   references: { book: string; reference: string }[]
+  voice?: 'narrator' | 'character'
 }
 
 export interface ForgeBeat {
