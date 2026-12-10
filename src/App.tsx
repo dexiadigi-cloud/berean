@@ -8,6 +8,7 @@ import RunPanel from './components/RunPanel'
 import { artUrl, loadArtIndex } from './lib/art'
 import { auditHarmony, type AuditReport } from './lib/audit'
 import { corpusStats, listTranslations, loadBooks } from './lib/bible'
+import { renderCorpus } from './lib/corpusText'
 import { chatComplete, loadProvider, saveProvider, type ProviderConfig } from './lib/providers'
 import { extractPassage } from './lib/reference'
 import { verifyHarmony, type VerificationReport } from './lib/verify'
@@ -208,20 +209,7 @@ export default function App() {
     try {
       const gospelBooks = books.filter((b) => GOSPELS.includes(b.name.toLowerCase()))
       const otherBooks = books.filter((b) => !GOSPELS.includes(b.name.toLowerCase()))
-      const renderBooks = (list: Book[]) =>
-        list
-          .map(
-            (b) =>
-              `# ${b.name}\n` +
-              b.chapters
-                .map((c) => c.verses.map((v) => `${c.chapter}:${v.verse} ${v.text}`).join('\n'))
-                .join('\n'),
-          )
-          .join('\n\n')
-
-      const corpus = [renderBooks(gospelBooks), otherBooks.length > 0 ? renderBooks(otherBooks) : '']
-        .filter(Boolean)
-        .join('\n\n')
+      const corpus = [renderCorpus(gospelBooks), renderCorpus(otherBooks)].filter(Boolean).join('\n\n')
 
       const content = await chatComplete({
         config: provider,
@@ -627,7 +615,9 @@ export default function App() {
             </div>
           )}
 
-          {lens === 'chronicle' && <Chronicle />}
+          {lens === 'chronicle' && (
+            <Chronicle provider={provider} books={books} onConnect={() => setConnectOpen(true)} />
+          )}
 
           {lens === 'forge' && <Forge />}
         </section>

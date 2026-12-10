@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { verifyChronicle } from '../lib/chronicleCheck'
+import { renderCorpus } from '../lib/corpusText'
+import { chatComplete, type ProviderConfig } from '../lib/providers'
 import { useDialogFocus } from '../lib/useDialogFocus'
-import type { ChronicleCorpus, ChroniclePass, ChroniclePrayer, ChronicleTheme } from '../types'
+import type { Book, ChronicleCorpus, ChroniclePass, ChroniclePrayer, ChronicleTheme } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -15,13 +18,94 @@ function dayValue(iso: string): number {
   return Date.UTC(year, month - 1, day)
 }
 
-export default function Chronicle() {
+const CHRONICLE_PROMPT = `You are Berean's Chronicle pass, reading a personal journal as one archive.
+
+You will receive the diary entries with their dates and, when present, the whole canon of Scripture for grounding.
+
+Produce:
+1. Theme arcs - 4 to 6 themes that recur across the years. For each: a short title, a one-paragraph summary, the from/to dates, and 2-5 cited entries with EXACT verbatim quotes from the entry text.
+2. A prayer ledger - 4 to 6 requests. For each: the request, a status (longing, pleading, partly-answered, resolved, unresolved), a one-sentence summary, and the entries where it appears with EXACT verbatim quotes.
+
+Rules:
+- Never invent a date or a quote; every quote must be copied verbatim from the entries.
+- Keep the diary's own voice; do not modernize it.
+- Dates use YYYY-MM-DD.
+- Return ONLY JSON: {"themes":[{"id","title","summary","from","to","points":[{"date","quote"}]}],"prayers":[{"id","request","status","summary","entries":[{"date","quote"}]}]}`
+
+const CHRONICLE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    themes: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          title: { type: 'string' },
+          summary: { type: 'string' },
+          from: { type: 'string' },
+          to: { type: 'string' },
+          points: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: { date: { type: 'string' }, quote: { type: 'string' } },
+              required: ['date', 'quote'],
+            },
+          },
+        },
+        required: ['id', 'title', 'summary', 'from', 'to', 'points'],
+      },
+    },
+    prayers: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          request: { type: 'string' },
+          status: { type: 'string' },
+          summary: { type: 'string' },
+          entries: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: { date: { type: 'string' }, quote: { type: 'string' } },
+              required: ['date', 'quote'],
+            },
+          },
+        },
+        required: ['id', 'request', 'status', 'summary', 'entries'],
+      },
+    },
+  },
+  required: ['themes', 'prayers'],
+}
+
+function extractJson(text: string): string {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  if (fenced) return fenced[1].trim()
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  return start >= 0 && end > start ? text.slice(start, end + 1) : text
+}
+
+interface Props {
+  provider: ProviderConfig | null
+  books: Book[]
+  onConnect: () => void
+}
+
+export default function Chronicle({ provider, books, onConnect }: Props) {
   const [corpus, setCorpus] = useState<ChronicleCorpus | null>(null)
   const [pass, setPass] = useState<ChroniclePass | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [readerIndex, setReaderIndex] = useState<number | null>(null)
   const readerRef = useRef<HTMLDivElement>(null)
   useDialogFocus(readerIndex !== null, readerRef)
+  const [running, setRunning] = useState(false)
+  const [liveError, setLiveError] = useState<string | null>(null)
+  const [liveCheck, setLiveCheck] = useState<{ checked: number; ok: boolean } | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -84,6 +168,64 @@ export default function Chronicle() {
     if (index >= 0) setReaderIndex(index)
   }
 
+  async function runLive() {
+    if (!provider || !corpus) return
+    setRunning(true)
+    setLiveError(null)
+    setLiveCheck(null)
+    try {
+      const canon = books.length > 0 ? renderCorpus(books) : ''
+      const entryText = corpus.entries.map((entry) => `## ${entry.date}\n${entry.text}`).join('\n\n')
+      const content = await chatComplete({
+        config: provider,
+        messages: [
+          { role: 'system', content: CHRONICLE_PROMPT },
+          {
+            role: 'user',
+            content: `${canon ? `# The canon\n\n${canon}\n\n` : ''}# The diary\n\n${entryText}`,
+          },
+        ],
+        jsonSchema: CHRONICLE_SCHEMA,
+      })
+
+      const parsed = JSON.parse(extractJson(content)) as {
+        themes?: ChronicleTheme[]
+        prayers?: ChroniclePrayer[]
+      }
+      if (!Array.isArray(parsed.themes) || !Array.isArray(parsed.prayers)) {
+        throw new Error('The model returned no themes or prayers.')
+      }
+
+      const candidate: ChroniclePass = {
+        source: corpus.source,
+        generatedBy: `live pass · ${provider.label} · ${provider.model}`,
+        generatedAt: new Date().toISOString().slice(0, 10),
+        entryCount: corpus.entries.length,
+        range: {
+          from: corpus.entries[0].date,
+          to: corpus.entries[corpus.entries.length - 1].date,
+        },
+        corpusTokens: Math.round((canon.length + entryText.length) / 4),
+        themes: parsed.themes,
+        prayers: parsed.prayers,
+      }
+
+      const check = verifyChronicle(candidate, corpus.entries)
+      setLiveCheck({ checked: check.checked, ok: check.ok })
+      if (!check.ok) {
+        setLiveError(
+          `${check.issues.length} issue${check.issues.length === 1 ? '' : 's'} in the model output, so the previous pass was kept. ${check.issues[0].message}`,
+        )
+        return
+      }
+      setPass(candidate)
+    } catch (err) {
+      setLiveError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setRunning(false)
+    }
+  }
+
   if (error) return <p className="error">{error}</p>
   if (!corpus) return <p className="muted-note">Loading the journal corpus…</p>
 
@@ -108,6 +250,32 @@ export default function Chronicle() {
           </span>
         </div>
       </header>
+
+      <div className="live-run">
+        <span className="live-run-info">
+          <span className={provider ? 'dot ready' : 'dot'} />
+          {provider ? `Live · ${provider.model || provider.label}` : 'Demo pass · precomputed'}
+          {books.length > 0 && <span className="live-run-canon">· {books.length} books in context</span>}
+        </span>
+        {provider ? (
+          <button className="ghost small" onClick={runLive} disabled={running}>
+            {running ? 'Reading the archive…' : 'Run chronicle pass'}
+          </button>
+        ) : (
+          <button className="ghost small" onClick={onConnect}>
+            Connect model
+          </button>
+        )}
+      </div>
+
+      {liveCheck && (
+        <p className={`live-check ${liveCheck.ok ? 'ok' : 'bad'}`}>
+          {liveCheck.ok
+            ? `Verified: every quoted line was found in the diary (${liveCheck.checked} checked).`
+            : `Verification failed (${liveCheck.checked} checked) - the previous pass was kept.`}
+        </p>
+      )}
+      {liveError && <p className="error">{liveError}</p>}
 
       <div className="year-strip" aria-label="Entries per year">
         {years.map(([year, count]) => (
