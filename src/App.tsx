@@ -150,6 +150,7 @@ export default function App() {
   const [provider, setProvider] = useState<ProviderConfig | null>(() => loadProvider())
   const [connectOpen, setConnectOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false)
 
   // Chronicle Inspector state
@@ -621,9 +622,25 @@ export default function App() {
 
       <main className="workspace">
         <aside className="panel library">
-          <h2>Library</h2>
+          <button
+            className="library-toggle"
+            onClick={() => setLibraryOpen((open) => !open)}
+            aria-expanded={libraryOpen}
+          >
+            <span className="library-title">Library</span>
+            <span className="library-summary">
+              {books.length > 0
+                ? `${translation?.name.split(' (')[0] ?? ''} · ${books.length} books · ~${compact(stats.tokens)} tokens`
+                : 'No text loaded'}
+            </span>
+            <span className="library-chevron" aria-hidden>
+              {libraryOpen ? '−' : '+'}
+            </span>
+          </button>
 
-          <label className="field">
+          {libraryOpen && (
+            <div className="library-body">
+              <label className="field">
             <span>Translation</span>
             <select
               value={translationId}
@@ -718,6 +735,8 @@ export default function App() {
                 ))}
               </ul>
             </>
+          )}
+            </div>
           )}
         </aside>
 
