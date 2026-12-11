@@ -33,8 +33,8 @@ repository-scale coding tool, so Best Coding Application is a stretch.
 ### Short description draft
 
 > Berean is a whole-corpus Scripture workbench. Instead of retrieving chunks,
-> it gives SubQ Savant an entire corpus in one request: all four Gospels for a
-> cited 100-event harmony, five years of a diary for cross-year theme arcs and
+> it gives SubQ Savant an entire corpus in one request: the whole canon for a
+> cited 189-event harmony, five years of a diary for cross-year theme arcs and
 > a prayer ledger, and a world bible plus the whole canon for canon-checked
 > fiction. Every citation is verified, audited by a second Savant pass, and a
 > failed pass never replaces the one on screen. Demo passes are precomputed,

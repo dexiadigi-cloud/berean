@@ -19,8 +19,8 @@ filling in the entry form.
 
 ## Short version
 
-> Pointed @subquadratic Savant at the entire four Gospels and got a 100-event
-> harmony: every claim cited, every apparent contradiction flagged, audited
+> Pointed @subquadratic Savant at the whole canon and got a harmony of 189
+> events: every claim cited, every apparent contradiction flagged, audited
 > twice. Then a five-year diary. Then canon-checked fiction.
 >
 > One request, whole corpus, no RAG.
@@ -40,8 +40,8 @@ filling in the entry form.
 > Berean - a whole-corpus Scripture workbench. 🧵
 
 **2/**
-> Harmony: all four Gospels (~101k tokens) read together into 100 cited
-> events. Synopsis columns, agreement dots, inline Scripture, Doré engravings,
+> Harmony: the whole canon (~990k tokens) read together into 189 cited
+> events. Synopsis columns, Gospel badges, inline Scripture, Doré engravings,
 > and harmonization notes that say "disputed" when it's disputed.
 >
 > @subquadratic #BuiltWithSavant

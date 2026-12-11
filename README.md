@@ -18,21 +18,21 @@ everything is in view at once.
 
 | Lens | Corpus in one request | What retrieval would miss |
 | --- | --- | --- |
-| Harmony | Four Gospels, ~101.5k tokens | An event attested 40 chapters apart; apparent differences that only resolve when all four accounts are read together |
-| Chronicle | Brainerd's diary, 138 entries over five years, ~36k tokens | Themes that recur across years without sharing keywords |
-| Forge | Whole canon + world bible, ~1.08M tokens | A proverb that sounds biblical but contradicts the letter 200 pages away |
+| Harmony | The whole canon, all four Gospels included, ~990k tokens | An event attested 40 chapters apart; apparent differences that only resolve when all four accounts are read together |
+| Chronicle | Whole canon + Brainerd's diary, 138 entries over five years, ~1.02M tokens | Themes that recur across years without sharing keywords |
+| Forge | Whole canon + world bible, ~990k tokens | A proverb that sounds biblical but contradicts the letter 200 pages away |
 
 ## The three lenses
 
 ### Harmony
 
-The four Gospels aligned into one chronological harmony - 190 events across
+The four Gospels aligned into one chronological harmony - 189 events across
 8 periods, from the annunciation to the ascension.
 
 - **List and synopsis views**, with a four-column Gospel grid
 - **Every event cited** to chapter and verse; selecting one shows the actual
   Scripture text of each account
-- **Agreement dots** showing which Gospels attest each event
+- **Gospel badges (Mt Mk Lk Jn)** showing which Gospels attest each event
 - **Harmonization notes** on the difficult passages (temple cleansing,
   Last Supper chronology, the angels at the tomb, resurrection appearances),
   marked as disputed where they are
