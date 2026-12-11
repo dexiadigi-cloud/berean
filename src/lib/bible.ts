@@ -41,11 +41,22 @@ export async function loadBook(translationId: string, slug: string): Promise<Boo
  * Loads an array of book slugs in bounded batches to avoid opening 66
  * simultaneous connections at once.
  */
-export async function loadBooks(translationId: string, slugs: string[]): Promise<Book[]> {
+export async function loadBooks(
+  translationId: string,
+  slugs: string[],
+  onProgress?: (loaded: number, total: number) => void,
+): Promise<Book[]> {
   const results: Book[] = []
   const batchSize = 12
+  let loaded = 0
   for (let i = 0; i < slugs.length; i += batchSize) {
-    const batch = await Promise.all(slugs.slice(i, i + batchSize).map((slug) => loadBook(translationId, slug)))
+    const batch = await Promise.all(
+      slugs.slice(i, i + batchSize).map(async (slug) => {
+        const book = await loadBook(translationId, slug)
+        onProgress?.(++loaded, slugs.length)
+        return book
+      }),
+    )
     results.push(...batch)
   }
   return results

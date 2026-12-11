@@ -778,6 +778,19 @@ function ThemeThreads({
   const span = max - min || 1
   const pct = (iso: string) => Math.max(0, Math.min(100, ((dayValue(iso) - min) / span) * 100))
 
+  // Nodes a day apart land on the same pixel; alternate them vertically so
+  // none is hidden behind another.
+  function placePoints(points: ChronicleTheme['points']) {
+    let lastLeft = Number.NEGATIVE_INFINITY
+    let level = 0
+    return points.map((point) => {
+      const left = pct(point.date)
+      level = left - lastLeft < 2 ? (level + 1) % 2 : 0
+      lastLeft = left
+      return { point, left, offset: level * 6 }
+    })
+  }
+
   const years: string[] = []
   const startY = Number(from.slice(0, 4))
   const endY = Number(to.slice(0, 4))
@@ -814,14 +827,14 @@ function ThemeThreads({
                   className="thread-span"
                   style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                 />
-                {theme.points.map((point) => {
+                {placePoints(theme.points).map(({ point, left, offset }) => {
                   const isActive = selectedDate === point.date
                   return (
                     <button
                       key={`${point.date}-${point.quote}`}
                       type="button"
                       className={`thread-node${isActive ? ' active' : ''}`}
-                      style={{ left: `${pct(point.date)}%` }}
+                      style={{ left: `${left}%`, marginTop: `${offset}px` }}
                       aria-label={`${theme.title} on ${formatDate(point.date)}: ${point.quote}`}
                       onMouseEnter={() =>
                         setHovered({ title: theme.title, date: point.date, quote: point.quote })

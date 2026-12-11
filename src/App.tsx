@@ -162,6 +162,7 @@ export default function App() {
   const [bookFilter, setBookFilter] = useState('')
   const [lens, setLens] = useState<LensId>('harmony')
   const [busy, setBusy] = useState(false)
+  const [loadProgress, setLoadProgress] = useState<{ scope: string; loaded: number; total: number } | null>(null)
   const [running, setRunning] = useState(false)
   const [streamPreview, setStreamPreview] = useState('')
   const [progress, setProgress] = useState<{ period: string; index: number; total: number } | null>(null)
@@ -283,8 +284,11 @@ export default function App() {
       const slugs = scope === 'gospels' ? GOSPELS : targetTranslation.books.map((b) => b.slug)
       setBusy(true)
       setError(null)
+      setLoadProgress({ scope, loaded: 0, total: slugs.length })
       try {
-        const nextBooks = await loadBooks(targetTranslation.id, slugs)
+        const nextBooks = await loadBooks(targetTranslation.id, slugs, (loaded, total) => {
+          if (loadSeqRef.current === seq) setLoadProgress({ scope, loaded, total })
+        })
         if (loadSeqRef.current !== seq) return null
         setBooks(nextBooks)
         setLoadedScope(scope)
@@ -294,7 +298,10 @@ export default function App() {
         setError(errorMessage(err))
         return null
       } finally {
-        if (loadSeqRef.current === seq) setBusy(false)
+        if (loadSeqRef.current === seq) {
+          setBusy(false)
+          setLoadProgress(null)
+        }
       }
     },
     [],
@@ -780,7 +787,9 @@ export default function App() {
               onClick={() => loadCorpusScope(translation, 'canon')}
               disabled={busy}
             >
-              Load the whole canon · {translation.books.length} books
+              {busy && loadProgress?.scope === 'canon'
+                ? `Loading… ${loadProgress.loaded}/${loadProgress.total}`
+                : `Load the whole canon · ${translation.books.length} books`}
             </button>
           )}
 
@@ -814,7 +823,9 @@ export default function App() {
               onClick={() => translation && loadCorpusScope(translation, 'gospels')}
               disabled={!translation || busy}
             >
-              {busy && loadedScope !== 'canon' ? 'Loading…' : 'Load the Gospels (4)'}
+              {busy && loadProgress?.scope === 'gospels'
+                ? `Loading… ${loadProgress.loaded}/${loadProgress.total}`
+                : 'Load the Gospels (4)'}
             </button>
             <button
               type="button"
@@ -822,7 +833,9 @@ export default function App() {
               onClick={() => translation && loadCorpusScope(translation, 'canon')}
               disabled={!translation || busy}
             >
-              {busy && loadedScope === 'canon' ? 'Loading…' : 'Load the whole canon (66)'}
+              {busy && loadProgress?.scope === 'canon'
+                ? `Loading… ${loadProgress.loaded}/${loadProgress.total}`
+                : 'Load the whole canon (66)'}
             </button>
           </div>
 
@@ -915,9 +928,7 @@ export default function App() {
               {harmony && (
                 <p className="harmony-meta">
                   {harmony.events.length} events · {periods.length} periods ·{' '}
-                  {harmony.events.filter((event) => art[event.id]).length} Doré engravings ·{' '}
-                  {harmony.events.reduce((sum, event) => sum + (event.crossRefs?.length ?? 0), 0)} canon
-                  cross-references
+                  {harmony.events.filter((event) => art[event.id]).length} Doré engravings
                 </p>
               )}
 
@@ -979,7 +990,7 @@ export default function App() {
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search events, summaries, references… (press /)"
+                        placeholder="Search events, references… ( / )"
                         aria-label="Search harmony events"
                       />
                       {query && (
