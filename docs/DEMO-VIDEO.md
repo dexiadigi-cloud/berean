@@ -1,7 +1,7 @@
 # Demo video script - Berean
 
 Target: **75 seconds**, screen recording at 1440x900 (dark UI), no talking head
-required. Record with the app already loaded and the Gospels pre-loaded so
+required. Record with the app already loaded and the whole canon pre-loaded so
 there is no waiting on screen.
 
 ---

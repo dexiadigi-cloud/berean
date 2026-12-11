@@ -7,8 +7,8 @@ filling in the entry form.
 ## Main post (recommended)
 
 > Most "long document" tools retrieve 10 chunks and hope. Berean gives
-> @subquadratic Savant the whole thing - all four Gospels, five years of a
-> diary, a world bible + the whole canon - in one request.
+> @subquadratic Savant the whole thing - all 66 books, ~1M tokens per request:
+> all four Gospels, five years of a diary, a world bible - in one request.
 >
 > Harmony, Chronicle, Forge. Every claim cited, every pass double-checked.
 > No RAG.
@@ -26,7 +26,8 @@ filling in the entry form.
 > One request, whole corpus, no RAG.
 >
 > #BuiltWithSavant #contest
-> dexiadigi-cloud.github.io/berean
+> demo: dexiadigi-cloud.github.io/berean
+> repo: github.com/dexiadigi-cloud/berean
 
 ## Thread version (if going longer)
 
