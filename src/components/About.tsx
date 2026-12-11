@@ -98,8 +98,8 @@ export default function About({ onClose }: Props) {
             <div className="lens-card">
               <h3>Chronicle</h3>
               <p>
-                Themes traced across years of journals, sermons and letters, with an answered-prayer
-                ledger.
+                Themes traced across five years of one diary, with an answered-prayer ledger and
+                Scripture echoes for every theme.
               </p>
             </div>
             <div className="lens-card">
@@ -140,8 +140,8 @@ export default function About({ onClose }: Props) {
             </li>
             <li>
               <strong>Prophecy across testaments.</strong> Harmony threads Old Testament prophecy,
-              typology and New Testament commentary through the events of Jesus' life - 102
-              cross-references across 44 events, each checked against the corpus.
+              typology and New Testament commentary through the events of Jesus' life - 194
+              cross-references across 111 events, each checked against the corpus.
             </li>
             <li>
               <strong>Allusion without keywords.</strong> Brainerd's "deep waters" is Psalm 69, not a
@@ -196,7 +196,8 @@ export default function About({ onClose }: Props) {
               <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noreferrer">
                 scrollmapper/bible_databases
               </a>
-              , and the raw corpus is downloaded on demand — never committed.
+              , the raw downloads are never committed - the converted corpus ships with the
+              demo.
             </li>
             <li>
               Artwork: public-domain engravings by Gustave Doré (19th century), from{' '}

@@ -59,6 +59,19 @@ const HARMONY_PERIODS = [
 ]
 const GOSPEL_ABBR = ['Mt', 'Mk', 'Lk', 'Jn']
 
+// Each period owns a span of the Gospel narrative; the prompt states it so a
+// pass cannot repeat a neighbour or skip material at the seam.
+const HARMONY_PERIOD_BOUNDS: Record<string, string> = {
+  'Birth and infancy': 'Matthew 1-2 and Luke 1-2 (through the boy in the temple)',
+  Preparation: "Matthew 3-4:11, Mark 1:1-13, Luke 3-4:13 and John 1:19-4:54 (John's ministry through the early Judean ministry)",
+  'Galilean ministry': 'Matthew 4:12-17:23, Mark 1:14-9:32, Luke 4:14-9:45 and John 5-6',
+  'Journey to Jerusalem': 'Luke 9:51-19:27 and John 7-11 (the travel narrative and the Judean feasts)',
+  'Passion week': 'Matthew 21-26:35, Mark 11-14:31, Luke 19:28-22:38 and John 12-17 (triumphal entry through the upper-room discourse)',
+  'Betrayal and trials': 'Matthew 26:36-27:31, Mark 14:32-15:20, Luke 22:39-23:25 and John 18',
+  'Crucifixion and burial': 'Matthew 27:32-66, Mark 15:21-47, Luke 23:26-56 and John 19',
+  Resurrection: 'Matthew 28, Mark 16, Luke 24 and John 20-21',
+}
+
 const HARMONY_PROMPT = `You are Berean, a whole-corpus Scripture workbench.
 Build a harmony of the four Gospels: every event in the life of Jesus, in order, aligned across all four accounts.
 
@@ -311,6 +324,22 @@ export default function App() {
   const selectedFinding =
     selectedEvent && audit ? audit.findings.find((f) => f.eventId === selectedEvent.id) : undefined
 
+  // What the harmony actually draws on: every book cited by an account or a
+  // cross-reference, so the whole-canon claim is visible in the numbers.
+  const harmonyCanonUse = useMemo(() => {
+    if (!harmony) return null
+    const citedBooks = new Set<string>()
+    let crossRefs = 0
+    for (const event of harmony.events) {
+      for (const account of event.accounts ?? []) citedBooks.add(account.book)
+      for (const ref of event.crossRefs ?? []) {
+        citedBooks.add(ref.book)
+        crossRefs += 1
+      }
+    }
+    return { books: citedBooks.size, crossRefs }
+  }, [harmony])
+
   const filteredBooks = useMemo(() => {
     const q = bookFilter.trim().toLowerCase()
     return q ? books.filter((b) => b.name.toLowerCase().includes(q)) : books
@@ -425,6 +454,7 @@ export default function App() {
     const controller = new AbortController()
     harmonyAbortRef.current = controller
 
+    const previousPass = harmony
     setRunning(true)
     setError(null)
     setAudit(null)
@@ -463,7 +493,11 @@ export default function App() {
           messages: [
             {
               role: 'system',
-              content: `${HARMONY_PROMPT}\n\nScope: return events for this period only: "${period}".`,
+              content: `${HARMONY_PROMPT}\n\nScope: return events for this period only: "${period}".${
+                HARMONY_PERIOD_BOUNDS[period]
+                  ? ` Stay inside this period's span: ${HARMONY_PERIOD_BOUNDS[period]}. Omit events that belong to another period.`
+                  : ''
+              }`,
             },
             {
               role: 'user',
@@ -535,8 +569,15 @@ export default function App() {
           const auditReport = await auditHarmony({ provider, events: merged, corpus })
           setAudit(auditReport)
           if (auditReport.mismatch > 0) {
+            // Mismatches block the pass: the audited result is kept in the
+            // checkpoint, but it never replaces what is on screen.
+            if (previousPass) {
+              setHarmony(previousPass)
+              setSelectedEvent(previousPass.events[0] ?? null)
+              setPeriodFilter('all')
+            }
             setAuditError(
-              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations. Review them before relying on this pass.`,
+              `The second-pass audit flagged ${auditReport.mismatch} event${auditReport.mismatch === 1 ? '' : 's'} as not matching their citations, so the pass was not applied. It is kept in the checkpoint for review.`,
             )
           }
         } catch (err) {
@@ -545,6 +586,13 @@ export default function App() {
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return
+      // A failed pass never replaces what is on screen; completed periods stay
+      // in the checkpoint so they can be resumed.
+      if (previousPass) {
+        setHarmony(previousPass)
+        setSelectedEvent(previousPass.events[0] ?? null)
+        setPeriodFilter('all')
+      }
       setError(errorMessage(err))
     } finally {
       setRunning(false)
@@ -919,6 +967,9 @@ export default function App() {
                   <p className="pass-meta">
                     {harmony.scope} · {harmony.translation} · {harmony.generatedBy}
                     {harmony.corpusTokens ? ` · up to ~${compact(harmony.corpusTokens)} tokens in context` : ''}
+                    {harmonyCanonUse
+                      ? ` · ${harmonyCanonUse.books} canon books cited · ${harmonyCanonUse.crossRefs} cross-references`
+                      : ''}
                   </p>
                   <div className="harmony-tools">
                     <div className="search-wrap">

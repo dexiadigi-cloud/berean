@@ -356,6 +356,20 @@ export default function Chronicle({
   const firstYear = corpus.entries[0]?.date.slice(0, 4) ?? '—'
   const lastYear = corpus.entries.at(-1)?.date.slice(0, 4) ?? '—'
 
+  // Breadth of the Scripture grounding, so the whole-canon pass is visible.
+  const echoStats = pass
+    ? pass.themes.reduce(
+        (acc, theme) => {
+          for (const echo of theme.echoes ?? []) {
+            acc.count += 1
+            acc.books.add(echo.book)
+          }
+          return acc
+        },
+        { count: 0, books: new Set<string>() },
+      )
+    : null
+
   return (
     <div className="chronicle">
       <header className="chronicle-source">
@@ -495,6 +509,9 @@ export default function Chronicle({
           <p className="pass-meta">
             {pass.generatedBy} · one long-context pass
             {pass.corpusTokens ? ` · ~${Math.round(pass.corpusTokens / 1000)}k tokens in context` : ''}
+            {echoStats && echoStats.count > 0
+              ? ` · ${echoStats.count} Scripture echoes across ${echoStats.books.size} canon books`
+              : ''}
           </p>
 
           <section>

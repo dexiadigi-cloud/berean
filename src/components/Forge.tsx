@@ -290,6 +290,7 @@ export default function Forge({ provider, books, selectedCheck, onConnect, onSel
         <p className="forge-sweep">
           Whole canon in context · 66 books
           {pass.corpusTokens ? ` · ~${Math.round(pass.corpusTokens / 1000)}k tokens` : ''}
+          {consultedBooks.length > 0 ? ` · ${consultedBooks.length} books consulted in this draft` : ''}
         </p>
         <ul className="world-facts">
           {pass.worldBible.facts.map((fact) => (
