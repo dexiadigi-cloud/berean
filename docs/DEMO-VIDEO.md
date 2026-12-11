@@ -26,7 +26,7 @@ inline verses.
 
 **On-screen text:** `Four Gospels · ~101.5k tokens · one request`
 
-**Voiceover:** "Berean's Harmony reads all four Gospels together - one hundred
+**Voiceover:** "Berean's Harmony reads all four Gospels together - nearly two hundred
 events, from the annunciation to the ascension. Every event is cited, and
 selecting one shows the actual text of each account next to Doré's
 engravings."

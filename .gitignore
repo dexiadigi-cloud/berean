@@ -6,3 +6,4 @@ public/data/bibles/
 .env
 .env.local
 .DS_Store
+tmp/

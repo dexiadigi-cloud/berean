@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "corpus": "node scripts/build-corpus.mjs",
     "chronicle": "node scripts/build-chronicle.mjs",
-    "harmony": "node scripts/merge-harmony.mjs && node scripts/check-harmony.mjs",
+    "harmony": "node scripts/merge-harmony.mjs && node scripts/check-harmony.mjs && node scripts/check-coverage.mjs",
+    "qa": "npm test && npm run harmony && node scripts/check-chronicle.mjs && node scripts/check-forge.mjs && npm run build",
     "test": "vitest run",
     "worker:dev": "npx wrangler dev",
     "worker:deploy": "npx wrangler deploy"

@@ -1,330 +1,401 @@
 {
   "source": "The Life of Rev. David Brainerd, Chiefly Extracted from His Diary",
-  "generatedBy": "SubQ Savant · subq-savant-1.4",
-  "generatedAt": "2026-12-09",
+  "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
+  "generatedAt": "2026-12-11T05:39:58.317Z",
   "entryCount": 138,
   "range": {
     "from": "1742-04-01",
     "to": "1747-07-25"
   },
-  "corpusTokens": 35531,
+  "corpusTokens": 1021724,
   "themes": [
     {
-      "id": "thirsting",
-      "title": "Thirsting for God",
-      "summary": "Across five years the diary returns to the same hunger - not for comfort but for conformity to God - and treats the hunger itself as grace.",
-      "from": "1742-04-28",
-      "to": "1746-08-01",
+      "id": "longing",
+      "title": "Thirsting after God",
+      "summary": "Across the diary Brainerd's soul is repeatedly drawn out in longing for God and holiness, from his student years into the wilderness mission.",
+      "from": "1742-04-14",
+      "to": "1745-06-05",
       "points": [
         {
-          "date": "1742-04-28",
-          "quote": "Thirsting desires after perfect holiness"
+          "date": "1742-04-14",
+          "quote": "My soul longed for communion with Christ, and for the mortification of indwelling corruption, especially spiritual pride."
+        },
+        {
+          "date": "1742-04-15",
+          "quote": "My desires apparently centered in God and I found a sensible attraction of soul after him sundry times to-day."
+        },
+        {
+          "date": "1742-06-15",
+          "quote": "Had the most ardent longings after God."
         },
         {
           "date": "1743-04-19",
-          "quote": "My soul seemed lifted above the deep waters, wherein it has long been almost drowned"
+          "quote": "felt some spiritual longings and breathings after God"
         },
         {
-          "date": "1744-03-10",
-          "quote": "I longed to be perpetually and entirely crucified to all things here below, by the cross of Christ."
-        },
-        {
-          "date": "1746-08-01",
-          "quote": "'Thy will be done,' was a petition sweet to my soul"
+          "date": "1745-06-05",
+          "quote": "Felt thirsting desires after God, in the morning."
         }
       ],
       "echoes": [
         {
           "book": "Psalms",
           "reference": "42:1-2",
-          "note": "As a deer pants for water."
+          "note": "The psalm's panting deer matches Brainerd's sensible attraction of soul after God."
         },
         {
           "book": "Psalms",
           "reference": "63:1",
-          "note": "My soul thirsts for you."
+          "note": "A dry-land thirst for God mirrors his longings in the wilderness."
         },
         {
-          "book": "John",
-          "reference": "7:37",
-          "note": "If anyone thirsts, let him come to me."
+          "book": "Isaiah",
+          "reference": "55:1",
+          "note": "God's invitation to the thirsty answers Brainerd's thirsting desires."
+        },
+        {
+          "book": "Matthew",
+          "reference": "5:6",
+          "note": "Hunger for righteousness is promised satisfaction, the very thing he longs for."
+        },
+        {
+          "book": "Philippians",
+          "reference": "3:14",
+          "note": "Pressing toward the mark echoes his reaching forward."
         }
       ]
     },
     {
-      "id": "deep-waters",
-      "title": "The deep waters",
-      "summary": "Darkness and spiritual deadness recur as honestly as joy does. The diary neither hides the desolation nor lets it have the last word.",
-      "from": "1742-04-01",
-      "to": "1747-06-18",
+      "id": "heathen-kingdom",
+      "title": "Pleading for the heathen and Christ's kingdom",
+      "summary": "His intercession is repeatedly poured out for the conversion of the Indians and the worldwide advance of Christ's kingdom.",
+      "from": "1742-04-08",
+      "to": "1745-06-24",
       "points": [
         {
-          "date": "1742-04-01",
-          "quote": "I seem to be declining, with respect to my life and warmth in divine things"
+          "date": "1742-04-08",
+          "quote": "Oh that God would bring in great numbers of them to Jesus Christ!"
         },
-        {
-          "date": "1742-07-30",
-          "quote": "I had no power to pray; but seemed shut out from God."
-        },
-        {
-          "date": "1743-03-19",
-          "quote": "bitterly distressed under a sense of my ignorance, darkness, and unworthiness"
-        },
-        {
-          "date": "1747-04-04",
-          "quote": "how dreadful is a want of inward peace and composure of soul!"
-        },
-        {
-          "date": "1747-06-18",
-          "quote": "I was taken exceedingly ill, and brought to the gates of death"
-        }
-      ],
-      "echoes": [
-        {
-          "book": "Psalms",
-          "reference": "69:1-2",
-          "note": "The waters have come up to my neck."
-        },
-        {
-          "book": "Psalms",
-          "reference": "130:1",
-          "note": "Out of the depths I cry to you."
-        },
-        {
-          "book": "Lamentations",
-          "reference": "3:55-57",
-          "note": "I called on your name from the depths."
-        },
-        {
-          "book": "II Corinthians",
-          "reference": "4:8-9",
-          "note": "Afflicted, but not crushed."
-        }
-      ]
-    },
-    {
-      "id": "indians",
-      "title": "A heart for the Indians",
-      "summary": "The missionary burden is not a program but an intercession: he pleads for souls, watches a handful become a congregation, and credits the work to God.",
-      "from": "1742-04-19",
-      "to": "1746-06-19",
-      "points": [
         {
           "date": "1742-04-19",
-          "quote": "I felt the power of intercession for precious, immortal souls"
+          "quote": "had special enlargement in pleading for the enlightening and conversion of the poor heathen."
         },
         {
           "date": "1744-06-28",
           "quote": "My great concern was for the conversion of the heathen to God; and the Lord helped me to plead with him for it."
         },
         {
-          "date": "1745-06-22",
-          "quote": "Their number, which at first consisted of seven or eight persons, was now increased to nearly thirty."
+          "date": "1744-07-06",
+          "quote": "I am of late most of all concerned for ministerial qualifications, and the conversion of the heathen."
         },
         {
-          "date": "1746-06-19",
-          "quote": "What amazing things has God wrought, in this space of time, for this poor people!"
+          "date": "1745-06-24",
+          "quote": "To see poor Pagans desirous of hearing the gospel of Christ, animated me to discourse to them"
         }
       ],
       "echoes": [
         {
-          "book": "Isaiah",
-          "reference": "55:11",
-          "note": "My word shall not return empty."
-        },
-        {
-          "book": "Matthew",
-          "reference": "28:19",
-          "note": "Make disciples of all nations."
-        },
-        {
-          "book": "Romans",
-          "reference": "10:14-15",
-          "note": "How beautiful are the feet of those who preach."
+          "book": "Genesis",
+          "reference": "12:3",
+          "note": "The promise that all families be blessed grounds his hope for the heathen."
         },
         {
           "book": "Psalms",
-          "reference": "67:1-2",
-          "note": "That your way may be known on earth."
+          "reference": "67:2",
+          "note": "The psalm asks that God's way and salvation be known among nations."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "6:8",
+          "note": "Isaiah's willing Here am I send me is Brainerd's own posture."
+        },
+        {
+          "book": "Matthew",
+          "reference": "9:38",
+          "note": "Jesus commands prayer for workers; Brainerd pleads exactly so."
+        },
+        {
+          "book": "Romans",
+          "reference": "10:1",
+          "note": "Paul's prayer for Israel's salvation parallels his intercession for Indians."
         }
       ]
     },
     {
-      "id": "resignation",
-      "title": "Sweetly resigned",
-      "summary": "The recurring answer to anxiety is not resolution but surrender: peace is measured by how fully he leaves the choice with God.",
-      "from": "1742-07-01",
-      "to": "1746-08-01",
+      "id": "vileness",
+      "title": "Self-abhorrence and a sense of vileness",
+      "summary": "Entry after entry he is brought low by a view of his own corruption, ingratitude, and spiritual pride.",
+      "from": "1742-04-09",
+      "to": "1747-04-04",
       "points": [
         {
-          "date": "1742-07-01",
-          "quote": "desired nothing so ardently as that God should do with me just as he pleased."
+          "date": "1742-04-09",
+          "quote": "I see myself infinitely vile and unworthy."
+        },
+        {
+          "date": "1742-05-13",
+          "quote": "Saw so much of the wickedness of my heart that I longed to get away from myself."
+        },
+        {
+          "date": "1743-05-10",
+          "quote": "Almost all the actions of my life past seem to be covered over with sin and guilt"
+        },
+        {
+          "date": "1744-07-21",
+          "quote": "I appeared to myself the vilest, meanest creature upon earth, and could scarcely live with myself"
+        },
+        {
+          "date": "1747-04-04",
+          "quote": "Was sunk and dejected, very restless and uneasy, by reason of the misimprovement of time"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Job",
+          "reference": "42:6",
+          "note": "Job repents in dust and ashes, as Brainerd lies in the dust."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "6:5",
+          "note": "Isaiah's woe for unclean lips fits Brainerd's sense of pollution."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:8",
+          "note": "Peter falls at Jesus' knees, a sinful man, like Brainerd's self-abhorrence."
+        },
+        {
+          "book": "Romans",
+          "reference": "7:24",
+          "note": "The wretched man crying for rescue echoes his body-of-death complaint."
+        },
+        {
+          "book": "I Timothy",
+          "reference": "1:15",
+          "note": "Paul's chief-of-sinners confession matches Brainerd's vileness."
+        }
+      ]
+    },
+    {
+      "id": "communion",
+      "title": "Sweetness of communion with God",
+      "summary": "Set against his despondency are seasons of inexpressible sweetness in prayer, when God seems near and the world grows vile.",
+      "from": "1742-04-27",
+      "to": "1745-06-05",
+      "points": [
+        {
+          "date": "1742-04-27",
+          "quote": "God was pleased to pour such ineffable comforts into my soul"
+        },
+        {
+          "date": "1742-04-28",
+          "quote": "God was so precious to me that the world, with all its enjoyments, was infinitely vile."
+        },
+        {
+          "date": "1742-06-14",
+          "quote": "Felt somewhat of the sweetness of communion with God, and the constraining force of his love"
         },
         {
           "date": "1744-03-10",
-          "quote": "My soul was sweetly resigned to God's disposal of me, in every regard"
+          "quote": "It was then my meat and drink to be holy, to live to the Lord, and die to the Lord."
         },
         {
-          "date": "1746-08-01",
-          "quote": "clouds of darkness and perplexing care were sweetly scattered, and nothing anxious remained"
+          "date": "1745-06-05",
+          "quote": "I delighted to continue in the duty; and was sweetly assisted in praying for my fellow Christians"
         }
       ],
       "echoes": [
         {
           "book": "Psalms",
-          "reference": "46:10",
-          "note": "Be still, and know that I am God."
+          "reference": "16:11",
+          "note": "Joy in God's presence is the sweetness Brainerd tastes in prayer."
         },
         {
-          "book": "Matthew",
-          "reference": "26:39",
-          "note": "Not as I will, but as you will."
+          "book": "Isaiah",
+          "reference": "26:8",
+          "note": "Waiting on God with soul-desire parallels his delight in the duty."
         },
         {
-          "book": "Romans",
-          "reference": "8:28",
-          "note": "All things work together for good."
-        }
-      ]
-    },
-    {
-      "id": "friendship",
-      "title": "The communion of saints",
-      "summary": "Friendship is a means of grace here; the delight he takes in Christian company is shaped like anticipation of a perfected fellowship.",
-      "from": "1743-03-19",
-      "to": "1745-06-11",
-      "points": [
-        {
-          "date": "1743-03-19",
-          "quote": "had some sweetness in conversation and prayer with Mr. Burr"
+          "book": "John",
+          "reference": "15:5",
+          "note": "Abiding in the vine explains his fruitfulness and dependence."
         },
         {
-          "date": "1745-06-11",
-          "quote": "O how desirable it is to keep company with God's dear children!"
-        }
-      ],
-      "echoes": [
-        {
-          "book": "Proverbs",
-          "reference": "17:17",
-          "note": "A friend loves at all times."
+          "book": "Philippians",
+          "reference": "1:23",
+          "note": "Being with Christ is the desire that mingles with his communion."
         },
         {
           "book": "I John",
           "reference": "1:3",
-          "note": "Fellowship with one another."
+          "note": "Fellowship with the Father and Son is what he enjoys."
+        }
+      ]
+    },
+    {
+      "id": "departing",
+      "title": "Weariness of life and longing for the heavenly world",
+      "summary": "Amid illness and loneliness he often longs to depart and be with Christ, yet seeks resignation to God's timing.",
+      "from": "1742-04-02",
+      "to": "1747-06-09",
+      "points": [
+        {
+          "date": "1742-04-02",
+          "quote": "now my soul more frequently desires to die, to be with Christ."
         },
         {
-          "book": "Hebrews",
-          "reference": "10:24-25",
-          "note": "Stir up one another to love."
+          "date": "1743-04-07",
+          "quote": "My soul was weary of my life; I longed for death, beyond measure."
         },
         {
-          "book": "Revelation of John",
-          "reference": "7:9",
-          "note": "The great multitude he longed to join."
+          "date": "1744-07-07",
+          "quote": "Longed to 'depart, and be with Christ,' more than at any time of late."
+        },
+        {
+          "date": "1747-03-28",
+          "quote": "death appeared agreeable to me. I looked on it as the end of toils"
+        },
+        {
+          "date": "1747-06-09",
+          "quote": "now death appeared inconceivably more desirable to me than a useless life"
+        }
+      ],
+      "echoes": [
+        {
+          "book": "Job",
+          "reference": "3:20-22",
+          "note": "Job longs for death as hidden treasure, as Brainerd longs for it beyond measure."
+        },
+        {
+          "book": "Jeremiah",
+          "reference": "20:14-18",
+          "note": "Jeremiah's birth lament echoes Brainerd's weariness of life."
+        },
+        {
+          "book": "Matthew",
+          "reference": "11:28",
+          "note": "Christ's promised rest answers his looking for the end of toils."
+        },
+        {
+          "book": "II Corinthians",
+          "reference": "5:8",
+          "note": "Paul's preference to be absent from the body fits his desire to depart."
+        },
+        {
+          "book": "Revelation",
+          "reference": "14:13",
+          "note": "Rest from labors frames his hope of the heavenly world."
         }
       ]
     }
   ],
   "prayers": [
     {
-      "id": "wholly-lords",
-      "request": "To be wholly the Lord's",
-      "status": "pleading",
-      "summary": "From thirst for holiness to explicit resignation, the request matures from wanting a feeling to wanting God's will, whatever it costs.",
-      "entries": [
-        {
-          "date": "1742-04-28",
-          "quote": "Thirsting desires after perfect holiness"
-        },
-        {
-          "date": "1744-03-10",
-          "quote": "My soul was sweetly resigned to God's disposal of me, in every regard"
-        },
-        {
-          "date": "1746-08-01",
-          "quote": "'Thy will be done,' was a petition sweet to my soul"
-        }
-      ]
-    },
-    {
-      "id": "indians-conversion",
-      "request": "For the conversion of the Indians",
+      "id": "heathen-conversion",
+      "request": "That the heathen among whom he labored might be converted",
       "status": "partly-answered",
-      "summary": "Pleaded for years without visible fruit, then a handful grew to a congregation. He records it as God's work, not his own.",
+      "summary": "He pleaded for years; at Crossweeksung he saw the first converts and a gathered congregation, though only a remnant.",
       "entries": [
         {
           "date": "1742-04-19",
-          "quote": "I felt the power of intercession for precious, immortal souls"
+          "quote": "had special enlargement in pleading for the enlightening and conversion of the poor heathen."
         },
         {
           "date": "1744-06-28",
-          "quote": "the Lord helped me to plead with him for it"
+          "quote": "My great concern was for the conversion of the heathen to God; and the Lord helped me to plead with him for it."
         },
         {
-          "date": "1745-06-22",
-          "quote": "increased to nearly thirty"
-        },
-        {
-          "date": "1746-06-19",
-          "quote": "What amazing things has God wrought, in this space of time, for this poor people!"
+          "date": "1745-07-18",
+          "quote": "my interpreter and his wife publicly professed their faith in Christ, being the first hopeful converts among the Indians."
         }
       ]
     },
     {
-      "id": "light-in-darkness",
-      "request": "For deliverance from spiritual darkness",
-      "status": "unresolved",
-      "summary": "The plea for light returns with the darkness, still being prayed near the end of his life - the diary leaves it with God.",
+      "id": "holiness",
+      "request": "For perfect holiness and the mortification of indwelling sin",
+      "status": "longing",
+      "summary": "The request recurs from his first entries to his last years, and he never felt it fully answered.",
       "entries": [
         {
-          "date": "1742-07-30",
-          "quote": "I had no power to pray; but seemed shut out from God."
+          "date": "1742-04-14",
+          "quote": "My soul longed for communion with Christ, and for the mortification of indwelling corruption, especially spiritual pride."
         },
         {
-          "date": "1743-04-19",
-          "quote": "My soul seemed lifted above the deep waters"
+          "date": "1742-04-28",
+          "quote": "Thirsting desires after perfect holiness, and insatiable longings possessed my soul."
+        },
+        {
+          "date": "1744-07-06",
+          "quote": "I cried to God under a sense of my great indigence."
         },
         {
           "date": "1747-04-04",
-          "quote": "how dreadful is a want of inward peace and composure of soul!"
+          "quote": "O how blessed a thing it is to enjoy peace of conscience!"
         }
       ]
     },
     {
-      "id": "health",
-      "request": "For health and strength to serve",
-      "status": "unresolved",
-      "summary": "Illness shadows the whole diary. He asks for strength to keep working, rides to recover his health, and reaches the gates of death.",
+      "id": "ministry-fit",
+      "request": "For ministerial qualifications and a blessing on his preparation for the ministry",
+      "status": "resolved",
+      "summary": "He fasted and prayed for fitness; in 1742 he was licensed and in 1744 ordained.",
       "entries": [
         {
-          "date": "1745-05-07",
-          "quote": "Was still weak, and concerned how I should perform so difficult a journey"
+          "date": "1742-05-01",
+          "quote": "I was enabled to cry to God with fervency for ministerial qualifications"
         },
         {
-          "date": "1747-04-21",
-          "quote": "I set out on my journey for New England, in order (if it might be the will of God) to recover my health by riding."
+          "date": "1742-06-14",
+          "quote": "I set apart this day for secret fasting and prayer, to entreat God to direct and bless me"
+        },
+        {
+          "date": "1742-07-29",
+          "quote": "received a licence from them to preach the Gospel of Christ."
+        },
+        {
+          "date": "1744-06-12",
+          "quote": "At 10 o'clock my ordination was attended"
+        }
+      ]
+    },
+    {
+      "id": "delaware-journey",
+      "request": "That God would go with him to the Delaware Indians and prosper the work there",
+      "status": "partly-answered",
+      "summary": "God preserved and helped him to preach, but success was small and his spirits often sank.",
+      "entries": [
+        {
+          "date": "1744-05-08",
+          "quote": "Spent much of my time, while riding, in prayer that God would go with me to the Delaware."
+        },
+        {
+          "date": "1745-04-13",
+          "quote": "Was disordered in body with the fatigues of the late journey; but was enabled however to preach"
+        },
+        {
+          "date": "1745-06-19",
+          "quote": "my spirits were depressed, and I was not a little discouraged"
+        }
+      ]
+    },
+    {
+      "id": "bodily-strength",
+      "request": "For health and bodily strength sufficient for the work",
+      "status": "unresolved",
+      "summary": "His strength failed repeatedly under hardship and illness, and he died of consumption in 1747 while still longing to serve.",
+      "entries": [
+        {
+          "date": "1744-05-01",
+          "quote": "Rode several hours in the rain through the howling wilderness, although I was so disordered in body"
+        },
+        {
+          "date": "1747-03-28",
+          "quote": "Was taken this morning with violent griping pains."
         },
         {
           "date": "1747-06-18",
           "quote": "I was taken exceedingly ill, and brought to the gates of death"
-        }
-      ]
-    },
-    {
-      "id": "ministry",
-      "request": "For direction into the ministry",
-      "status": "resolved",
-      "summary": "He fasts for guidance before ordination, then records ordination as a giving of himself to God rather than a career step.",
-      "entries": [
-        {
-          "date": "1742-04-19",
-          "quote": "to prepare me for the work of the ministry"
-        },
-        {
-          "date": "1744-06-12",
-          "quote": "I gave myself up to God, to be for him, and not for another."
         }
       ]
     }

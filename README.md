@@ -26,7 +26,7 @@ everything is in view at once.
 
 ### Harmony
 
-The four Gospels aligned into one chronological harmony - 100 events across
+The four Gospels aligned into one chronological harmony - 190 events across
 8 periods, from the annunciation to the ascension.
 
 - **List and synopsis views**, with a four-column Gospel grid
@@ -128,17 +128,45 @@ that tab's session storage only, never written to disk, logged or committed.
 
 ## Regenerating passes with the API
 
-With a key in `.env`, a pass can be regenerated over the whole canon:
+With a key in `.env`, passes can be regenerated over the whole canon:
 
 ```bash
+# Harmony: one period, a slice of a period, or a gap-fill for missing chapters
 node --env-file=.env scripts/generate-pass.mjs harmony --period "Birth and infancy"
-node scripts/accept-harmony.mjs generated/harmony-birth-and-infancy.json
+node --env-file=.env scripts/generate-pass.mjs harmony --period "Galilean ministry" --focus 1-11
+node --env-file=.env scripts/generate-pass.mjs harmony --period "Galilean ministry" --passages "John 5:1-47"
+node scripts/merge-slices.mjs "Galilean ministry" generated/harmony-galilean-ministry-focus-*.json
+node scripts/accept-harmony.mjs generated/harmony-galilean-ministry-merged.json
+
+# Chronicle and Forge
+node --env-file=.env scripts/generate-pass.mjs chronicle
+node scripts/accept-chronicle.mjs generated/chronicle-all.json
+node --env-file=.env scripts/generate-pass.mjs forge
+node scripts/accept-forge.mjs generated/forge-all.json
 ```
 
 `generate-pass.mjs` sends all 66 books (about 1M tokens) plus the task to
-`subq-savant-1.4`. `accept-harmony.mjs` validates the result, keeps existing
-event ids (so artwork and cross-reference links survive), and only replaces a
-period if the citation checks pass.
+`subq-savant-1.4`. Each accept script validates the result before promoting it:
+`accept-harmony` keeps existing event ids (so artwork and cross-reference links
+survive), refuses to shrink a period's chapter coverage, and only replaces a
+period if the citation checks pass; `accept-chronicle` and `accept-forge` check
+quotes and citations and keep the previous pass on any failure. Writes are
+atomic, so a rejected pass can never corrupt the shipped data.
+
+`npm run qa` runs the whole gate - unit tests, harmony merge + citation +
+canonical coverage checks, the Chronicle and Forge validators, and the build.
+The same command runs in CI (`.github/workflows/qa.yml`) on every push.
+
+## How the 1M context is used
+
+Every shipped pass is one request over the whole corpus - no chunking, no
+embeddings, no retrieval:
+
+| Lens | Sent in one request | What comes back |
+| --- | --- | --- |
+| Harmony | all 66 books (~990k prompt tokens) | 189 events across 8 periods, every Gospel chapter cited, cross-references to 35 books |
+| Chronicle | all 66 books + Brainerd's diary (1,021,724 prompt tokens) | 5 theme arcs and 5 prayers, 25 Scripture echoes across 14 books |
+| Forge | all 66 books + the world bible (990,365 prompt tokens) | a five-beat outline, two drafts, and 12 canon checks across 6 books |
 
 Deployed to GitHub Pages from `main` via
 `.github/workflows/deploy.yml` (repo settings -> Pages -> Source: GitHub

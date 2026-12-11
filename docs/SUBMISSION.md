@@ -57,8 +57,6 @@ repository-scale coding tool, so Best Coding Application is a stretch.
 ## Final QA commands
 
 ```bash
-npm test
-npm run harmony
-npm run build
-git status   # should be clean
+npm run qa       # tests + harmony/citation/coverage checks + chronicle + forge + build
+git status       # should be clean
 ```

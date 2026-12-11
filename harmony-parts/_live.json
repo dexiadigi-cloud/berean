@@ -1,6 +1,6 @@
 {
   "generatedBy": "SubQ Savant · subq-savant-1.4 · live API pass",
-  "corpusTokens": 989785,
+  "corpusTokens": 990102,
   "events": [
     {
       "id": "genealogies",
@@ -447,560 +447,6 @@
           "reference": "2:26",
           "kind": "echo",
           "note": "Samuel's growth in favor with God and men; compare Luke 2:52."
-        }
-      ]
-    },
-    {
-      "id": "live-word-made-flesh-john-s-prologue",
-      "order": 1,
-      "period": "Preparation",
-      "title": "The Word Made Flesh (John's Prologue)",
-      "summary": "Before any birth narrative, John sets the story in eternity: the Word was with God and was God, the agent of creation, the light and life of men. That Word became flesh and pitched His tent among us, and we have seen His glory, full of grace and truth. John the Baptist appears only as the witness who is not the Light.",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "1:1-18"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Genesis",
-          "reference": "1:1-3",
-          "kind": "echo",
-          "note": "The opening 'In the beginning' and the creative Word deliberately echo the creation account."
-        },
-        {
-          "book": "Psalms",
-          "reference": "33:6",
-          "kind": "echo",
-          "note": "'By the word of the LORD the heavens were made.'"
-        },
-        {
-          "book": "Exodus",
-          "reference": "40:34-35",
-          "kind": "echo",
-          "note": "'Made His dwelling among us' (literally pitched His tent) evokes the tabernacle filled with the glory of the LORD."
-        },
-        {
-          "book": "Exodus",
-          "reference": "34:6",
-          "kind": "echo",
-          "note": "The LORD's self-description as abounding in loving devotion and faithfulness lies behind 'grace and truth came through Jesus Christ.'"
-        }
-      ]
-    },
-    {
-      "id": "live-luke-s-preface-to-theophilus",
-      "order": 2,
-      "period": "Preparation",
-      "title": "Luke's Preface to Theophilus",
-      "summary": "Luke addresses Theophilus, explaining that many have written accounts handed down by eyewitnesses and that he has carefully investigated everything from the beginning in order to write an orderly account. His purpose is that the reader may know the certainty of what he has been taught.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:1-4"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Acts",
-          "reference": "1:1",
-          "kind": "echo",
-          "note": "Luke resumes the same address to Theophilus in his second volume."
-        }
-      ]
-    },
-    {
-      "id": "live-genealogies-of-jesus",
-      "order": 3,
-      "period": "Preparation",
-      "title": "The Genealogies of Jesus",
-      "summary": "Matthew opens with the lineage of Jesus from Abraham through David and the exile to Joseph, arranged in three sets of fourteen generations. Luke traces the line in reverse from Jesus through David, Abraham, Noah, and Adam to God, and places it after the baptism narrative rather than in the infancy story.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "1:1-17"
-        },
-        {
-          "book": "Luke",
-          "reference": "3:23-38",
-          "note": "Placed after the baptism in Luke's narrative, not alongside the birth."
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "II Samuel",
-          "reference": "7:12-16",
-          "kind": "prophecy",
-          "note": "The promise of an everlasting Davidic dynasty underlies both genealogies."
-        },
-        {
-          "book": "Psalms",
-          "reference": "132:11",
-          "kind": "prophecy",
-          "note": "The LORD's oath to David that a descendant of his would sit on his throne."
-        },
-        {
-          "book": "Ruth",
-          "reference": "4:18-22",
-          "kind": "echo",
-          "note": "Matthew's line from Perez to David matches the genealogy that closes Ruth."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Both lists agree from Abraham to David, then diverge: Matthew runs through Solomon and the kings of Judah to Joseph, compressing the list into three sets of fourteen; Luke runs through Nathan to a different line ending in Heli, then Joseph, and continues back to Adam. Proposed solutions include: Matthew records Joseph's legal/royal line while Luke records his natural line (often taken as Mary's line, with Joseph called 'son of Heli' as legal heir or son-in-law); or the lists reflect levirate legal descent versus physical descent. None is proven, and the question is disputed. The lists do not match generation by generation (for example, Shealtiel is a son of Jeconiah in Matthew but of Neri in Luke), and Luke places his list at the start of the ministry."
-    },
-    {
-      "id": "live-gabriel-announces-the-birth-of-john-to-zechariah",
-      "order": 4,
-      "period": "Preparation",
-      "title": "Gabriel Announces the Birth of John to Zechariah",
-      "summary": "While Zechariah is serving as priest in the temple, the angel Gabriel appears at the altar of incense and announces that his aged, barren wife Elizabeth will bear a son. The child, John, will be great before the Lord, will drink no wine, will be filled with the Spirit from the womb, and will go before the Lord in the spirit and power of Elijah to prepare a people. Zechariah asks for assurance and is struck mute until the word is fulfilled.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:5-25"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Malachi",
-          "reference": "3:1",
-          "kind": "prophecy",
-          "note": "The messenger who prepares the way before the Lord."
-        },
-        {
-          "book": "Malachi",
-          "reference": "4:5-6",
-          "kind": "prophecy",
-          "note": "Elijah's return to turn the hearts of fathers to their children, echoed almost verbatim in Luke 1:17."
-        },
-        {
-          "book": "Numbers",
-          "reference": "6:3",
-          "kind": "echo",
-          "note": "The Nazirite abstention from wine and strong drink lies behind 'he shall never take wine or strong drink.'"
-        },
-        {
-          "book": "Judges",
-          "reference": "13:5",
-          "kind": "echo",
-          "note": "The announcement to Samson's mother shares the pattern: no razor, a child set apart from the womb."
-        }
-      ]
-    },
-    {
-      "id": "live-gabriel-announces-the-birth-of-jesus-to-mary",
-      "order": 5,
-      "period": "Preparation",
-      "title": "Gabriel Announces the Birth of Jesus to Mary",
-      "summary": "In the sixth month of Elizabeth's pregnancy Gabriel is sent to Nazareth, to a virgin named Mary pledged to Joseph of the house of David. He announces a son named Jesus who will be great, called the Son of the Most High, given the throne of David, and whose kingdom will never end. Told that the Holy Spirit will overshadow her and that no word from God will fail, Mary answers as the Lord's servant.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:26-38"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "II Samuel",
-          "reference": "7:12-16",
-          "kind": "prophecy",
-          "note": "The throne of David established forever, echoed in 'the Lord God will give Him the throne of His father David.'"
-        },
-        {
-          "book": "Isaiah",
-          "reference": "9:6-7",
-          "kind": "prophecy",
-          "note": "The child born to us who reigns on David's throne with an endless kingdom."
-        },
-        {
-          "book": "Genesis",
-          "reference": "18:14",
-          "kind": "echo",
-          "note": "'Is anything too difficult for the LORD?' lies behind 'no word from God will ever fail.'"
-        }
-      ]
-    },
-    {
-      "id": "live-mary-visits-elizabeth-and-sings-the-magnificat",
-      "order": 6,
-      "period": "Preparation",
-      "title": "Mary Visits Elizabeth and Sings the Magnificat",
-      "summary": "Mary hurries to the hill country of Judah and greets Elizabeth; at the sound the baby leaps in the womb, and Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries. Mary answers with a hymn praising God's mercy, His reversal of the proud and the humble, His care for the hungry, and His faithfulness to Abraham. She stays about three months and returns home.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:39-56"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "I Samuel",
-          "reference": "2:1-10",
-          "kind": "echo",
-          "note": "Hannah's prayer is the closest model for the Magnificat: the proud brought low, the hungry filled, the barren vindicated."
-        },
-        {
-          "book": "Psalms",
-          "reference": "103:17",
-          "kind": "echo",
-          "note": "The LORD's loving devotion to those who fear Him 'from generation to generation' is echoed in Luke 1:50."
-        }
-      ]
-    },
-    {
-      "id": "live-birth-of-john-the-baptist-and-the-benedictus",
-      "order": 7,
-      "period": "Preparation",
-      "title": "The Birth of John the Baptist and the Benedictus",
-      "summary": "Elizabeth bears her son, and on the eighth day Zechariah, still mute, writes on a tablet, 'His name is John.' His mouth is opened and he prophesies: God has visited His people, raised up a horn of salvation in David's house, and remembered His covenant with Abraham. His song also defines John's role as the prophet of the Most High who will go before the Lord to prepare His way, and the chapter closes with the child growing in the wilderness.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "1:57-80"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "132:17",
-          "kind": "echo",
-          "note": "'There I will make a horn grow for David' is echoed in 'He has raised up a horn of salvation for us in the house of His servant David.'"
-        },
-        {
-          "book": "Malachi",
-          "reference": "3:1",
-          "kind": "echo",
-          "note": "'You will go on before the Lord to prepare the way for Him' (Luke 1:76)."
-        },
-        {
-          "book": "Genesis",
-          "reference": "22:16-18",
-          "kind": "echo",
-          "note": "The oath sworn to Abraham, which Luke 1:73 says God remembered."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "9:2",
-          "kind": "echo",
-          "note": "The Dawn shining on those who live in darkness and the shadow of death (Luke 1:78-79)."
-        }
-      ]
-    },
-    {
-      "id": "live-joseph-s-dream-and-the-naming-of-jesus",
-      "order": 8,
-      "period": "Preparation",
-      "title": "Joseph's Dream and the Naming of Jesus",
-      "summary": "Mary is found to be with child before the wedding, and Joseph, a righteous man, resolves to divorce her quietly rather than disgrace her. An angel of the Lord appears to him in a dream, telling him the child is from the Holy Spirit, to take Mary as his wife, and to name the child Jesus, 'for He will save His people from their sins.' Joseph obeys, and Matthew reads this as the fulfillment of Isaiah's sign of the virgin who bears Immanuel.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "1:18-25"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "7:14",
-          "kind": "quotation",
-          "note": "Explicitly quoted in Matthew 1:22-23. Note that the Hebrew 'almah is rendered parthenos ('virgin') by Matthew's Greek, and that Isaiah's original setting was a sign to Ahaz."
-        },
-        {
-          "book": "Psalms",
-          "reference": "130:8",
-          "kind": "echo",
-          "note": "'He will redeem Israel from all iniquity' echoes 'He will save His people from their sins.'"
-        }
-      ]
-    },
-    {
-      "id": "live-birth-of-jesus-in-bethlehem",
-      "order": 9,
-      "period": "Preparation",
-      "title": "The Birth of Jesus in Bethlehem",
-      "summary": "An imperial decree for registration brings Joseph and Mary to Bethlehem, the city of David, and while they are there Mary gives birth. She wraps the child and lays Him in a manger because there was no room for them in the guest room (Greek katalyma). Matthew also presupposes Bethlehem as the birthplace when he later writes of the magi.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:1-7"
-        },
-        {
-          "book": "Matthew",
-          "reference": "1:25",
-          "note": "Matthew mentions the birth only in passing, from Joseph's perspective, and stresses the naming."
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Micah",
-          "reference": "5:2",
-          "kind": "prophecy",
-          "note": "The ruler of Israel to come from Bethlehem Ephrathah."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "There is no conflict between Matthew and Luke here, but a historical tension with Luke's dating. Quirinius is commonly dated to 6/7 AD as governor of Syria, after Herod's death in 4 BC, yet Luke places the birth in Herod's reign (Luke 1:5). Proposed solutions include an earlier registration during Herod's reign with Quirinius in an earlier eastern role, a census begun earlier and completed under him, or a non-technical sense of 'governor' in Luke 2:2. None is settled, and the question remains disputed. A second point concerns 'inn': katalyma normally means a guest room, so some picture a crowded family home with the child placed in the animals' area rather than a commercial inn."
-    },
-    {
-      "id": "live-shepherds-and-the-heavenly-host",
-      "order": 10,
-      "period": "Preparation",
-      "title": "The Shepherds and the Heavenly Host",
-      "summary": "An angel announces to shepherds keeping watch near Bethlehem the birth of 'a Savior, who is Christ the Lord,' and a multitude of the heavenly host praises God. The shepherds find Mary, Joseph, and the child lying in the manger, spread the message, and return glorifying God. Mary treasures all these things in her heart.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:8-20"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "52:7",
-          "kind": "echo",
-          "note": "The good news announced to Zion, 'Your God reigns,' echoed in the angel's 'good news of great joy.'"
-        }
-      ]
-    },
-    {
-      "id": "live-circumcision-and-naming-of-jesus",
-      "order": 11,
-      "period": "Preparation",
-      "title": "The Circumcision and Naming of Jesus",
-      "summary": "On the eighth day the child is circumcised and named Jesus, the name the angel had given before His conception. The family thus keeps the Law of Moses from the first. Matthew also notes that Joseph named Him Jesus.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:21"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Leviticus",
-          "reference": "12:3",
-          "kind": "echo",
-          "note": "The law requiring circumcision on the eighth day."
-        }
-      ]
-    },
-    {
-      "id": "live-presentation-in-the-temple-simeon-and-anna",
-      "order": 12,
-      "period": "Preparation",
-      "title": "The Presentation in the Temple: Simeon and Anna",
-      "summary": "When the days of purification are complete, the parents bring Jesus to Jerusalem with the poor man's offering of doves. Simeon, who has waited for the consolation of Israel, takes Him in his arms, blesses God, calls Him a light for the Gentiles and glory for Israel, and warns Mary that He is a sign spoken against and that a sword will pierce her soul. The prophetess Anna also gives thanks and speaks of Him to all awaiting Jerusalem's redemption.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:22-38"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Exodus",
-          "reference": "13:2",
-          "kind": "quotation",
-          "note": "Luke 2:23 cites it: 'Every firstborn male shall be consecrated to the Lord.'"
-        },
-        {
-          "book": "Leviticus",
-          "reference": "12:8",
-          "kind": "quotation",
-          "note": "The provision for the poor: 'a pair of turtledoves or two young pigeons.'"
-        },
-        {
-          "book": "Isaiah",
-          "reference": "49:6",
-          "kind": "echo",
-          "note": "'A light for the nations' lies behind Simeon's 'light for revelation to the Gentiles.'"
-        },
-        {
-          "book": "Malachi",
-          "reference": "3:1",
-          "kind": "echo",
-          "note": "The Lord coming suddenly to His temple."
-        }
-      ]
-    },
-    {
-      "id": "live-visit-of-the-magi",
-      "order": 13,
-      "period": "Preparation",
-      "title": "The Visit of the Magi",
-      "summary": "Magi from the east arrive in Jerusalem asking for the child born King of the Jews, since they have seen His star. Herod is disturbed, learns from the scribes that the Christ is to be born in Bethlehem, and sends them to search for the child. Led by the star, they worship Him in a house and offer gold, frankincense, and myrrh, then return by another route, warned in a dream.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "2:1-12"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Micah",
-          "reference": "5:2",
-          "kind": "quotation",
-          "note": "Quoted by the chief priests and scribes in Matthew 2:5-6."
-        },
-        {
-          "book": "Numbers",
-          "reference": "24:17",
-          "kind": "prophecy",
-          "note": "'A star will come forth from Jacob' - the star motif. Matthew does not cite it, and the connection is a matter of interpretation."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "60:6",
-          "kind": "echo",
-          "note": "Sheba bringing gold and frankincense."
-        },
-        {
-          "book": "Psalms",
-          "reference": "72:10-11",
-          "kind": "echo",
-          "note": "Kings bringing tribute and bowing before the Davidic king."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Matthew calls Jesus a 'child' (paidion) in 'the house' and reports that Herod killed boys two years old and under, which suggests the magi came months after the birth, likely after the forty-day presentation of Luke 2:22-38, whose timing is tied to the Law. Luke, however, narrates a return to Nazareth right after the presentation. Harmonists either treat Luke 2:39 as a telescoped summary that omits the magi and the Egyptian sojourn, or suppose the family returned to Bethlehem. The sequence is disputed, as is the magi's homeland and the nature of the star."
-    },
-    {
-      "id": "live-flight-to-egypt",
-      "order": 14,
-      "period": "Preparation",
-      "title": "The Flight to Egypt",
-      "summary": "An angel warns Joseph in a dream that Herod will hunt the child, so the family leaves by night for Egypt and stays there until Herod's death. Matthew presents this as the fulfillment of Hosea's word, 'Out of Egypt I called My Son,' reading Jesus as the true Son who recapitulates the history of Israel.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "2:13-15"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Hosea",
-          "reference": "11:1",
-          "kind": "quotation",
-          "note": "Quoted in Matthew 2:15. In Hosea the line refers to Israel's exodus; Matthew applies it typologically to Jesus."
-        }
-      ]
-    },
-    {
-      "id": "live-massacre-of-the-innocents",
-      "order": 15,
-      "period": "Preparation",
-      "title": "The Massacre of the Innocents",
-      "summary": "Realizing he has been outwitted by the magi, Herod slaughters all the boys in Bethlehem and its vicinity who are two years old or under. Matthew hears in this the voice of Rachel weeping, drawn from Jeremiah's picture of the exile.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "2:16-18"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Jeremiah",
-          "reference": "31:15",
-          "kind": "quotation",
-          "note": "Quoted in Matthew 2:18. In Jeremiah the next verses promise return and hope (31:16-17), which the quotation may also imply."
-        }
-      ]
-    },
-    {
-      "id": "live-return-from-egypt-to-nazareth",
-      "order": 16,
-      "period": "Preparation",
-      "title": "The Return from Egypt to Nazareth",
-      "summary": "After Herod's death the angel tells Joseph to return to the land of Israel. Hearing that Archelaus rules Judea, he is afraid and, warned in a dream, withdraws to Galilee and settles in Nazareth, which Matthew ties to the title 'Nazarene.' Luke likewise reports the family's return to Nazareth.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "2:19-23"
-        },
-        {
-          "book": "Luke",
-          "reference": "2:39",
-          "note": "Says the family returned to Nazareth after the temple presentation."
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "11:1",
-          "kind": "echo",
-          "note": "A possible wordplay on Hebrew netser ('branch'), since Matthew says 'through the prophets' without naming a text. This is suggested, not certain."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Luke 2:39 reads as if the family went straight from the temple to Nazareth, while Matthew has them stay in Bethlehem, flee to Egypt, and reach Nazareth only after Herod's death, avoiding Archelaus's Judea. The most common solution is that Luke has compressed the narrative: his sentence states the family's eventual destination, and he omits the magi and Egypt entirely, just as Matthew omits the shepherds and the presentation. A stricter reading of Luke would require an unmentioned return to Bethlehem after the presentation. The matter is disputed. Matthew's 'Nazarene' formula is also debated, since it cites no known verse directly; a wordplay on netser ('branch') or an allusion to the Nazirite idea have been proposed."
-    },
-    {
-      "id": "live-hidden-years-at-nazareth",
-      "order": 17,
-      "period": "Preparation",
-      "title": "The Hidden Years at Nazareth",
-      "summary": "Luke summarizes the years in Nazareth: the child grew, became strong, was filled with wisdom, and the grace of God was upon Him.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:40"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "I Samuel",
-          "reference": "2:26",
-          "kind": "echo",
-          "note": "'Samuel grew in stature and in favor with the LORD and with man' - the wording Luke echoes twice."
-        }
-      ]
-    },
-    {
-      "id": "live-boy-jesus-at-the-temple-age-twelve",
-      "order": 18,
-      "period": "Preparation",
-      "title": "The Boy Jesus at the Temple (Age Twelve)",
-      "summary": "At twelve Jesus goes up with His parents for the Passover and stays behind in Jerusalem. After three days they find Him in the temple courts listening to and questioning the teachers, who are astounded at His understanding and answers. His reply, 'Did you not know I had to be in My Father's house?', is not understood by them.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:41-50"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Deuteronomy",
-          "reference": "16:16",
-          "kind": "echo",
-          "note": "The thrice-yearly pilgrimage law that shaped the family's practice."
-        }
-      ]
-    },
-    {
-      "id": "live-growth-in-wisdom-and-favor",
-      "order": 19,
-      "period": "Preparation",
-      "title": "Growth in Wisdom and Favor",
-      "summary": "After the temple episode, Jesus goes down to Nazareth and is obedient to His parents, and His mother treasures these things in her heart. Luke closes the infancy cycle by saying that Jesus grew in wisdom and stature, and in favor with God and man.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "2:51-52"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "I Samuel",
-          "reference": "2:26",
-          "kind": "echo",
-          "note": "The same pattern of growth in favor with the LORD and with men."
-        },
-        {
-          "book": "Proverbs",
-          "reference": "3:4",
-          "kind": "echo",
-          "note": "Finding favor and high regard in the sight of God and man."
         }
       ]
     },
@@ -1570,11 +1016,6 @@
         {
           "book": "Luke",
           "reference": "14:1-24"
-        },
-        {
-          "book": "Matthew",
-          "reference": "22:1-14",
-          "note": "A different but related banquet parable (the wedding of the king's son), told in Jerusalem."
         }
       ]
     },
@@ -1952,32 +1393,6 @@
       ]
     },
     {
-      "id": "anointing-bethany",
-      "order": 47,
-      "period": "Journey to Jerusalem",
-      "title": "Anointing at Bethany shortly before the Passover",
-      "summary": "At a supper in Bethany, a woman anointed Jesus with costly perfume. Some (and Judas in John) objected at the waste; Jesus defended her, saying the poor would remain but He would not, and that she had anointed Him in preparation for burial. This event closed the journey period as the final Passover approached.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "26:6-13",
-          "note": "At Simon the Leper's house, two days before Passover."
-        },
-        {
-          "book": "Mark",
-          "reference": "14:3-9",
-          "note": "At Simon the Leper's, two days before Passover."
-        },
-        {
-          "book": "John",
-          "reference": "12:1-11",
-          "note": "At Bethany in Lazarus' house, six days before Passover, with Mary named."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "John dates it six days before Passover, in the home of Lazarus and names Mary; Matthew and Mark date it two days before, in Simon the Leper's house, and do not name the woman. Three solutions are held: (1) two separate anointings (this one plus the earlier one by a sinful woman in Luke 7:36-50, or even a third), (2) one anointing with John's fuller identification of place and person, with Matthew and Mark's timing or detail compressed or arranged thematically, or (3) Matthew and Mark's event is distinct from John's. The question is disputed."
-    },
-    {
       "id": "gethsemane",
       "order": 1,
       "period": "Betrayal and trials",
@@ -2168,11 +1583,6 @@
           "book": "Matthew",
           "reference": "27:3-10",
           "note": "Matthew says Judas hanged himself."
-        },
-        {
-          "book": "Acts",
-          "reference": "1:18-19",
-          "note": "Acts says he bought a field and fell headlong, bursting open."
         }
       ],
       "crossRefs": [
@@ -2193,6 +1603,12 @@
           "reference": "109:8",
           "kind": "quotation",
           "note": "'May another take his position,' quoted in Acts 1:20."
+        },
+        {
+          "book": "Acts",
+          "reference": "1:18-19",
+          "kind": "commentary",
+          "note": "Acts says he bought a field and fell headlong, bursting open."
         }
       ],
       "difficulty": true,
@@ -2929,6 +2345,1790 @@
       ]
     },
     {
+      "id": "live-women-find-the-empty-tomb-and-hear-the-angelic-announcement",
+      "order": 1,
+      "period": "Resurrection",
+      "title": "Women find the empty tomb and hear the angelic announcement",
+      "summary": "After the Sabbath, women come to the tomb with spices and find the stone rolled away and the body gone. Angelic messengers announce that Jesus has risen, and the women leave in fear and wonder.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:1-7",
+          "note": "Adds the earthquake, the angel rolling back the stone, and the guards' terror."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:1-8",
+          "note": "A young man in a white robe speaks to the women, who flee trembling and initially say nothing."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:1-7",
+          "note": "Reports two men in radiant apparel who remind the women of Jesus' earlier words."
+        },
+        {
+          "book": "John",
+          "reference": "20:1",
+          "note": "Focuses on Mary Magdalene arriving while it was still dark and seeing the stone removed."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Psalms",
+          "reference": "16:10",
+          "kind": "prophecy",
+          "note": "The Holy One would not see decay; Peter applies this to the resurrection in Acts 2:27."
+        },
+        {
+          "book": "Jonah",
+          "reference": "1:17",
+          "kind": "echo",
+          "note": "The sign of Jonah, which Jesus applies to His burial and resurrection in Matthew 12:40."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "A natural reading is that there were multiple arrivals and reports. Mary Magdalene came first while it was dark and saw the stone removed (John), then ran to the disciples. The larger group of women came around dawn and received the angelic announcement (Matthew, Mark, Luke). One angel is reported by Matthew and Mark, two by Luke; this is selective narration or different moments, not a contradiction. Mark's silence motif is explained by the women's fear, while the other accounts show them later reporting."
+    },
+    {
+      "id": "live-peter-and-the-beloved-disciple-inspect-the-tomb",
+      "order": 2,
+      "period": "Resurrection",
+      "title": "Peter and the beloved disciple inspect the tomb",
+      "summary": "After Mary Magdalene reports the missing body, Peter and another disciple run to the tomb. They see the linen cloths and the head cloth, and the beloved disciple believes.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "24:12",
+          "note": "Brief report that Peter ran and saw the linen cloths."
+        },
+        {
+          "book": "John",
+          "reference": "20:3-10",
+          "note": "The fuller account, including the other disciple outrunning Peter and believing."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-appears-to-mary-magdalene-and-to-the-women",
+      "order": 3,
+      "period": "Resurrection",
+      "title": "Jesus appears to Mary Magdalene and to the women",
+      "summary": "The risen Jesus meets the weeping Mary Magdalene near the tomb and also meets the women who had come from the tomb. He commissions them to tell His disciples, especially about Galilee.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:9-10",
+          "note": "Jesus meets 'them' and speaks of going to Galilee."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:9",
+          "note": "States that Jesus appeared first to Mary Magdalene."
+        },
+        {
+          "book": "John",
+          "reference": "20:11-18",
+          "note": "A detailed personal encounter with Mary, who recognizes Him when He calls her name."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "John focuses narrowly on Mary Magdalene's individual encounter, while Matthew speaks of the women collectively and Mark summarizes the priority of the first appearance. The likely sequence is that Mary met Jesus first, and the other women also met Him shortly afterward; Matthew compresses the group scene. The question of exactly how many women were present at each moment is disputed, but the accounts need not be read as mutually exclusive."
+    },
+    {
+      "id": "live-guards-report-to-the-chief-priests-and-are-bribed",
+      "order": 4,
+      "period": "Resurrection",
+      "title": "The guards report to the chief priests and are bribed",
+      "summary": "Some of the guards go into the city and report what happened. The chief priests and elders bribe them to circulate the claim that the disciples stole the body while the guards slept.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:11-15",
+          "note": "Unique to Matthew; explains the counter-claim circulating among the Jews."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-appears-to-simon-peter",
+      "order": 5,
+      "period": "Resurrection",
+      "title": "Jesus appears to Simon Peter",
+      "summary": "The risen Jesus appears privately to Simon Peter, an appearance mentioned briefly in the Gospels and in Paul's summary of resurrection witnesses.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "24:34",
+          "note": "The Eleven say, 'The Lord has indeed risen and has appeared to Simon.'"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Corinthians",
+          "reference": "15:5",
+          "kind": "commentary",
+          "note": "Paul's early witness list includes an appearance to Cephas."
+        }
+      ]
+    },
+    {
+      "id": "live-two-disciples-meet-jesus-on-the-road-to-emmaus",
+      "order": 6,
+      "period": "Resurrection",
+      "title": "Two disciples meet Jesus on the road to Emmaus",
+      "summary": "Two disciples walking toward Emmaus discuss the events. Jesus joins them, expounds the Scriptures, and is recognized when He breaks bread, after which He disappears.",
+      "accounts": [
+        {
+          "book": "Mark",
+          "reference": "16:12-13",
+          "note": "Compressed report of an appearance to two as they walked in the country."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:13-35",
+          "note": "The full narrative, naming Cleopas and noting the other disciple."
+        }
+      ],
+      "harmonization": "Mark's longer ending gives only a summary; Luke supplies the fuller account. There is no material contradiction, though the precise identity of the second disciple is unnamed in Luke."
+    },
+    {
+      "id": "live-jesus-appears-to-the-eleven-in-jerusalem",
+      "order": 7,
+      "period": "Resurrection",
+      "title": "Jesus appears to the Eleven in Jerusalem",
+      "summary": "That evening Jesus stands among the disciples in Jerusalem, shows His hands and side, eats fish, and opens their minds to the Scriptures. He gives them peace and sends them as witnesses.",
+      "accounts": [
+        {
+          "book": "Mark",
+          "reference": "16:14",
+          "note": "A compressed appearance to the Eleven at a meal, with a rebuke for unbelief."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:36-49",
+          "note": "Includes the fish-eating proof and the opening of the Scriptures."
+        },
+        {
+          "book": "John",
+          "reference": "20:19-23",
+          "note": "Emphasizes peace, the showing of hands and side, and the gift of the Holy Spirit."
+        }
+      ],
+      "harmonization": "These accounts describe the same Jerusalem evening appearance with different emphases. Mark's longer ending condenses; Luke stresses physical proof and Scripture fulfillment; John stresses the Spirit-breathing commission. The differing details complement rather than contradict."
+    },
+    {
+      "id": "live-thomas-sees-the-risen-jesus-eight-days-later",
+      "order": 8,
+      "period": "Resurrection",
+      "title": "Thomas sees the risen Jesus eight days later",
+      "summary": "Thomas, absent at the first Jerusalem appearance, refuses to believe without seeing. Eight days later Jesus appears again and invites him to touch His hands and side, and Thomas confesses Him as Lord and God.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "20:24-29",
+          "note": "Unique to John."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-appears-to-seven-disciples-by-the-sea-of-tiberias",
+      "order": 9,
+      "period": "Resurrection",
+      "title": "Jesus appears to seven disciples by the Sea of Tiberias",
+      "summary": "Peter and six others go fishing and catch nothing until Jesus directs them. They haul in a great catch, share breakfast with Him, and Peter is restored with a threefold commission to feed Christ's sheep.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "21:1-25",
+          "note": "Unique to John; includes the miraculous catch and Peter's restoration."
+        }
+      ],
+      "harmonization": "This is best read as a distinct Galilean appearance, not the same as the Jerusalem evening appearances. The exact chronology relative to the mountain commissioning is not specified, but both are located in Galilee."
+    },
+    {
+      "id": "live-great-commission-on-a-mountain-in-galilee",
+      "order": 10,
+      "period": "Resurrection",
+      "title": "The Great Commission on a mountain in Galilee",
+      "summary": "The eleven disciples meet Jesus on a designated mountain in Galilee. He declares His universal authority and commissions them to make disciples of all nations, baptizing and teaching.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "28:16-20",
+          "note": "The clearest mountain setting and fullest triadic baptismal formula."
+        },
+        {
+          "book": "Mark",
+          "reference": "16:15-18",
+          "note": "A compressed commissioning to preach the gospel to every creature, with promised signs; the longer ending does not specify the location."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew gives a specific Galilean mountain appearance. Mark's longer ending summarizes the risen Lord's commissioning without fixing geography. Since the Gospels select and arrange material differently, these can be understood as the same broad commissioning or as overlapping summary accounts. The apparent tension between Jerusalem sendings (Luke, John) and the Galilean sending (Matthew) is best resolved by recognizing multiple appearances over forty days, with the Galilean commissioning culminating the period."
+    },
+    {
+      "id": "live-ascension-from-bethany",
+      "order": 11,
+      "period": "Resurrection",
+      "title": "The ascension from Bethany",
+      "summary": "After final instructions, Jesus leads the disciples out toward Bethany, blesses them, and is taken up into heaven. They return to Jerusalem with joy, worshiping and praising God.",
+      "accounts": [
+        {
+          "book": "Mark",
+          "reference": "16:19",
+          "note": "States that He was taken up into heaven and sat at the right hand of God."
+        },
+        {
+          "book": "Luke",
+          "reference": "24:50-53",
+          "note": "Locates the departure near Bethany and records the disciples' joyful return to Jerusalem."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Acts",
+          "reference": "1:1-11",
+          "kind": "commentary",
+          "note": "Luke's sequel gives the forty-day span and the Mount of Olives setting."
+        },
+        {
+          "book": "Psalms",
+          "reference": "110:1",
+          "kind": "prophecy",
+          "note": "The enthronement at the right hand, applied to Jesus in Acts 2:34-35."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke's Gospel compresses the ending and does not mention the forty-day interval; Acts 1:3 fills that in. Bethany is on the Mount of Olives, so the two location notices are compatible. The ascension is therefore best placed after repeated appearances over forty days, with Acts providing the fuller chronology. The precise relationship between Mark's brief ending and Luke's account is disputed in detail, but both affirm the ascension."
+    },
+    {
+      "id": "john-ministry",
+      "order": 1,
+      "period": "Preparation",
+      "title": "The ministry of John the Baptist",
+      "summary": "John, the predicted wilderness messenger, preaches repentance and baptizes in the Jordan, calling Israel to bear fruit and announcing the mightier One who will baptize with the Holy Spirit and fire. A delegation from Jerusalem questions him; he denies being the Christ, Elijah, or the Prophet, and identifies himself as Isaiah's wilderness voice preparing the Lord's way.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "3:1-12",
+          "note": "Camel-hair garment, locusts and wild honey; addresses Pharisees and Sadducees; winnowing-fork image."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:1-8",
+          "note": "Opens with the Isaiah citation and gives the briefest summary of John's appearance and message."
+        },
+        {
+          "book": "Luke",
+          "reference": "3:1-20",
+          "note": "Dated to the fifteenth year of Tiberius; includes ethical instructions to crowds, tax collectors, and soldiers; vv. 19-20 anticipate Herod's later imprisonment of John."
+        },
+        {
+          "book": "John",
+          "reference": "1:19-28",
+          "note": "Priests and Levites from Jerusalem question him at Bethany beyond the Jordan; he denies the messianic titles and quotes Isaiah."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "40:3",
+          "kind": "quotation",
+          "note": "The wilderness voice; quoted in Matthew 3:3, Mark 1:3, Luke 3:4, and John 1:23."
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "prophecy",
+          "note": "The messenger who prepares the way; Mark 1:2 and Luke 7:27 apply it to John."
+        },
+        {
+          "book": "Malachi",
+          "reference": "4:5",
+          "kind": "prophecy",
+          "note": "Elijah promised before the Day of the LORD; John's attire echoes Elijah, though he denies being Elijah in John 1:21."
+        },
+        {
+          "book": "II Kings",
+          "reference": "1:8",
+          "kind": "echo",
+          "note": "Elijah described by his hairy garment and leather belt, resembling John's dress."
+        },
+        {
+          "book": "Leviticus",
+          "reference": "11:22",
+          "kind": "commentary",
+          "note": "Locusts are among the clean flying creatures, explaining John's diet."
+        },
+        {
+          "book": "Matthew",
+          "reference": "11:11-14",
+          "kind": "commentary",
+          "note": "Jesus identifies John as the Elijah who was to come."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Luke 3:19-20 gives a retrospective notice of Herod's later imprisonment of John, while John 3:24 explicitly says John had not yet been imprisoned during the early Judean ministry. Historically these notices are not simultaneous with Luke 3:1-18; Luke summarizes the outcome of John's rebuke of Herod. John 1:19-28 is a distinct dialogue supplementing, not contradicting, the synoptic summary."
+    },
+    {
+      "id": "baptism-jesus",
+      "order": 2,
+      "period": "Preparation",
+      "title": "The baptism of Jesus",
+      "summary": "Jesus comes from Galilee to the Jordan and is baptized by John. The Spirit descends on Him in bodily form like a dove, and the heavenly voice declares Him the beloved Son. John later testifies that this identifies Jesus as the Lamb of God and the One who baptizes with the Holy Spirit.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "3:13-17",
+          "note": "John protests; Jesus answers that it is fitting to fulfill all righteousness."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:9-11",
+          "note": "Briefest account; the heavens break open and the voice speaks directly to Jesus."
+        },
+        {
+          "book": "Luke",
+          "reference": "3:21-22",
+          "note": "Jesus is praying; the Spirit appears in bodily form; the genealogy follows."
+        },
+        {
+          "book": "John",
+          "reference": "1:29-34",
+          "note": "John's retrospective testimony across the following days, not a narrative of the baptism itself."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "11:2",
+          "kind": "prophecy",
+          "note": "The Spirit rests on the Branch from Jesse."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "42:1",
+          "kind": "quotation",
+          "note": "My Chosen One in whom My soul delights; echoed by the heavenly voice."
+        },
+        {
+          "book": "Psalms",
+          "reference": "2:7",
+          "kind": "echo",
+          "note": "You are My Son; the royal messianic formula behind the voice."
+        },
+        {
+          "book": "Genesis",
+          "reference": "1:2",
+          "kind": "echo",
+          "note": "The Spirit hovering over the waters; the baptism scene evokes a new creation."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "John 1:31 and 1:33 say John 'did not know Him,' while Matthew 3:14 has John trying to prevent the baptism, implying prior awareness. Harmonization: John knew Jesus as a relative and as the expected Messiah, but did not know for certain that Jesus was the Messiah until the Spirit descended and remained on Him (John 1:32-33). Matthew's protest reflects that partial knowledge and is resolved by Jesus' command to fulfill all righteousness. John also narrates the aftermath in 'next day' scenes (1:29, 35, 43), whereas the Synoptics narrate the event itself."
+    },
+    {
+      "id": "temptation",
+      "order": 3,
+      "period": "Preparation",
+      "title": "The temptation in the wilderness",
+      "summary": "Led by the Spirit into the wilderness after His baptism, Jesus fasts forty days and is tempted by the devil: to make stones bread, to test God at the temple, and to worship Satan for the kingdoms. He answers each with Scripture; the devil departs and angels minister to Him.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "4:1-11",
+          "note": "Three full dialogues; the devil leaves and angels come."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:12-13",
+          "note": "Summary only: forty days, wild animals, angels ministering."
+        },
+        {
+          "book": "Luke",
+          "reference": "4:1-13",
+          "note": "Ends with the devil leaving Him 'until an opportune time.'"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Deuteronomy",
+          "reference": "8:3",
+          "kind": "quotation",
+          "note": "Quoted by Jesus in Matthew 4:4 and Luke 4:4."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "6:16",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 4:7 and Luke 4:12."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "6:13",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 4:10 and Luke 4:8."
+        },
+        {
+          "book": "Psalms",
+          "reference": "91:11-12",
+          "kind": "quotation",
+          "note": "The devil quotes it in Matthew 4:6 and Luke 4:10-11."
+        },
+        {
+          "book": "Genesis",
+          "reference": "3:1-6",
+          "kind": "echo",
+          "note": "The serpent's twisting of God's word; Jesus reverses the earlier failure by answering from Scripture."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew orders the temple temptation second and the mountain third (4:5-10), while Luke orders the mountain second and the temple third (4:5-12). One order preserves chronology; the other arranges the material topically, a legitimate ancient practice. It is disputed which is chronological. Many hold Luke's order to be chronological because his final scene links to the devil's departure 'until an opportune time,' and because Matthew groups the two challenges beginning 'If You are the Son of God.' The content of each temptation is identical in both Gospels."
+    },
+    {
+      "id": "first-disciples",
+      "order": 4,
+      "period": "Preparation",
+      "title": "Andrew and Simon follow Jesus",
+      "summary": "As John testifies, Andrew and another disciple follow Jesus, ask where He is staying, and spend the day with Him. Andrew then finds his brother Simon and brings him to Jesus, who renames him Cephas, that is, Peter.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "1:35-42",
+          "note": "The other disciple is likely the author; Andrew is named explicitly and brings Simon."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Matthew",
+          "reference": "4:18-22",
+          "kind": "commentary",
+          "note": "A later, distinct call beside the Sea of Galilee; John records the first personal encounter, not the same scene."
+        }
+      ]
+    },
+    {
+      "id": "philip-nathanael",
+      "order": 5,
+      "period": "Preparation",
+      "title": "Philip and Nathanael",
+      "summary": "Jesus calls Philip, who brings Nathanael from Cana, skeptical that anything good can come from Nazareth. Jesus reveals supernatural knowledge of Nathanael, who confesses Him as Son of God and King of Israel. Jesus promises greater sight, echoing Jacob's ladder.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "1:43-51",
+          "note": "Philip is from Bethsaida; Nathanael is promised that he will see heaven open."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Genesis",
+          "reference": "28:12",
+          "kind": "echo",
+          "note": "Jacob's ladder with angels ascending and descending; Jesus applies it to Himself in John 1:51."
+        }
+      ]
+    },
+    {
+      "id": "cana-wedding",
+      "order": 6,
+      "period": "Preparation",
+      "title": "The wedding at Cana",
+      "summary": "At a wedding in Cana, Jesus turns six jars of purification water into fine wine, His first sign, revealing His glory and leading His disciples to believe. He then goes down to Capernaum briefly with His mother, brothers, and disciples.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "2:1-12",
+          "note": "The 'third day' likely counts from the calling scenes; the master of the banquet notes the unusual quality of the wine."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "62:5",
+          "kind": "echo",
+          "note": "Bridegroom rejoicing over bride; messianic wedding imagery."
+        },
+        {
+          "book": "Psalms",
+          "reference": "104:15",
+          "kind": "echo",
+          "note": "Wine that gladdens the human heart; the sign is an abundance of the good gift."
+        },
+        {
+          "book": "John",
+          "reference": "7:39",
+          "kind": "commentary",
+          "note": "The 'hour' motif; the Spirit is given after Jesus is glorified."
+        },
+        {
+          "book": "John",
+          "reference": "4:46",
+          "kind": "commentary",
+          "note": "The narrator later recalls Cana as the place of the water-to-wine sign."
+        }
+      ]
+    },
+    {
+      "id": "nicodemus",
+      "order": 7,
+      "period": "Preparation",
+      "title": "Jesus teaches Nicodemus",
+      "summary": "In Jerusalem at Passover many believe because of signs, but Jesus does not entrust Himself to them. Nicodemus, a Pharisee leader, comes at night and is taught that one must be born of water and Spirit, that the Son of Man must be lifted up like the bronze serpent, and that God gave His Son so believers may have eternal life.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "2:23-3:21",
+          "note": "2:23-25 gives the setting; the nighttime dialogue begins at 3:1. Whether 3:16-21 are Jesus' words or the evangelist's comment is debated."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Numbers",
+          "reference": "21:8-9",
+          "kind": "quotation",
+          "note": "The bronze serpent lifted up; quoted by Jesus in John 3:14."
+        },
+        {
+          "book": "Ezekiel",
+          "reference": "36:25-27",
+          "kind": "echo",
+          "note": "Clean water, a new heart, and the Spirit; the background of being born of water and Spirit."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "44:3",
+          "kind": "echo",
+          "note": "Water poured on the thirsty land and the Spirit on descendants."
+        },
+        {
+          "book": "John",
+          "reference": "7:50",
+          "kind": "commentary",
+          "note": "Nicodemus later speaks cautiously on Jesus' behalf."
+        },
+        {
+          "book": "John",
+          "reference": "19:39",
+          "kind": "commentary",
+          "note": "Nicodemus appears again at Jesus' burial with myrrh and aloes."
+        }
+      ]
+    },
+    {
+      "id": "john-testimony",
+      "order": 8,
+      "period": "Preparation",
+      "title": "John's final testimony",
+      "summary": "Jesus' disciples baptize in the Judean countryside while John baptizes at Aenon. A dispute over ceremonial washing prompts John's disciples to complain that everyone is going to Jesus. John rejoices like the bridegroom's friend, declares that Jesus must increase and he must decrease, and affirms that the Father has placed all things in the Son's hands, with eternal life for believers.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "3:22-36",
+          "note": "John's speech; 3:31-36 may include the evangelist's own comment. The parenthetical note in 3:24 is important for chronology."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Hosea",
+          "reference": "2:19-20",
+          "kind": "echo",
+          "note": "Bridegroom imagery for the LORD and His people, applied by John to Jesus."
+        },
+        {
+          "book": "John",
+          "reference": "1:26-27",
+          "kind": "commentary",
+          "note": "Earlier testimony about the One standing among them."
+        },
+        {
+          "book": "John",
+          "reference": "5:33-35",
+          "kind": "commentary",
+          "note": "Jesus calls John a lamp that burned and gave light."
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1",
+          "kind": "prophecy",
+          "note": "The messenger sent ahead of the Lord."
+        }
+      ]
+    },
+    {
+      "id": "samaritan-woman",
+      "order": 9,
+      "period": "Preparation",
+      "title": "The Samaritan woman at the well",
+      "summary": "Passing through Samaria, Jesus rests at Jacob's well and speaks with a Samaritan woman about living water, her five husbands, worship in spirit and truth, and Himself as Messiah. She brings the town; many Samaritans believe after hearing Him for two days and call Him Savior of the world.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "4:1-42",
+          "note": "Jesus leaves Judea because the Pharisees are aware of His growing ministry; His disciples had gone to buy food."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Genesis",
+          "reference": "33:19",
+          "kind": "commentary",
+          "note": "Jacob's plot of ground, which explains the tradition attached to the well."
+        },
+        {
+          "book": "Joshua",
+          "reference": "24:32",
+          "kind": "commentary",
+          "note": "Joseph's bones were buried on that plot, further grounding the site."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "12:5-14",
+          "kind": "commentary",
+          "note": "The LORD's chosen place for worship, the issue behind the woman's question about Mt. Gerizim versus Jerusalem."
+        },
+        {
+          "book": "II Kings",
+          "reference": "17:24-41",
+          "kind": "commentary",
+          "note": "The mixed population and syncretistic worship of Samaria, explaining Jewish-Samaritan tension."
+        },
+        {
+          "book": "Psalms",
+          "reference": "42:1-2",
+          "kind": "echo",
+          "note": "The soul thirsting for the living God; Jesus offers living water."
+        },
+        {
+          "book": "John",
+          "reference": "2:19",
+          "kind": "echo",
+          "note": "The temple saying; Jesus is the true sanctuary of worship."
+        }
+      ]
+    },
+    {
+      "id": "nobleman-son",
+      "order": 10,
+      "period": "Preparation",
+      "title": "The healing of the nobleman's son",
+      "summary": "After two days in Samaria Jesus returns to Galilee, where Galileans welcome Him because they saw His Jerusalem signs. At Cana a royal official from Capernaum begs Him to heal his dying son. Jesus declares the boy lives; the official believes, learns the fever left at the seventh hour, and his whole household believes. John calls it the second sign in Galilee.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "4:43-54",
+          "note": "The official is likely a Herodian or Roman official; 'your son will live' is the key word."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "John",
+          "reference": "2:11",
+          "kind": "commentary",
+          "note": "The first sign at Cana; this is explicitly numbered the second."
+        },
+        {
+          "book": "Matthew",
+          "reference": "8:5-13",
+          "kind": "commentary",
+          "note": "A distinct Capernaum healing (the centurion's servant). Differences in participants, location, and method caution against conflating them."
+        },
+        {
+          "book": "Luke",
+          "reference": "7:1-10",
+          "kind": "commentary",
+          "note": "The same centurion account as Matthew, not the nobleman's son."
+        }
+      ]
+    },
+    {
+      "id": "return-galilee",
+      "order": 1,
+      "period": "Galilean ministry",
+      "title": "Jesus returns to Galilee and preaches",
+      "summary": "After John's arrest, Jesus withdraws to Galilee, makes Capernaum His base, and proclaims that the kingdom is near and that people must repent and believe.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "4:12-17",
+          "note": "Withdrawal after John's imprisonment; Capernaum as base; Isaiah 9:1-2 is quoted."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:14-15",
+          "note": "After John's arrest; summary of Jesus' proclamation: the time is fulfilled, the kingdom is near, repent and believe."
+        },
+        {
+          "book": "Luke",
+          "reference": "4:14-15",
+          "note": "Return in the power of the Spirit; teaching in the synagogues with widespread acclaim."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "9:1-2",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 4:15-16 about light dawning in Galilee."
+        }
+      ]
+    },
+    {
+      "id": "nazareth-rejection",
+      "order": 2,
+      "period": "Galilean ministry",
+      "title": "Rejected at Nazareth",
+      "summary": "Jesus teaches in the Nazareth synagogue and is rejected. Luke records the Isaiah reading and a violent attempt to throw Him from a cliff; Matthew and Mark emphasize the town's unbelief and the few miracles done there.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "4:16-30",
+          "note": "Inaugural synagogue reading from Isaiah 61; the crowd turns violent, but Jesus passes through."
+        },
+        {
+          "book": "Matthew",
+          "reference": "13:54-58",
+          "note": "After the parables; the hometown questions His wisdom and family; unbelief limits miracles."
+        },
+        {
+          "book": "Mark",
+          "reference": "6:1-6",
+          "note": "Sabbath teaching; He is called the carpenter, son of Mary; He heals only a few."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "61:1-2",
+          "kind": "quotation",
+          "note": "Read by Jesus in Luke 4:18-19."
+        },
+        {
+          "book": "I Kings",
+          "reference": "17:9",
+          "kind": "echo",
+          "note": "Elijah sent to the widow of Zarephath, cited by Jesus in Luke 4:25-26."
+        },
+        {
+          "book": "II Kings",
+          "reference": "5:14",
+          "kind": "echo",
+          "note": "Naaman the Syrian cleansed, cited by Jesus in Luke 4:27."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The accounts differ in placement and emphasis. Luke puts the Nazareth visit at the start of the Galilean ministry, and Luke 4:23 already mentions Capernaum, while Matthew and Mark place a Nazareth rejection much later. Some interpreters posit two visits; others, more plausibly, take Luke's order as topical or compressed and Matthew/Mark as the later chronological setting. The question is disputed."
+    },
+    {
+      "id": "call-first-disciples",
+      "order": 3,
+      "period": "Galilean ministry",
+      "title": "The call of Simon, Andrew, James and John",
+      "summary": "By the Sea of Galilee Jesus calls four fishermen to follow Him. Luke expands the scene with teaching from Simon's boat and a miraculous catch of fish.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "4:18-22",
+          "note": "Immediate call; Simon and Andrew leave nets, and James and John leave boat and father."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:16-20",
+          "note": "Same sequence; James and John leave Zebedee with the hired men."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:1-11",
+          "note": "Teaching from Simon's boat; the great catch; Peter confesses sinfulness; 'from now on you will catch men.'"
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "These are best read as one decisive call, with Luke giving a fuller scene and Matthew/Mark summarizing it. Luke's placement after the Capernaum synagogue may reflect topical arrangement or a later moment in the same call narrative. John 1:40-42 records an earlier encounter with Simon, not this call. Chronology is disputed."
+    },
+    {
+      "id": "capernaum-demoniac",
+      "order": 4,
+      "period": "Galilean ministry",
+      "title": "The demoniac in the Capernaum synagogue",
+      "summary": "On the Sabbath in Capernaum, Jesus teaches with authority and casts an unclean spirit out of a man, astonishing the witnesses.",
+      "accounts": [
+        {
+          "book": "Mark",
+          "reference": "1:21-28",
+          "note": "The spirit calls Him the Holy One of God; Jesus rebukes it; the news spreads through Galilee."
+        },
+        {
+          "book": "Luke",
+          "reference": "4:31-37",
+          "note": "Parallel account; the demon throws the man down but does not harm him."
+        }
+      ]
+    },
+    {
+      "id": "peters-mother-in-law",
+      "order": 5,
+      "period": "Galilean ministry",
+      "title": "Healing Peter's mother-in-law",
+      "summary": "Jesus leaves the synagogue and heals Simon's mother-in-law. At sunset He heals many and drives out demons, which Matthew cites as fulfillment of Isaiah 53:4.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "8:14-17",
+          "note": "He touches her hand; evening healings; Isaiah 53:4 applied to Jesus."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:29-34",
+          "note": "With James and John; the fever leaves; many healed; demons silenced because they knew Him."
+        },
+        {
+          "book": "Luke",
+          "reference": "4:38-41",
+          "note": "He rebukes the fever; demons cry 'Son of God' but are silenced."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "53:4",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 8:17: He took our infirmities and carried our diseases."
+        }
+      ]
+    },
+    {
+      "id": "galilee-tour",
+      "order": 6,
+      "period": "Galilean ministry",
+      "title": "The preaching tour of Galilee",
+      "summary": "Jesus rises early to pray and then moves through the region preaching in synagogues and casting out demons. Matthew summarizes the healing ministry; Mark says Galilee; Luke says Judea.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "4:23-25",
+          "note": "Summary of teaching, preaching the gospel of the kingdom, and healing; crowds from many regions."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:35-39",
+          "note": "Prayer in a solitary place; He must preach elsewhere too; He travels throughout Galilee."
+        },
+        {
+          "book": "Luke",
+          "reference": "4:42-44",
+          "note": "The crowds try to keep Him; He must preach in other towns; He preaches in the synagogues of Judea."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew and Mark focus on Galilee, while Luke says Judea. Luke may use Judea broadly for Jewish territory, or the tour may have extended into Judean synagogues; it is also possible that Luke's order summarizes a wider circuit. The exact geography is disputed, but the ministry of preaching and healing is the same."
+    },
+    {
+      "id": "cleansing-leper",
+      "order": 7,
+      "period": "Galilean ministry",
+      "title": "The cleansing of a leper",
+      "summary": "A leper begs Jesus to make him clean. Jesus touches him, heals him, and sends him to show himself to the priest and offer what Moses commanded.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "8:1-4",
+          "note": "Placed after the Sermon on the Mount; crowds follow; the command to tell no one and to go to the priest."
+        },
+        {
+          "book": "Mark",
+          "reference": "1:40-45",
+          "note": "Jesus is moved with compassion; stern warning; the man spreads the news, so Jesus stays outside towns."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:12-16",
+          "note": "The man is covered with leprosy; Jesus touches and cleanses him; crowds gather, and Jesus withdraws to pray."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "14:1-32",
+          "kind": "echo",
+          "note": "The law for cleansing a leper, which Jesus tells the man to have the priest administer."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "This is the same event, but Matthew groups it with other miracles after the Sermon rather than fixing strict chronology. Mark and Luke place it earlier in the Galilean sequence. Matthew's arrangement is topical, not contradictory."
+    },
+    {
+      "id": "healing-paralytic",
+      "order": 8,
+      "period": "Galilean ministry",
+      "title": "The paralytic lowered through the roof",
+      "summary": "In Capernaum, men lower a paralytic through the roof. Jesus forgives his sins and heals him, claiming that the Son of Man has authority on earth to forgive sins.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "9:1-8",
+          "note": "Jesus is in His own town; seeing their faith, He forgives and heals; the crowd glorifies God."
+        },
+        {
+          "book": "Mark",
+          "reference": "2:1-12",
+          "note": "Four men uncover the roof; scribes accuse blasphemy; Jesus claims Son of Man authority."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:17-26",
+          "note": "Pharisees and teachers from many places present; the man is lowered through the tiles; all glorify God."
+        }
+      ]
+    },
+    {
+      "id": "call-matthew",
+      "order": 9,
+      "period": "Galilean ministry",
+      "title": "The call of Matthew",
+      "summary": "Jesus calls a tax collector from his booth. He follows and hosts a meal with tax collectors and sinners, and Jesus defends His mission by quoting Hosea 6:6.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "9:9-13",
+          "note": "The tax collector is called Matthew; Jesus quotes Hosea: I desire mercy, not sacrifice."
+        },
+        {
+          "book": "Mark",
+          "reference": "2:13-17",
+          "note": "The tax collector is called Levi son of Alphaeus; the scribes of the Pharisees question the disciples."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:27-32",
+          "note": "Called Levi; a great banquet is held; Pharisees and scribes complain."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Hosea",
+          "reference": "6:6",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 9:13: I desire mercy, not sacrifice."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The tax booth, the immediate following, and the banquet identify one event. Levi is most likely another name for Matthew, just as Simon is Peter. Matthew's Gospel uses his apostolic name. Some have proposed two distinct tax collectors, but the parallel structure favors one man. The identification is disputed."
+    },
+    {
+      "id": "question-fasting",
+      "order": 10,
+      "period": "Galilean ministry",
+      "title": "The question about fasting",
+      "summary": "John's disciples and the Pharisees ask why Jesus' disciples do not fast. Jesus answers with the bridegroom saying and the parables of the patch and the wineskins.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "9:14-17",
+          "note": "John's disciples ask; bridegroom, unshrunk cloth, and wineskins."
+        },
+        {
+          "book": "Mark",
+          "reference": "2:18-22",
+          "note": "John's disciples and the Pharisees were fasting; the same three sayings."
+        },
+        {
+          "book": "Luke",
+          "reference": "5:33-39",
+          "note": "Pharisees and scribes ask; Luke adds the saying that old wine is preferred."
+        }
+      ]
+    },
+    {
+      "id": "sabbath-grain",
+      "order": 11,
+      "period": "Galilean ministry",
+      "title": "Plucking grain on the Sabbath",
+      "summary": "Jesus' disciples pluck grain on the Sabbath. When the Pharisees object, Jesus appeals to David and the showbread, to the priests' temple work, and to Hosea 6:6, declaring Himself Lord of the Sabbath.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "12:1-8",
+          "note": "Pharisees accuse; Jesus cites David, the priests, and Hosea 6:6."
+        },
+        {
+          "book": "Mark",
+          "reference": "2:23-28",
+          "note": "Disciples pick grain; Jesus cites David and Abiathar; the Sabbath was made for man."
+        },
+        {
+          "book": "Luke",
+          "reference": "6:1-5",
+          "note": "Disciples rub grain in their hands; Jesus cites David; the Son of Man is Lord of the Sabbath."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Samuel",
+          "reference": "21:1-6",
+          "kind": "echo",
+          "note": "David and the consecrated bread, cited by Jesus in all three Gospels."
+        },
+        {
+          "book": "Leviticus",
+          "reference": "24:5-9",
+          "kind": "echo",
+          "note": "The showbread was lawful only for the priests, which Jesus' argument assumes."
+        },
+        {
+          "book": "Hosea",
+          "reference": "6:6",
+          "kind": "quotation",
+          "note": "Quoted in Matthew 12:7: I desire mercy, not sacrifice."
+        }
+      ]
+    },
+    {
+      "id": "withered-hand",
+      "order": 12,
+      "period": "Galilean ministry",
+      "title": "The man with a withered hand",
+      "summary": "On a Sabbath in the synagogue, Jesus restores a man's withered hand and defends doing good on the Sabbath. The Pharisees respond with hostility and plot against Him.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "12:9-14"
+        },
+        {
+          "book": "Mark",
+          "reference": "3:1-6",
+          "note": "Mark adds that the Herodians joined the plot."
+        },
+        {
+          "book": "Luke",
+          "reference": "6:6-11",
+          "note": "Luke specifies the right hand and says the scribes and Pharisees were enraged."
+        }
+      ]
+    },
+    {
+      "id": "choosing-twelve",
+      "order": 13,
+      "period": "Galilean ministry",
+      "title": "The choosing of the Twelve",
+      "summary": "After a night of prayer, Jesus selects twelve disciples to be apostles, to accompany Him, to preach, and to have authority over demons.",
+      "accounts": [
+        {
+          "book": "Mark",
+          "reference": "3:13-19"
+        },
+        {
+          "book": "Luke",
+          "reference": "6:12-16"
+        },
+        {
+          "book": "Matthew",
+          "reference": "10:1-4",
+          "note": "Matthew lists the Twelve at their later sending; he does not narrate the selection itself."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Mark and Luke place the selection earlier in the Galilean ministry, while Matthew's list belongs to the subsequent mission charge. The lists agree in substance, with minor name variations (Thaddaeus / Judas son of James). This is best explained by Matthew's thematic arrangement rather than a second selection."
+    },
+    {
+      "id": "sermon-mount",
+      "order": 14,
+      "period": "Galilean ministry",
+      "title": "The Sermon on the Mount",
+      "summary": "Jesus teaches His disciples and the crowds about the ethics of the kingdom, including the Beatitudes, the fulfillment of the Law, prayer, fasting, treasure, and the narrow gate.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "5:1-7:29",
+          "note": "The extended discourse delivered on a mountain."
+        },
+        {
+          "book": "Luke",
+          "reference": "6:20-49",
+          "note": "A shorter parallel discourse with a 'level place' setting and matching core material."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "61:1-2",
+          "kind": "prophecy",
+          "note": "Good news to the poor - Luke quotes it at Nazareth."
+        },
+        {
+          "book": "Romans",
+          "reference": "8:3-4",
+          "kind": "commentary",
+          "note": "The righteous requirement fulfilled in us."
+        },
+        {
+          "book": "James",
+          "reference": "2:8",
+          "kind": "commentary",
+          "note": "The royal law: love your neighbor."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Many interpreters identify Luke's shorter sermon as a parallel version of the same core teaching; others judge it a distinct but overlapping discourse. Matthew expands and arranges the material, while Luke preserves a more compact form. The setting terms ('mountain' vs 'level place') may reflect different vantage points or editorial compression. The question is disputed."
+    },
+    {
+      "id": "centurion-servant",
+      "order": 15,
+      "period": "Galilean ministry",
+      "title": "Healing the centurion's servant",
+      "summary": "A Gentile centurion asks Jesus to heal his paralyzed servant, expressing remarkable faith in Jesus' authority. The servant is healed at a distance.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "8:5-13",
+          "note": "The centurion appeals directly in Matthew's compressed narrative."
+        },
+        {
+          "book": "Luke",
+          "reference": "7:1-10",
+          "note": "Jewish elders and then friends act as intermediaries; the servant is highly valued."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew compresses the scene by narrating the centurion's request directly, while Luke gives the fuller diplomatic sequence. Both agree that the Gentile centurion's faith is commended and the servant is healed at a distance. This is not a contradiction."
+    },
+    {
+      "id": "widows-son-nain",
+      "order": 16,
+      "period": "Galilean ministry",
+      "title": "Raising the widow's son at Nain",
+      "summary": "At the town gate of Nain, Jesus raises the only son of a widow, giving him back to his mother. The crowd glorifies God and calls Jesus a great prophet.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "7:11-17"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "I Kings",
+          "reference": "17:17-24",
+          "kind": "echo",
+          "note": "Elijah raises the widow's son."
+        }
+      ]
+    },
+    {
+      "id": "johns-question",
+      "order": 17,
+      "period": "Galilean ministry",
+      "title": "John's question from prison",
+      "summary": "John the Baptist sends disciples to ask whether Jesus is the Coming One. Jesus answers by pointing to His works and then testifies about John.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "11:2-19"
+        },
+        {
+          "book": "Luke",
+          "reference": "7:18-35"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "35:5-6",
+          "kind": "prophecy",
+          "note": "Then the eyes of the blind shall be opened."
+        },
+        {
+          "book": "Isaiah",
+          "reference": "61:1",
+          "kind": "prophecy",
+          "note": "Good news to the poor."
+        }
+      ]
+    },
+    {
+      "id": "sinful-woman-anoints",
+      "order": 18,
+      "period": "Galilean ministry",
+      "title": "The sinful woman anoints Jesus",
+      "summary": "At the house of Simon the Pharisee, a sinful woman weeps over Jesus' feet, wipes them with her hair, and anoints them. Jesus forgives her and teaches Simon about love and debt.",
+      "accounts": [
+        {
+          "book": "Luke",
+          "reference": "7:36-50"
+        }
+      ]
+    },
+    {
+      "id": "parable-sower",
+      "order": 19,
+      "period": "Galilean ministry",
+      "title": "The parable of the sower",
+      "summary": "Jesus tells the parable of the sower and explains it to His disciples: the seed is the word of God, and the soils represent different responses to it.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "13:1-23"
+        },
+        {
+          "book": "Mark",
+          "reference": "4:1-20"
+        },
+        {
+          "book": "Luke",
+          "reference": "8:4-15"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "6:9-10",
+          "kind": "quotation",
+          "note": "Jesus quotes it for why he teaches in parables."
+        }
+      ]
+    },
+    {
+      "id": "stilling-storm",
+      "order": 20,
+      "period": "Galilean ministry",
+      "title": "Stilling the storm",
+      "summary": "While crossing the Sea of Galilee, Jesus sleeps during a violent storm. After the disciples wake Him, He rebukes the wind and sea, and there is perfect calm.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "8:23-27"
+        },
+        {
+          "book": "Mark",
+          "reference": "4:35-41"
+        },
+        {
+          "book": "Luke",
+          "reference": "8:22-25"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Psalms",
+          "reference": "107:29",
+          "kind": "quotation",
+          "note": "He makes the storm calm."
+        },
+        {
+          "book": "Psalms",
+          "reference": "89:9",
+          "kind": "quotation",
+          "note": "You rule the raging of the sea."
+        }
+      ]
+    },
+    {
+      "id": "gerasene-demoniac",
+      "order": 21,
+      "period": "Galilean ministry",
+      "title": "The Gerasene demoniac",
+      "summary": "Across the sea, Jesus encounters a demon-possessed man living among the tombs. He drives the legion of demons into a herd of pigs, and the man is restored and sent to proclaim what God did for him.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "8:28-34",
+          "note": "Two demon-possessed men; the region is called Gadarenes."
+        },
+        {
+          "book": "Mark",
+          "reference": "5:1-20",
+          "note": "One prominent man named Legion; 2,000 pigs; region of the Gerasenes."
+        },
+        {
+          "book": "Luke",
+          "reference": "8:26-39",
+          "note": "One man; the demons beg not to go into the Abyss; region of the Gerasenes."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew reports two possessed men, while Mark and Luke focus on the more prominent one who speaks and is later commissioned. The geography varies by textual tradition (Gadarenes/Gerasenes/Gergesenes), referring to the Decapolis side of the Sea of Galilee. The accounts agree on the exorcism, the pigs, and the townspeople's fear."
+    },
+    {
+      "id": "jairus-bleeding-woman",
+      "order": 22,
+      "period": "Galilean ministry",
+      "title": "Jairus' daughter and the bleeding woman",
+      "summary": "On the way to heal Jairus' dying daughter, Jesus heals a woman who had bled for twelve years. He then raises Jairus' daughter from death.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "9:18-26",
+          "note": "Jairus says his daughter has just died; the woman is briefly described."
+        },
+        {
+          "book": "Mark",
+          "reference": "5:21-43",
+          "note": "Jairus is named; the initial report is near death; the woman's long suffering is detailed."
+        },
+        {
+          "book": "Luke",
+          "reference": "8:40-56",
+          "note": "Jairus is named; the daughter is about twelve; Peter, John, and James are present."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Jairus first asks for help while his daughter is near death (Mark/Luke); a messenger then reports her death, which Matthew compresses into the initial request. The healing of the bleeding woman occurs en route in all three. The accounts are complementary rather than contradictory."
+    },
+    {
+      "id": "death-john-baptist",
+      "order": 23,
+      "period": "Galilean ministry",
+      "title": "The death of John the Baptist",
+      "summary": "Herod the tetrarch hears of Jesus and fears that John the Baptist has risen from the dead. Mark explains Herod’s arrest of John for rebuking his union with Herodias, the birthday banquet, the daughter’s dance, the beheading, and the burial of John’s body by his disciples.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "14:1-12",
+          "note": "Herod’s fear, the flashback to John’s arrest, the banquet, the beheading, and burial."
+        },
+        {
+          "book": "Mark",
+          "reference": "6:14-29",
+          "note": "The fullest account, including Herod’s fear of John, Herodias’s grudge, the dance, and the execution."
+        },
+        {
+          "book": "Luke",
+          "reference": "9:7-9",
+          "note": "Luke does not narrate the death; he reports Herod’s perplexity and his claim, “I beheaded John.”"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Leviticus",
+          "reference": "18:16",
+          "kind": "echo",
+          "note": "John’s rebuke concerned Herod’s unlawful union with his brother’s wife."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Matthew and Mark narrate the same event with complementary detail; Mark supplies the flashback and Herod’s conflicted fear of John, while Matthew condenses it. Luke gives only the aftermath in Herod’s conscience. Herod feared John and the people, yet was trapped by his oath and guests; these motives are not mutually exclusive."
+    },
+    {
+      "id": "live-healing-at-bethesda-sabbath-controversy-and-discourse-on-the-son",
+      "order": 24,
+      "period": "Galilean ministry",
+      "title": "Healing at Bethesda, Sabbath Controversy, and Discourse on the Son",
+      "summary": "At an unnamed Jewish feast in Jerusalem, Jesus heals a man who had been an invalid for thirty-eight years at the pool of Bethesda. Because the healing occurred on the Sabbath and Jesus defends His work by claiming unity with the Father, the Jewish leaders begin persecuting Him. Jesus responds with a discourse on His authority, the future resurrection and judgment, and the witnesses that testify to Him, including John the Baptist, His works, the Father, and Moses.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "5:1-47",
+          "note": "The complete unit: the healing (1-9), the Sabbath dispute (10-18), and the discourse on the Son and His witnesses (19-47). The feast in 5:1 is not named, and its identification is disputed."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "20:8-11",
+          "kind": "echo",
+          "note": "The Sabbath command provides the background for the controversy in John 5:9-18."
+        },
+        {
+          "book": "Genesis",
+          "reference": "2:2-3",
+          "kind": "echo",
+          "note": "God's rest on the seventh day stands behind Jesus' claim that His Father is working and He is working too (John 5:17)."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "18:15",
+          "kind": "prophecy",
+          "note": "Moses foretold a prophet like himself; John 5:45-47 says Moses wrote about Jesus."
+        },
+        {
+          "book": "Daniel",
+          "reference": "12:2",
+          "kind": "prophecy",
+          "note": "The resurrection of some to everlasting life and others to shame is echoed in John 5:28-29."
+        }
+      ]
+    },
+    {
+      "id": "feeding-five-thousand",
+      "order": 25,
+      "period": "Galilean ministry",
+      "title": "The feeding of the five thousand",
+      "summary": "Jesus withdraws with His disciples to a solitary place, but a large crowd follows. He teaches and heals them, then multiplies five loaves and two fish so that all are satisfied and twelve basketfuls remain. John adds that the Passover was near and that the crowd wished to make Jesus king.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "14:13-21",
+          "note": "Jesus withdraws by boat; the crowd follows on foot; five thousand men are fed, besides women and children."
+        },
+        {
+          "book": "Mark",
+          "reference": "6:30-44",
+          "note": "Follows the return of the Twelve; the people sit in groups of hundreds and fifties."
+        },
+        {
+          "book": "Luke",
+          "reference": "9:10-17",
+          "note": "Jesus withdraws near Bethsaida; the crowd is seated in groups of about fifty."
+        },
+        {
+          "book": "John",
+          "reference": "6:1-15",
+          "note": "Adds the nearness of Passover, Philip and Andrew, the boy with five barley loaves and two fish, and the attempt to make Jesus king."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "16:4-5",
+          "kind": "echo",
+          "note": "Manna in the wilderness."
+        },
+        {
+          "book": "II Kings",
+          "reference": "4:42-44",
+          "kind": "echo",
+          "note": "Elisha feeds a hundred with loaves and has leftovers."
+        },
+        {
+          "book": "John",
+          "reference": "6:35",
+          "kind": "commentary",
+          "note": "Jesus is the bread of life."
+        }
+      ]
+    },
+    {
+      "id": "walking-water",
+      "order": 26,
+      "period": "Galilean ministry",
+      "title": "Walking on the water",
+      "summary": "During a night crossing, a strong wind batters the boat. Jesus comes to the disciples walking on the sea; they are terrified, but He identifies Himself. Matthew alone records Peter walking toward Jesus and sinking, and the confession of those in the boat.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "14:22-33",
+          "note": "Includes Peter’s request, his brief walk, his sinking, and the worshipful confession."
+        },
+        {
+          "book": "Mark",
+          "reference": "6:45-52",
+          "note": "Notes that Jesus intended to pass by them and that the disciples were astounded, their hearts hardened regarding the loaves."
+        },
+        {
+          "book": "John",
+          "reference": "6:16-21",
+          "note": "Condenses the account; the disciples take Jesus into the boat and reach the shore."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Job",
+          "reference": "9:8",
+          "kind": "echo",
+          "note": "He treads on the waves of the sea."
+        },
+        {
+          "book": "Psalms",
+          "reference": "77:19",
+          "kind": "echo",
+          "note": "Your way was through the sea."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The three accounts describe the same night. Mark’s “pass by” is best read as a revelatory overture rather than a change of destination, and John compresses the episode by emphasizing the arrival. Matthew alone preserves the Peter exchange; this is supplementary detail, not a competing account."
+    },
+    {
+      "id": "bread-of-life",
+      "order": 27,
+      "period": "Galilean ministry",
+      "title": "The bread of life discourse",
+      "summary": "The crowd seeks Jesus at Capernaum after the feeding. Jesus contrasts the manna of the wilderness with the true bread from heaven, presents Himself as the bread of life whose flesh and blood give eternal life, and warns that only the Father’s drawing enables belief. Many disciples turn away; Peter confesses that Jesus has the words of eternal life.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "6:22-71",
+          "note": "Only John records this discourse, given in the synagogue at Capernaum."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "16:4",
+          "kind": "echo",
+          "note": "Bread from heaven in the wilderness."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "8:3",
+          "kind": "quotation",
+          "note": "Man does not live by bread alone."
+        },
+        {
+          "book": "Psalms",
+          "reference": "78:24",
+          "kind": "quotation",
+          "note": "The crowd cites it: he gave them bread from heaven."
+        }
+      ]
+    },
+    {
+      "id": "syrophoenician-woman",
+      "order": 28,
+      "period": "Galilean ministry",
+      "title": "The Syrophoenician woman",
+      "summary": "Near Tyre and Sidon a woman begs Jesus to heal her demon-possessed daughter. After the disciples urge Him to send her away and Jesus speaks of the children’s bread, she humbly persists, and Jesus commends her faith and heals her daughter.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "15:21-28",
+          "note": "Calls her a Canaanite woman and expands the dialogue, including Jesus’ word about the lost sheep of Israel."
+        },
+        {
+          "book": "Mark",
+          "reference": "7:24-30",
+          "note": "Calls her a Greek, Syrophoenician by birth; Jesus is in a house and the exchange is briefer."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "49:6",
+          "kind": "prophecy",
+          "note": "A light for the nations."
+        },
+        {
+          "book": "Romans",
+          "reference": "15:8-9",
+          "kind": "commentary",
+          "note": "Christ became a servant so the Gentiles might glorify God."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "“Canaanite” is Matthew’s Jewish, Old Testament designation; “Syrophoenician” is Mark’s civic and ethnic term for the same Phoenician woman. Matthew expands the dialogue and Mark condenses it. Neither account suggests Jesus left Israel’s orbit; the healing is a sign of mercy extending beyond Israel."
+    },
+    {
+      "id": "feeding-four-thousand",
+      "order": 29,
+      "period": "Galilean ministry",
+      "title": "The feeding of the four thousand",
+      "summary": "A large crowd remains with Jesus for three days without food. He has compassion on them, takes seven loaves and a few small fish, gives thanks, and feeds the people. Seven basketfuls remain, and about four thousand men are fed, besides women and children.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "15:29-38",
+          "note": "Set on a mountain by the Sea of Galilee; seven loaves and a few fish; seven basketfuls; four thousand men plus women and children."
+        },
+        {
+          "book": "Mark",
+          "reference": "8:1-9",
+          "note": "Emphasizes Jesus’ compassion and the distance some in the crowd had traveled; seven loaves and a few fish; seven basketfuls."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Kings",
+          "reference": "4:42-44",
+          "kind": "echo",
+          "note": "Elisha’s miraculous provision of barley loaves anticipates Jesus’ multiplication of food."
+        }
+      ]
+    },
+    {
+      "id": "peters-confession",
+      "order": 30,
+      "period": "Galilean ministry",
+      "title": "Peter’s confession",
+      "summary": "Jesus asks His disciples who people say He is, then who they say He is. Peter confesses Him as the Christ. Matthew adds that this was revealed by the Father and records Jesus’ blessing, the promise concerning the church, and the keys of the kingdom; all three Synoptics record Jesus’ warning not to tell anyone.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "16:13-20",
+          "note": "Located in the region of Caesarea Philippi; includes the blessing of Peter and the keys of the kingdom."
+        },
+        {
+          "book": "Mark",
+          "reference": "8:27-30",
+          "note": "On the way to the villages around Caesarea Philippi; Peter says, “You are the Christ.”"
+        },
+        {
+          "book": "Luke",
+          "reference": "9:18-21",
+          "note": "Occurs while Jesus is praying in private; Peter says, “The Christ of God.”"
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "II Samuel",
+          "reference": "7:14",
+          "kind": "quotation",
+          "note": "'Son of the living God' echoes the Davidic promise."
+        },
+        {
+          "book": "I Corinthians",
+          "reference": "3:11",
+          "kind": "commentary",
+          "note": "The foundation is Christ."
+        },
+        {
+          "book": "Daniel",
+          "reference": "7:13-14",
+          "kind": "prophecy",
+          "note": "The Son of Man receives dominion."
+        }
+      ]
+    },
+    {
+      "id": "first-prediction",
+      "order": 31,
+      "period": "Galilean ministry",
+      "title": "The first prediction of the passion",
+      "summary": "Jesus begins to teach that He must go to Jerusalem, be rejected by the elders, chief priests, and scribes, be killed, and be raised on the third day. Peter rebukes Him and is himself rebuked. Jesus then calls the crowd to deny themselves, take up the cross, and follow Him, promising that some standing there will see the kingdom before tasting death.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "16:21-28",
+          "note": "“From that time on” Jesus begins to show this; Peter’s rebuke and Jesus’ reply; the promise that some will see the Son of Man coming in His kingdom."
+        },
+        {
+          "book": "Mark",
+          "reference": "8:31-9:1",
+          "note": "Jesus speaks openly; Peter rebukes Him; the crowd is called; some will see the kingdom of God arrive with power."
+        },
+        {
+          "book": "Luke",
+          "reference": "9:22-27",
+          "note": "Jesus says He must suffer and be rejected; Luke adds “daily” to taking up the cross; some will see the kingdom of God."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "53:3-7",
+          "kind": "prophecy",
+          "note": "The Suffering Servant is rejected and bears suffering, shaping Jesus’ passion prediction."
+        },
+        {
+          "book": "Daniel",
+          "reference": "7:13-14",
+          "kind": "prophecy",
+          "note": "The Son of Man’s coming with the clouds supplies the imagery of Jesus’ kingdom promise."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The three accounts give the same prediction immediately after Peter’s confession. Matthew and Mark include Peter’s rebuke, while Luke omits it but preserves the call to daily cross-bearing. Matthew’s “Son of Man coming in His kingdom,” Mark’s “kingdom of God arrive with power,” and Luke’s “see the kingdom of God” are parallel expressions. The precise referent of “some standing here” is disputed: interpreters have proposed the transfiguration, Pentecost, the resurrection, or the parousia."
+    },
+    {
+      "id": "transfiguration",
+      "order": 32,
+      "period": "Galilean ministry",
+      "title": "The Transfiguration",
+      "summary": "Jesus takes Peter, James, and John up a high mountain. His face and clothing become radiant, and Moses and Elijah appear speaking with Him. A cloud envelops them, and the Father’s voice declares, “This is My beloved Son; listen to Him.” The disciples fall in fear, and Jesus alone remains.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "17:1-8",
+          "note": "After six days; face shines like the sun; Moses and Elijah; Peter offers three shelters; the cloud and voice."
+        },
+        {
+          "book": "Mark",
+          "reference": "9:2-8",
+          "note": "After six days; clothes become radiantly white; Peter speaks in terror; the cloud and voice."
+        },
+        {
+          "book": "Luke",
+          "reference": "9:28-36",
+          "note": "About eight days later; Jesus goes up to pray; Moses and Elijah speak of His departure; the disciples are sleepy; the cloud and voice."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Exodus",
+          "reference": "34:29-30",
+          "kind": "echo",
+          "note": "Moses' shining face."
+        },
+        {
+          "book": "Deuteronomy",
+          "reference": "18:15",
+          "kind": "quotation",
+          "note": "'Listen to him' echoes the prophet like Moses."
+        },
+        {
+          "book": "II Peter",
+          "reference": "1:16-18",
+          "kind": "commentary",
+          "note": "An eyewitness of his majesty."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The six days of Matthew and Mark and the “about eight days” of Luke are best explained by approximate or inclusive reckoning; they are not contradictory. Luke highlights prayer and the disciples’ sleep, while Matthew and Mark highlight the visible transformation. All three place the same event between the first passion prediction and the healing of the boy."
+    },
+    {
+      "id": "epileptic-boy",
+      "order": 33,
+      "period": "Galilean ministry",
+      "title": "The healing of the epileptic boy",
+      "summary": "A father brings his son, who is gripped by a violent spirit: he is mute, has seizures, falls into fire and water, and foams at the mouth. The disciples cannot cast it out. Jesus laments the generation’s unbelief, engages the father’s cry for help, rebukes the spirit, and returns the healed boy to his father.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "17:14-20",
+          "note": "The boy has seizures and often falls into fire and water; Jesus attributes the disciples’ failure to little faith."
+        },
+        {
+          "book": "Mark",
+          "reference": "9:14-29",
+          "note": "The fullest account: the crowd and arguing scribes, the father’s “I do believe; help my unbelief,” the spirit’s convulsions, and “This kind cannot come out except by prayer.”"
+        },
+        {
+          "book": "Luke",
+          "reference": "9:37-43",
+          "note": "The next day; the boy is an only child; the spirit seizes him, screams, convulses, foams, and mauls him; the crowd marvels after the healing."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "35:5-6",
+          "kind": "prophecy",
+          "note": "The messianic promise that the deaf will hear and the mute will shout for joy frames the healing of a deaf-mute boy."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "Mark’s account is the most detailed; Matthew abbreviates and Luke shortens while emphasizing the crowd’s astonishment. The father’s “if You can” is met by Jesus’ “All things are possible to him who believes,” not by a denial of divine sovereignty. Matthew’s “because of your little faith” and Mark’s “this kind by prayer” are complementary: faith and dependence on God are both required. Matthew 17:21 is absent from the provided text and is not used as evidence."
+    },
+    {
+      "id": "second-prediction",
+      "order": 34,
+      "period": "Galilean ministry",
+      "title": "The second prediction of the passion",
+      "summary": "While journeying through Galilee, Jesus again tells His disciples that the Son of Man will be delivered into the hands of men, killed, and raised on the third day. The disciples fail to understand; Matthew notes their grief, Mark their fear to ask, and Luke that the meaning was veiled from them.",
+      "accounts": [
+        {
+          "book": "Matthew",
+          "reference": "17:22-23",
+          "note": "“The Son of Man is about to be delivered into the hands of men”; the disciples are deeply grieved."
+        },
+        {
+          "book": "Mark",
+          "reference": "9:30-32",
+          "note": "Jesus passes through Galilee privately, teaching; the disciples do not understand and are afraid to ask."
+        },
+        {
+          "book": "Luke",
+          "reference": "9:43-45",
+          "note": "While the crowd marvels, Jesus says these words must sink in; the disciples do not comprehend because it is veiled from them."
+        }
+      ],
+      "crossRefs": [
+        {
+          "book": "Isaiah",
+          "reference": "53:3-7",
+          "kind": "prophecy",
+          "note": "The rejected and suffering Servant provides the scriptural matrix for Jesus’ repeated passion predictions."
+        }
+      ],
+      "difficulty": true,
+      "harmonization": "The accounts agree on the prediction: betrayal, death, and resurrection on the third day. They differ in reporting the disciples’ reaction. Matthew emphasizes grief, Mark fear and secrecy, and Luke the divine veiling of its meaning. These are complementary perspectives on the same failure to understand, not conflicting reports."
+    },
+    {
       "id": "live-mary-anoints-jesus-at-bethany",
       "order": 1,
       "period": "Passion week",
@@ -3034,13 +4234,19 @@
           "book": "Isaiah",
           "reference": "56:7",
           "kind": "quotation",
-          "note": "My house will be called a house of prayer."
+          "note": "My house shall be called a house of prayer."
         },
         {
           "book": "Jeremiah",
           "reference": "7:11",
           "kind": "quotation",
-          "note": "The charge that the temple had become a den of robbers."
+          "note": "A den of robbers."
+        },
+        {
+          "book": "Malachi",
+          "reference": "3:1-3",
+          "kind": "prophecy",
+          "note": "The Lord will come to his temple."
         }
       ],
       "difficulty": true,
@@ -3577,7 +4783,7 @@
         {
           "book": "Exodus",
           "reference": "24:8",
-          "kind": "echo",
+          "kind": "quotation",
           "note": "The blood of the covenant."
         },
         {
@@ -3590,7 +4796,7 @@
           "book": "I Corinthians",
           "reference": "11:23-26",
           "kind": "commentary",
-          "note": "Paul preserves the earliest written account of the words."
+          "note": "Paul passes on the words of institution."
         }
       ],
       "difficulty": true,
@@ -3686,1238 +4892,174 @@
       "harmonization": "Mark alone mentions two crowings of the rooster (Mark 14:30, 72), while Matthew, Luke, and John mention the crowing that fulfilled the prediction. This is best explained as selective reporting: the second crowing was the decisive one, and Mark is more precise."
     },
     {
-      "id": "live-agony-in-gethsemane",
+      "id": "live-jesus-comforts-his-disciples-as-the-way-to-the-father",
       "order": 27,
       "period": "Passion week",
-      "title": "Agony in Gethsemane",
-      "summary": "In the garden Jesus is deeply distressed and prays three times that the cup may pass if possible, yet submits to the Father's will. The disciples sleep, despite His warning to watch and pray.",
+      "title": "Jesus comforts His disciples as the way to the Father",
+      "summary": "After Judas’s departure, Jesus tells His disciples not to let their hearts be troubled. He speaks of preparing a place in His Father’s house, identifies Himself as the way, the truth, and the life, and teaches that whoever has seen Him has seen the Father. He promises that believers will do greater works and that requests made in His name will be answered.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "26:36-46"
-        },
-        {
-          "book": "Mark",
-          "reference": "14:32-42"
-        },
-        {
-          "book": "Luke",
-          "reference": "22:39-46"
-        },
-        {
           "book": "John",
-          "reference": "18:1"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Hebrews",
-          "reference": "5:7",
-          "kind": "commentary",
-          "note": "Prayers and petitions with loud cries and tears."
+          "reference": "14:1-14",
+          "note": "Unique to John’s account; part of the farewell discourse in the upper room."
         }
       ]
     },
     {
-      "id": "live-betrayal-and-arrest",
+      "id": "live-promise-of-the-advocate-and-the-gift-of-peace",
       "order": 28,
       "period": "Passion week",
-      "title": "Betrayal and arrest",
-      "summary": "Judas arrives with a crowd armed with swords and clubs and betrays Jesus with a kiss. Jesus is arrested; one disciple cuts off the ear of the high priest's servant, and Jesus heals it. The disciples flee.",
+      "title": "Promise of the Advocate and the gift of peace",
+      "summary": "Jesus ties love to obedience and promises another Advocate, the Spirit of truth, who will abide with and in His disciples. He says He will not leave them as orphans and will reveal Himself to those who love Him. He gives them His peace, warns that the prince of this world is coming, and declares that He does exactly what the Father has commanded.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "26:47-56"
-        },
-        {
-          "book": "Mark",
-          "reference": "14:43-52"
-        },
-        {
-          "book": "Luke",
-          "reference": "22:47-53"
-        },
-        {
           "book": "John",
-          "reference": "18:2-12"
+          "reference": "14:15-31",
+          "note": "Only John records this extended teaching on the Advocate and peace."
         }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:7",
-          "kind": "echo",
-          "note": "Like a lamb He does not open His mouth."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "John names Peter and Malchus; the Synoptics leave them unnamed. Luke alone says Jesus healed the ear. Mark alone records the young man who fled naked. These are complementary details of one event, not conflicting accounts."
+      ]
     },
     {
-      "id": "live-jesus-before-annas",
+      "id": "live-true-vine-and-the-command-to-love-one-another",
       "order": 29,
       "period": "Passion week",
-      "title": "Jesus before Annas",
-      "summary": "Jesus is first brought bound to Annas, the father-in-law of Caiaphas. Annas questions Him about His disciples and teaching, and an officer strikes Him. Annas then sends Him to Caiaphas.",
+      "title": "The true vine and the command to love one another",
+      "summary": "Jesus calls Himself the true vine and the Father the keeper of the vineyard. Branches must remain in Him to bear fruit; those that do not are thrown into the fire. He calls His disciples friends because He has made known to them what He learned from the Father, reminds them that He chose them, and commands them to love one another.",
       "accounts": [
         {
           "book": "John",
-          "reference": "18:12-24"
+          "reference": "15:1-17",
+          "note": "Unique to John."
         }
       ],
       "crossRefs": [
         {
           "book": "Isaiah",
-          "reference": "53:7",
+          "reference": "5:1-7",
           "kind": "echo",
-          "note": "The silence of the suffering servant."
+          "note": "Israel is pictured as the LORD’s vineyard; Jesus now identifies Himself as the true vine."
+        },
+        {
+          "book": "Psalms",
+          "reference": "80:8-11",
+          "kind": "echo",
+          "note": "The vine of Israel imagery is applied to the Messiah and His people."
         }
       ]
     },
     {
-      "id": "live-jesus-before-caiaphas-and-the-sanhedrin",
+      "id": "live-world-s-hatred-and-coming-persecution",
       "order": 30,
       "period": "Passion week",
-      "title": "Jesus before Caiaphas and the Sanhedrin",
-      "summary": "The high priest and council seek testimony against Jesus. He is silent before false witnesses, but when charged to say whether He is the Christ, He affirms it and speaks of the Son of Man at the right hand of Power. He is condemned as a blasphemer.",
+      "title": "The world’s hatred and coming persecution",
+      "summary": "Jesus warns His disciples that the world will hate them because it hated Him first. They will be excluded from synagogues, and some who kill them will believe they are serving God. He says He has told them these things beforehand so that when they happen they will remember His words.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "26:57-68"
-        },
-        {
-          "book": "Mark",
-          "reference": "14:53-65"
-        },
-        {
-          "book": "Luke",
-          "reference": "22:66-71"
-        },
-        {
           "book": "John",
-          "reference": "18:24"
+          "reference": "15:18-16:4",
+          "note": "Unique to John."
         }
       ],
       "crossRefs": [
         {
-          "book": "Daniel",
-          "reference": "7:13",
+          "book": "Psalms",
+          "reference": "69:4",
           "kind": "quotation",
-          "note": "The Son of Man coming with the clouds."
-        },
-        {
-          "book": "John",
-          "reference": "2:19",
-          "kind": "commentary",
-          "note": "The saying about destroying the temple, cited by false witnesses."
+          "note": "John 15:25 cites the Scripture “They hated Me without reason.”"
         }
-      ],
-      "difficulty": true,
-      "harmonization": "A natural sequence is: a hearing before Annas, then a night session before Caiaphas and the Sanhedrin, then a formal daylight session (Luke 22:66-71). John explicitly notes the transfer to Caiaphas, while the Synoptics focus on the council trial. The details of order are disputed, but the condemnation for claiming messianic dignity is common to all."
+      ]
     },
     {
-      "id": "live-peter-denies-jesus-three-times-2",
+      "id": "live-spirit-convicts-the-world-and-guides-into-truth",
       "order": 31,
       "period": "Passion week",
-      "title": "Peter denies Jesus three times",
-      "summary": "While Jesus is being tried, Peter denies Him three times in the courtyard, the last time with cursing. A rooster crows, and Peter weeps bitterly.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "26:69-75"
-        },
-        {
-          "book": "Mark",
-          "reference": "14:66-72"
-        },
-        {
-          "book": "Luke",
-          "reference": "22:54-62"
-        },
-        {
-          "book": "John",
-          "reference": "18:15-18"
-        },
-        {
-          "book": "John",
-          "reference": "18:25-27"
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "All four agree on three denials. The differences in the order of questioners arise from several bystanders and from the varying vantage points of the writers. John interweaves the denials with the hearing before Annas; Luke highlights Jesus turning to look at Peter."
-    },
-    {
-      "id": "live-judas-s-remorse-and-death",
-      "order": 32,
-      "period": "Passion week",
-      "title": "Judas's remorse and death",
-      "summary": "After Jesus is condemned, Judas returns the thirty pieces of silver to the chief priests, confesses that he betrayed innocent blood, and goes out and hangs himself. The priests use the money to buy the potter's field.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:1-10"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Zechariah",
-          "reference": "11:12-13",
-          "kind": "prophecy"
-        },
-        {
-          "book": "Jeremiah",
-          "reference": "19:6-7",
-          "kind": "echo",
-          "note": "The valley of slaughter and the potter's field imagery."
-        },
-        {
-          "book": "Acts",
-          "reference": "1:18-19",
-          "kind": "commentary",
-          "note": "Acts describes the field and Judas's gruesome end."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Matthew says Judas hanged himself; Acts says he fell headlong and burst open. A common harmonization is that he hanged himself and the body later fell and ruptured. Others regard these as two traditions of the same end. The matter is disputed. Matthew's attribution of the prophecy to Jeremiah is also a known conflation of Jeremiah and Zechariah."
-    },
-    {
-      "id": "live-jesus-before-pilate-first-phase",
-      "order": 33,
-      "period": "Passion week",
-      "title": "Jesus before Pilate: first phase",
-      "summary": "Pilate questions Jesus about being the King of the Jews. Jesus answers briefly, then is silent before the accusations. Pilate says he finds no basis for a charge.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:11-14"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:2-5"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:1-5"
-        },
-        {
-          "book": "John",
-          "reference": "18:28-38"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:7",
-          "kind": "echo",
-          "note": "He does not open His mouth before His accusers."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "John records the private conversation inside the Praetorium, while the Synoptics summarize the public exchange. They are different views of the same trial, not separate trials."
-    },
-    {
-      "id": "live-jesus-before-herod-antipas",
-      "order": 34,
-      "period": "Passion week",
-      "title": "Jesus before Herod Antipas",
-      "summary": "Learning that Jesus is a Galilean, Pilate sends Him to Herod, who is in Jerusalem. Herod questions Him at length, his soldiers mock Him, and He is sent back to Pilate.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "23:6-12"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "2:2",
-          "kind": "echo",
-          "note": "Rulers gather against the Lord's Anointed."
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-before-pilate-again-barabbas-and-sentence",
-      "order": 35,
-      "period": "Passion week",
-      "title": "Jesus before Pilate again: Barabbas and sentence",
-      "summary": "Pilate offers to release one prisoner at the feast. The crowd, stirred up by the chief priests, demands Barabbas and shouts for Jesus to be crucified. Pilate washes his hands and hands Jesus over to be crucified.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:15-26"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:6-15"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:13-25"
-        },
-        {
-          "book": "John",
-          "reference": "18:39-19:16"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:6",
-          "kind": "echo",
-          "note": "All have gone astray; the Lord lays the iniquity on Him."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Mark 15:25 says crucifixion was at the third hour, while John 19:14 has the trial ending about the sixth hour. If John uses Roman time, the sixth hour is 6 a.m. and Mark's third hour is 9 a.m., so the sequence fits. Others argue John uses Jewish time and the accounts conflict. The question is disputed. The Evangelists agree that Pilate yielded to the crowd and sentenced Jesus to crucifixion."
-    },
-    {
-      "id": "live-scourging-and-mockery-by-the-soldiers",
-      "order": 36,
-      "period": "Passion week",
-      "title": "Scourging and mockery by the soldiers",
-      "summary": "Pilate has Jesus flogged. The soldiers dress Him in a robe and crown of thorns and mock Him as King of the Jews, spitting on Him and striking Him.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:27-31"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:16-20"
-        },
-        {
-          "book": "John",
-          "reference": "19:1-3"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "50:6",
-          "kind": "prophecy",
-          "note": "I offered My back to those who struck Me."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "53:5",
-          "kind": "prophecy",
-          "note": "By His stripes we are healed."
-        }
-      ]
-    },
-    {
-      "id": "live-road-to-golgotha",
-      "order": 37,
-      "period": "Passion week",
-      "title": "The road to Golgotha",
-      "summary": "Jesus is led out to be crucified. Simon of Cyrene is compelled to carry the cross behind Him.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:32"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:21"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:26"
-        },
-        {
-          "book": "John",
-          "reference": "19:17"
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-addresses-the-weeping-women",
-      "order": 38,
-      "period": "Passion week",
-      "title": "Jesus addresses the weeping women",
-      "summary": "A great crowd follows, including women mourning for Him. Jesus tells the daughters of Jerusalem to weep for themselves and their children, and predicts days of judgment.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "23:27-31"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Hosea",
-          "reference": "10:8",
-          "kind": "quotation",
-          "note": "They will say to the mountains, Cover us."
-        }
-      ]
-    },
-    {
-      "id": "live-crucifixion-at-golgotha",
-      "order": 39,
-      "period": "Passion week",
-      "title": "Crucifixion at Golgotha",
-      "summary": "Jesus is crucified between two criminals. The soldiers divide His garments by lot, and a sign is posted: Jesus of Nazareth, the King of the Jews.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:33-38"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:22-27"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:33-38"
-        },
-        {
-          "book": "John",
-          "reference": "19:18-22"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "22:16-18",
-          "kind": "prophecy",
-          "note": "They have pierced My hands and feet and cast lots for My clothing."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "53:12",
-          "kind": "prophecy",
-          "note": "Numbered with the transgressors."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "The Evangelists give the inscription in different degrees of fullness. John preserves the full wording in three languages; the others give shortened forms. The differences are due to abbreviation, not contradiction."
-    },
-    {
-      "id": "live-mocking-at-the-cross",
-      "order": 40,
-      "period": "Passion week",
-      "title": "Mocking at the cross",
-      "summary": "Passersby, the chief priests, scribes, and elders mock Jesus, challenging Him to come down from the cross if He is the Son of God.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:39-44"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:29-32"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:35-37"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "22:7-8",
-          "kind": "prophecy",
-          "note": "All who see me mock me; He trusts in the Lord, let Him deliver him."
-        }
-      ]
-    },
-    {
-      "id": "live-two-criminals-and-the-promise-of-paradise",
-      "order": 41,
-      "period": "Passion week",
-      "title": "The two criminals and the promise of Paradise",
-      "summary": "Both criminals are initially said to revile Jesus, but Luke records that one rebukes the other, confesses that they are justly punished, and asks Jesus to remember him. Jesus promises, Today you will be with Me in Paradise.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "23:39-43"
-        },
-        {
-          "book": "Matthew",
-          "reference": "27:44"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:32"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:12",
-          "kind": "prophecy",
-          "note": "He was numbered with the transgressors and made intercession for them."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "The best harmonization is that both criminals mocked at first, and then one repented after hearing Jesus' words and the other's rebuke. Luke focuses on the later exchange; Matthew and Mark summarize the earlier mockery."
-    },
-    {
-      "id": "live-jesus-entrusts-his-mother-to-the-beloved-disciple-2",
-      "order": 42,
-      "period": "Passion week",
-      "title": "Jesus entrusts His mother to the beloved disciple",
-      "summary": "Seeing His mother and the disciple whom He loved standing nearby, Jesus says, Woman, here is your son, and to the disciple, Here is your mother. The disciple takes her into his home.",
+      "title": "The Spirit convicts the world and guides into truth",
+      "summary": "Jesus explains that His departure is for the disciples’ benefit, because the Advocate will come. The Spirit will convict the world concerning sin, righteousness, and judgment, and will guide believers into all truth, glorifying Christ by disclosing what is His.",
       "accounts": [
         {
           "book": "John",
-          "reference": "19:25-27"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Luke",
-          "reference": "2:35",
-          "kind": "commentary",
-          "note": "Simeon's prophecy that a sword would pierce Mary's soul."
-        }
-      ]
-    },
-    {
-      "id": "live-darkness-over-the-land",
-      "order": 43,
-      "period": "Passion week",
-      "title": "Darkness over the land",
-      "summary": "From the sixth to the ninth hour darkness covers the land.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:45"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:33"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:44"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Amos",
-          "reference": "8:9",
-          "kind": "echo",
-          "note": "I will make the sun go down at noon and darken the earth in daylight."
-        }
-      ]
-    },
-    {
-      "id": "live-cry-of-forsakenness",
-      "order": 44,
-      "period": "Passion week",
-      "title": "The cry of forsakenness",
-      "summary": "About the ninth hour Jesus cries out, My God, My God, why have You forsaken Me? Some bystanders misunderstand and think He is calling Elijah.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:46-47"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:34-35"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "22:1",
-          "kind": "quotation"
-        }
-      ]
-    },
-    {
-      "id": "live-sour-wine-offered",
-      "order": 45,
-      "period": "Passion week",
-      "title": "Sour wine offered",
-      "summary": "Someone fills a sponge with sour wine and lifts it to Jesus on a reed or hyssop. Jesus receives it.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:48-49"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:36"
-        },
-        {
-          "book": "John",
-          "reference": "19:28-29"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "69:21",
-          "kind": "prophecy",
-          "note": "They gave me vinegar to drink."
-        }
-      ]
-    },
-    {
-      "id": "live-final-words-and-death-of-jesus",
-      "order": 46,
-      "period": "Passion week",
-      "title": "Final words and death of Jesus",
-      "summary": "Jesus cries out, It is finished, and commits His spirit to the Father. Then He breathes His last.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:50"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:37"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:46"
-        },
-        {
-          "book": "John",
-          "reference": "19:30"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "31:5",
-          "kind": "quotation",
-          "note": "Into Your hands I commit My spirit."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "53:10",
-          "kind": "prophecy",
-          "note": "It was the Lord's will to crush Him and cause Him to suffer."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "The Evangelists record different sayings from the final moments: It is finished (John), Father, into Your hands (Luke), and a loud cry (Matthew and Mark). They are not mutually exclusive. A plausible sequence is the cry of forsakenness, the sour wine, It is finished, the commitment to the Father, and then the loud final cry as He died. The exact sequence is not fully certain."
-    },
-    {
-      "id": "live-temple-veil-torn-and-the-earthquake",
-      "order": 47,
-      "period": "Passion week",
-      "title": "The temple veil torn and the earthquake",
-      "summary": "At Jesus' death the veil of the temple is torn in two from top to bottom, the earth quakes, and tombs are opened. Matthew adds that many saints were raised and appeared after Jesus' resurrection.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:51-53"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:38"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:45"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Hebrews",
-          "reference": "10:19-20",
-          "kind": "commentary",
-          "note": "Access to the Most Holy Place through the curtain of Christ's body."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "26:19",
-          "kind": "echo",
-          "note": "Your dead will live; the earth will bring forth her dead."
-        }
-      ]
-    },
-    {
-      "id": "live-centurion-s-confession",
-      "order": 48,
-      "period": "Passion week",
-      "title": "The centurion's confession",
-      "summary": "The centurion and those with him, seeing the earthquake and how Jesus died, are terrified. The centurion confesses that Jesus was the Son of God, or in Luke, a righteous man.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:54"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:39"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:47"
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Matthew and Mark have Son of God; Luke has righteous man. The centurion may have said both, or the Evangelists may render the confession differently. A pagan centurion's words need not have been a full Jewish confession; the Evangelists interpret their significance. The difference is not a substantive contradiction."
-    },
-    {
-      "id": "live-women-watching-from-a-distance",
-      "order": 49,
-      "period": "Passion week",
-      "title": "The women watching from a distance",
-      "summary": "Many women who had followed Jesus from Galilee remain at a distance, including Mary Magdalene, Mary the mother of James and Joseph, and Salome, the mother of Zebedee's sons.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:55-56"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:40-41"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:49"
-        },
-        {
-          "book": "John",
-          "reference": "19:25"
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-side-pierced-his-legs-not-broken",
-      "order": 50,
-      "period": "Passion week",
-      "title": "Jesus' side pierced; His legs not broken",
-      "summary": "Because it was the day of Preparation, the soldiers break the legs of the two criminals, but find Jesus already dead. One pierces His side with a spear, and blood and water flow out. John sees Scripture fulfilled.",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "19:31-37"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "34:20",
-          "kind": "quotation",
-          "note": "Not one of His bones will be broken."
-        },
-        {
-          "book": "Zechariah",
-          "reference": "12:10",
-          "kind": "quotation",
-          "note": "They will look on the One they have pierced."
-        }
-      ]
-    },
-    {
-      "id": "live-burial-of-jesus",
-      "order": 51,
-      "period": "Passion week",
-      "title": "The burial of Jesus",
-      "summary": "Joseph of Arimathea, a member of the council, asks Pilate for the body. He and Nicodemus wrap it in linen with spices and lay it in a new tomb nearby, sealing it with a stone.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:57-61"
-        },
-        {
-          "book": "Mark",
-          "reference": "15:42-47"
-        },
-        {
-          "book": "Luke",
-          "reference": "23:50-56"
-        },
-        {
-          "book": "John",
-          "reference": "19:38-42"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:9",
-          "kind": "prophecy",
-          "note": "Assigned a grave with the wicked, but with a rich man in His death."
-        }
-      ]
-    },
-    {
-      "id": "live-tomb-secured-and-sealed",
-      "order": 52,
-      "period": "Passion week",
-      "title": "The tomb secured and sealed",
-      "summary": "The chief priests and Pharisees ask Pilate for a guard, fearing the disciples will steal the body. Pilate grants them a guard; they seal the stone and post the guard.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "27:62-66"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Daniel",
-          "reference": "6:17",
-          "kind": "echo",
-          "note": "A stone sealed with the king's signet over the den."
-        }
-      ]
-    },
-    {
-      "id": "live-resurrection-and-the-empty-tomb",
-      "order": 53,
-      "period": "Passion week",
-      "title": "The resurrection and the empty tomb",
-      "summary": "At dawn on the first day of the week, women come to the tomb with spices and find the stone rolled away. Angels announce that Jesus has risen. Peter and the beloved disciple also run to the tomb.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:1-10"
-        },
-        {
-          "book": "Mark",
-          "reference": "16:1-8"
-        },
-        {
-          "book": "Luke",
-          "reference": "24:1-12"
-        },
-        {
-          "book": "John",
-          "reference": "20:1-10"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "16:10",
-          "kind": "prophecy",
-          "note": "You will not let Your Holy One see decay."
-        },
-        {
-          "book": "Hosea",
-          "reference": "6:2",
-          "kind": "echo",
-          "note": "On the third day He will raise us up."
-        },
-        {
-          "book": "Jonah",
-          "reference": "1:17",
-          "kind": "prophecy",
-          "note": "Three days and three nights in the belly of the fish, used as a sign."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "The number of women and angels differs: Matthew and Mark mention one angel, Luke and John two; John first focuses on Mary Magdalene. The women likely came as a group and encountered more than one angel, each Evangelist selecting details. Mark 16:8 says the women were afraid and said nothing, while the others say they reported to the disciples; the silence was likely initial and temporary. The details are disputed, but all four testify to the empty tomb."
-    },
-    {
-      "id": "live-mary-magdalene-meets-the-risen-jesus",
-      "order": 54,
-      "period": "Passion week",
-      "title": "Mary Magdalene meets the risen Jesus",
-      "summary": "Mary remains weeping at the tomb, sees two angels, and then meets Jesus, whom she initially takes for the gardener. He calls her by name and sends her to tell the disciples.",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "20:11-18"
-        },
-        {
-          "book": "Mark",
-          "reference": "16:9-11"
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "Matthew 28:9-10 has Jesus meet the women, while John has Him meet Mary Magdalene. These may be the same appearance, with Mary among the women, or two appearances. John and Mark focus on Mary. The question is disputed."
-    },
-    {
-      "id": "live-guards-report-the-empty-tomb",
-      "order": 55,
-      "period": "Passion week",
-      "title": "The guards report the empty tomb",
-      "summary": "Some of the guards tell the chief priests what happened. The priests bribe them to say the disciples stole the body while they slept, and promise to protect them with the governor.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:11-15"
-        }
-      ]
-    },
-    {
-      "id": "live-on-the-road-to-emmaus",
-      "order": 56,
-      "period": "Passion week",
-      "title": "On the road to Emmaus",
-      "summary": "Two disciples walk to Emmaus, discussing the events. Jesus joins them, unrecognized, and explains from Moses and the Prophets that the Christ had to suffer. He is revealed in the breaking of bread, and they return to Jerusalem.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "24:13-35"
-        },
-        {
-          "book": "Mark",
-          "reference": "16:12-13"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Isaiah",
-          "reference": "53:3-6",
-          "kind": "echo",
-          "note": "The suffering servant, despised and afflicted for us."
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-appears-to-the-eleven",
-      "order": 57,
-      "period": "Passion week",
-      "title": "Jesus appears to the Eleven",
-      "summary": "On the evening of the resurrection, Jesus appears among the assembled disciples, shows them His hands and side, eats fish, and commissions them. He breathes on them and speaks of the Holy Spirit and the forgiveness of sins.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "24:36-49"
-        },
-        {
-          "book": "John",
-          "reference": "20:19-23"
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-appears-to-thomas",
-      "order": 58,
-      "period": "Passion week",
-      "title": "Jesus appears to Thomas",
-      "summary": "Thomas, absent at the first appearance, refuses to believe unless he sees the nail marks. Eight days later Jesus appears again and invites him to touch and believe. Thomas confesses, My Lord and my God.",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "20:24-29"
-        }
-      ]
-    },
-    {
-      "id": "live-great-commission",
-      "order": 59,
-      "period": "Passion week",
-      "title": "The Great Commission",
-      "summary": "The risen Jesus sends His disciples to make disciples of all nations, baptizing and teaching, and promises His presence to the end of the age. Mark adds the charge to preach the gospel to every creature.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:16-20"
-        },
-        {
-          "book": "Mark",
-          "reference": "16:14-18"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Daniel",
-          "reference": "7:14",
-          "kind": "prophecy",
-          "note": "Dominion and glory given to the Son of Man."
-        },
-        {
-          "book": "Isaiah",
-          "reference": "49:6",
-          "kind": "echo",
-          "note": "A light for the nations, bringing salvation to the ends of the earth."
-        }
-      ]
-    },
-    {
-      "id": "live-ascension",
-      "order": 60,
-      "period": "Passion week",
-      "title": "The ascension",
-      "summary": "Jesus leads His disciples out toward Bethany, blesses them, and is taken up into heaven. They return to Jerusalem with great joy, praising God in the temple.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "24:50-53"
-        },
-        {
-          "book": "Mark",
-          "reference": "16:19"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "110:1",
-          "kind": "prophecy",
-          "note": "Sit at My right hand."
-        },
-        {
-          "book": "Daniel",
-          "reference": "7:13",
-          "kind": "prophecy",
-          "note": "One like the Son of Man coming with the clouds."
-        },
-        {
-          "book": "Acts",
-          "reference": "1:9-11",
-          "kind": "commentary",
-          "note": "Luke's fuller account of the ascension."
-        }
-      ]
-    },
-    {
-      "id": "live-women-find-the-empty-tomb-and-hear-the-angelic-announcement",
-      "order": 1,
-      "period": "Resurrection",
-      "title": "Women find the empty tomb and hear the angelic announcement",
-      "summary": "After the Sabbath, women come to the tomb with spices and find the stone rolled away and the body gone. Angelic messengers announce that Jesus has risen, and the women leave in fear and wonder.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:1-7",
-          "note": "Adds the earthquake, the angel rolling back the stone, and the guards' terror."
-        },
-        {
-          "book": "Mark",
-          "reference": "16:1-8",
-          "note": "A young man in a white robe speaks to the women, who flee trembling and initially say nothing."
-        },
-        {
-          "book": "Luke",
-          "reference": "24:1-7",
-          "note": "Reports two men in radiant apparel who remind the women of Jesus' earlier words."
-        },
-        {
-          "book": "John",
-          "reference": "20:1",
-          "note": "Focuses on Mary Magdalene arriving while it was still dark and seeing the stone removed."
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "Psalms",
-          "reference": "16:10",
-          "kind": "prophecy",
-          "note": "The Holy One would not see decay; Peter applies this to the resurrection in Acts 2:27."
-        },
-        {
-          "book": "Jonah",
-          "reference": "1:17",
-          "kind": "echo",
-          "note": "The sign of Jonah, which Jesus applies to His burial and resurrection in Matthew 12:40."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "A natural reading is that there were multiple arrivals and reports. Mary Magdalene came first while it was dark and saw the stone removed (John), then ran to the disciples. The larger group of women came around dawn and received the angelic announcement (Matthew, Mark, Luke). One angel is reported by Matthew and Mark, two by Luke; this is selective narration or different moments, not a contradiction. Mark's silence motif is explained by the women's fear, while the other accounts show them later reporting."
-    },
-    {
-      "id": "live-peter-and-the-beloved-disciple-inspect-the-tomb",
-      "order": 2,
-      "period": "Resurrection",
-      "title": "Peter and the beloved disciple inspect the tomb",
-      "summary": "After Mary Magdalene reports the missing body, Peter and another disciple run to the tomb. They see the linen cloths and the head cloth, and the beloved disciple believes.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "24:12",
-          "note": "Brief report that Peter ran and saw the linen cloths."
-        },
-        {
-          "book": "John",
-          "reference": "20:3-10",
-          "note": "The fuller account, including the other disciple outrunning Peter and believing."
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-appears-to-mary-magdalene-and-to-the-women",
-      "order": 3,
-      "period": "Resurrection",
-      "title": "Jesus appears to Mary Magdalene and to the women",
-      "summary": "The risen Jesus meets the weeping Mary Magdalene near the tomb and also meets the women who had come from the tomb. He commissions them to tell His disciples, especially about Galilee.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:9-10",
-          "note": "Jesus meets 'them' and speaks of going to Galilee."
-        },
-        {
-          "book": "Mark",
-          "reference": "16:9",
-          "note": "States that Jesus appeared first to Mary Magdalene."
-        },
-        {
-          "book": "John",
-          "reference": "20:11-18",
-          "note": "A detailed personal encounter with Mary, who recognizes Him when He calls her name."
-        }
-      ],
-      "difficulty": true,
-      "harmonization": "John focuses narrowly on Mary Magdalene's individual encounter, while Matthew speaks of the women collectively and Mark summarizes the priority of the first appearance. The likely sequence is that Mary met Jesus first, and the other women also met Him shortly afterward; Matthew compresses the group scene. The question of exactly how many women were present at each moment is disputed, but the accounts need not be read as mutually exclusive."
-    },
-    {
-      "id": "live-guards-report-to-the-chief-priests-and-are-bribed",
-      "order": 4,
-      "period": "Resurrection",
-      "title": "The guards report to the chief priests and are bribed",
-      "summary": "Some of the guards go into the city and report what happened. The chief priests and elders bribe them to circulate the claim that the disciples stole the body while the guards slept.",
-      "accounts": [
-        {
-          "book": "Matthew",
-          "reference": "28:11-15",
-          "note": "Unique to Matthew; explains the counter-claim circulating among the Jews."
-        }
-      ]
-    },
-    {
-      "id": "live-jesus-appears-to-simon-peter",
-      "order": 5,
-      "period": "Resurrection",
-      "title": "Jesus appears to Simon Peter",
-      "summary": "The risen Jesus appears privately to Simon Peter, an appearance mentioned briefly in the Gospels and in Paul's summary of resurrection witnesses.",
-      "accounts": [
-        {
-          "book": "Luke",
-          "reference": "24:34",
-          "note": "The Eleven say, 'The Lord has indeed risen and has appeared to Simon.'"
-        }
-      ],
-      "crossRefs": [
-        {
-          "book": "I Corinthians",
-          "reference": "15:5",
-          "kind": "commentary",
-          "note": "Paul's early witness list includes an appearance to Cephas."
-        }
-      ]
-    },
-    {
-      "id": "live-two-disciples-meet-jesus-on-the-road-to-emmaus",
-      "order": 6,
-      "period": "Resurrection",
-      "title": "Two disciples meet Jesus on the road to Emmaus",
-      "summary": "Two disciples walking toward Emmaus discuss the events. Jesus joins them, expounds the Scriptures, and is recognized when He breaks bread, after which He disappears.",
-      "accounts": [
-        {
-          "book": "Mark",
-          "reference": "16:12-13",
-          "note": "Compressed report of an appearance to two as they walked in the country."
-        },
-        {
-          "book": "Luke",
-          "reference": "24:13-35",
-          "note": "The full narrative, naming Cleopas and noting the other disciple."
-        }
-      ],
-      "harmonization": "Mark's longer ending gives only a summary; Luke supplies the fuller account. There is no material contradiction, though the precise identity of the second disciple is unnamed in Luke."
-    },
-    {
-      "id": "live-jesus-appears-to-the-eleven-in-jerusalem",
-      "order": 7,
-      "period": "Resurrection",
-      "title": "Jesus appears to the Eleven in Jerusalem",
-      "summary": "That evening Jesus stands among the disciples in Jerusalem, shows His hands and side, eats fish, and opens their minds to the Scriptures. He gives them peace and sends them as witnesses.",
-      "accounts": [
-        {
-          "book": "Mark",
-          "reference": "16:14",
-          "note": "A compressed appearance to the Eleven at a meal, with a rebuke for unbelief."
-        },
-        {
-          "book": "Luke",
-          "reference": "24:36-49",
-          "note": "Includes the fish-eating proof and the opening of the Scriptures."
-        },
-        {
-          "book": "John",
-          "reference": "20:19-23",
-          "note": "Emphasizes peace, the showing of hands and side, and the gift of the Holy Spirit."
-        }
-      ],
-      "harmonization": "These accounts describe the same Jerusalem evening appearance with different emphases. Mark's longer ending condenses; Luke stresses physical proof and Scripture fulfillment; John stresses the Spirit-breathing commission. The differing details complement rather than contradict."
-    },
-    {
-      "id": "live-thomas-sees-the-risen-jesus-eight-days-later",
-      "order": 8,
-      "period": "Resurrection",
-      "title": "Thomas sees the risen Jesus eight days later",
-      "summary": "Thomas, absent at the first Jerusalem appearance, refuses to believe without seeing. Eight days later Jesus appears again and invites him to touch His hands and side, and Thomas confesses Him as Lord and God.",
-      "accounts": [
-        {
-          "book": "John",
-          "reference": "20:24-29",
+          "reference": "16:5-15",
           "note": "Unique to John."
         }
       ]
     },
     {
-      "id": "live-jesus-appears-to-seven-disciples-by-the-sea-of-tiberias",
-      "order": 9,
-      "period": "Resurrection",
-      "title": "Jesus appears to seven disciples by the Sea of Tiberias",
-      "summary": "Peter and six others go fishing and catch nothing until Jesus directs them. They haul in a great catch, share breakfast with Him, and Peter is restored with a threefold commission to feed Christ's sheep.",
+      "id": "live-grief-turned-to-joy",
+      "order": 32,
+      "period": "Passion week",
+      "title": "Grief turned to joy",
+      "summary": "Jesus tells them that in a little while they will not see Him, and then after a little while they will see Him. Their sorrow will be like childbirth pain that gives way to joy. He promises that in that day requests made to the Father in His name will be answered completely.",
       "accounts": [
         {
           "book": "John",
-          "reference": "21:1-25",
-          "note": "Unique to John; includes the miraculous catch and Peter's restoration."
+          "reference": "16:16-24",
+          "note": "Unique to John."
         }
-      ],
-      "harmonization": "This is best read as a distinct Galilean appearance, not the same as the Jerusalem evening appearances. The exact chronology relative to the mountain commissioning is not specified, but both are located in Galilee."
+      ]
     },
     {
-      "id": "live-great-commission-on-a-mountain-in-galilee",
-      "order": 10,
-      "period": "Resurrection",
-      "title": "The Great Commission on a mountain in Galilee",
-      "summary": "The eleven disciples meet Jesus on a designated mountain in Galilee. He declares His universal authority and commissions them to make disciples of all nations, baptizing and teaching.",
+      "id": "live-plain-speech-scattering-and-christ-s-victory",
+      "order": 33,
+      "period": "Passion week",
+      "title": "Plain speech, scattering, and Christ’s victory",
+      "summary": "Jesus moves from figures of speech to plain speech about the Father, who loves the disciples because they have loved Jesus and believed He came from God. He predicts their scattering, yet says the Father is with Him. He concludes by promising peace in Him and courage because He has overcome the world.",
       "accounts": [
         {
-          "book": "Matthew",
-          "reference": "28:16-20",
-          "note": "The clearest mountain setting and fullest triadic baptismal formula."
-        },
-        {
-          "book": "Mark",
-          "reference": "16:15-18",
-          "note": "A compressed commissioning to preach the gospel to every creature, with promised signs; the longer ending does not specify the location."
+          "book": "John",
+          "reference": "16:25-33",
+          "note": "Unique to John."
         }
-      ],
-      "difficulty": true,
-      "harmonization": "Matthew gives a specific Galilean mountain appearance. Mark's longer ending summarizes the risen Lord's commissioning without fixing geography. Since the Gospels select and arrange material differently, these can be understood as the same broad commissioning or as overlapping summary accounts. The apparent tension between Jerusalem sendings (Luke, John) and the Galilean sending (Matthew) is best resolved by recognizing multiple appearances over forty days, with the Galilean commissioning culminating the period."
+      ]
     },
     {
-      "id": "live-ascension-from-bethany",
-      "order": 11,
-      "period": "Resurrection",
-      "title": "The ascension from Bethany",
-      "summary": "After final instructions, Jesus leads the disciples out toward Bethany, blesses them, and is taken up into heaven. They return to Jerusalem with joy, worshiping and praising God.",
+      "id": "live-jesus-prays-for-his-own-glorification",
+      "order": 34,
+      "period": "Passion week",
+      "title": "Jesus prays for His own glorification",
+      "summary": "Lifting His eyes to heaven, Jesus prays that the Father would glorify Him so that He may glorify the Father. He acknowledges the authority given to Him to give eternal life, defines eternal life as knowing the only true God and Jesus Christ, and asks to be restored to the glory He had with the Father before the world existed.",
       "accounts": [
         {
-          "book": "Mark",
-          "reference": "16:19",
-          "note": "States that He was taken up into heaven and sat at the right hand of God."
-        },
+          "book": "John",
+          "reference": "17:1-5",
+          "note": "The beginning of the high-priestly prayer, unique to John."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-prays-for-his-disciples",
+      "order": 35,
+      "period": "Passion week",
+      "title": "Jesus prays for His disciples",
+      "summary": "Jesus prays for the disciples whom the Father gave Him, asking that they be kept in the Father’s name and be one as the Father and Son are one. He asks that they be sanctified by the truth, noting that the world hates them because they are not of the world, and that He sends them into the world just as the Father sent Him.",
+      "accounts": [
         {
-          "book": "Luke",
-          "reference": "24:50-53",
-          "note": "Locates the departure near Bethany and records the disciples' joyful return to Jerusalem."
+          "book": "John",
+          "reference": "17:6-19",
+          "note": "Unique to John."
+        }
+      ]
+    },
+    {
+      "id": "live-jesus-prays-for-all-future-believers-and-their-unity",
+      "order": 36,
+      "period": "Passion week",
+      "title": "Jesus prays for all future believers and their unity",
+      "summary": "Jesus extends His prayer to those who will believe through the disciples’ message. He asks that they all be one, sharing the glory He received from the Father, so that the world may know the Father sent Him and loved them. He closes by expressing His desire that they be with Him where He is and see His glory, and that the love the Father has for Him may be in them.",
+      "accounts": [
+        {
+          "book": "John",
+          "reference": "17:20-26",
+          "note": "The conclusion of the high-priestly prayer, unique to John."
         }
       ],
       "crossRefs": [
         {
-          "book": "Acts",
-          "reference": "1:1-11",
-          "kind": "commentary",
-          "note": "Luke's sequel gives the forty-day span and the Mount of Olives setting."
-        },
-        {
           "book": "Psalms",
-          "reference": "110:1",
-          "kind": "prophecy",
-          "note": "The enthronement at the right hand, applied to Jesus in Acts 2:34-35."
+          "reference": "133:1",
+          "kind": "echo",
+          "note": "The blessing of brothers dwelling together in unity resonates with Jesus’ prayer that His followers be one."
         }
-      ],
-      "difficulty": true,
-      "harmonization": "Luke's Gospel compresses the ending and does not mention the forty-day interval; Acts 1:3 fills that in. Bethany is on the Mount of Olives, so the two location notices are compatible. The ascension is therefore best placed after repeated appearances over forty days, with Acts providing the fuller chronology. The precise relationship between Mark's brief ending and Luke's account is disputed in detail, but both affirm the ascension."
+      ]
     }
   ]
 }

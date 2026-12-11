@@ -145,6 +145,40 @@ const previousLive = existsSync(livePath) ? readFileSync(livePath, 'utf8') : nul
 const previousOut = readFileSync(outPath, 'utf8')
 const existingLive = previousLive ? JSON.parse(previousLive) : { events: [] }
 
+// Coverage guard: a regenerated period must not silently shrink. Every
+// book+chapter the previous pass covered must still be covered, or a short
+// pass would delete events (the Preparation regression). --allow-shrink
+// accepts an intentional reduction.
+const chaptersOf = (accounts) => {
+  const covered = new Set()
+  for (const account of accounts ?? []) {
+    const book = normalizeBook(account.book).toLowerCase()
+    let chapter = null
+    for (const piece of String(account.reference ?? '').split(',')) {
+      const m = piece.trim().match(/^(?:(\d+):)?(\d+)(?:-(?:(\d+):)?(\d+))?$/)
+      if (!m) continue
+      if (m[1]) chapter = Number(m[1])
+      if (chapter === null) continue
+      const end = m[3] ? Number(m[3]) : chapter
+      for (let c = chapter; c <= end; c++) covered.add(`${book} ${c}`)
+      chapter = end
+    }
+  }
+  return covered
+}
+const previousChapters = chaptersOf(
+  current.events.filter((event) => event.period === period).flatMap((event) => event.accounts),
+)
+const nextChapters = chaptersOf(events.flatMap((event) => event.accounts))
+const lostChapters = [...previousChapters].filter((key) => !nextChapters.has(key))
+if (lostChapters.length > 0 && !process.argv.includes('--allow-shrink')) {
+  console.error(
+    `Rejected: the pass no longer covers ${lostChapters.length} chapters the previous one did (--allow-shrink to accept):`,
+  )
+  console.error(lostChapters.sort().join(', '))
+  process.exit(1)
+}
+
 const nextLive = {
   generatedBy: 'SubQ Savant · subq-savant-1.4 · live API pass',
   corpusTokens: generated.usage?.prompt_tokens ?? generated.promptTokenEstimate ?? existingLive.corpusTokens,
